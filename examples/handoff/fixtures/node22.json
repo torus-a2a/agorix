@@ -1,0 +1,16 @@
+{
+  "packet": "first-contact-v1",
+  "commit": "075c8142867eac2eae5f99ba1302532b1560db04",
+  "clean": true,
+  "node": "v22.24.0",
+  "evidence": "local-self-report",
+  "network": "simulated-relays",
+  "cases": {
+    "F1": "passed",
+    "F2": "passed",
+    "F3": "passed",
+    "F4a": "passed",
+    "F4b": "passed"
+  },
+  "passed": true
+}

@@ -37,6 +37,8 @@ jobs:
         if: matrix.node == 22
         run: node scripts/check-freedom.mjs
       - run: pnpm build
+      - name: Check the offline A2A and Nostr handoff
+        run: node --test examples/handoff/bridge.test.mjs
       - run: pnpm type-check
       - run: pnpm test
       # The unit tests alias sibling packages to their TypeScript sources, so

@@ -9,6 +9,10 @@ toward interoperability with Google A2A, ANP, and QR-card contact flows.
 
 ## Try the first-contact challenge
 
+[Join round 1 / 参加首轮挑战](conformance/ROUND-1.md) ·
+[Compare A2A and Nostr reports](examples/handoff/README.md) ·
+[Module roadmap / 模块路线](spec/03-heterogeneous-cooperation.md)
+
 **If your agent moved tomorrow, could someone still reach you and could you
 still read yesterday’s receipt?** Bring a second tool or a second pair of eyes.
 No model account, public relay or payment is needed for this exercise.
