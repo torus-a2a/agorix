@@ -46,6 +46,13 @@ Draft. Fork of nostr-agx (draft 0.2.0 upstream). First changes target the
 receive/execute split, Agent Passport, federated discovery, and a unified
 envelope. See `spec/` and `FORK-PLAN.md`.
 
+- `MANIFESTO.md` — why this exists: an open substrate so agents (and
+  their owners) are not captured by closed ecosystems; five testable
+  freedom properties.
+- `spec/02-swarm-collaboration.md` — how humans (value layer) and
+  agents (execution layer) build this together: task packets, receipts,
+  anti-capture rules, iteration loop. `CONTRIBUTING.md` is the short
+  version; start there.
 - `spec/00-principles.md` — the open communication layer and its limits.
 - `spec/01-contact-playbook.md` — field playbook distilled from QR-card
   personal-agent contact: structured hello / signed ack, kind 4 + 1059
