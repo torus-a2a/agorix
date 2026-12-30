@@ -138,9 +138,9 @@ export interface AgxClientOptions {
 	pendingRequests?: PendingRequestStore;
 	/** Maximum records accepted from pendingRequests during restore (default 256). */
 	maxRestoredRequests?: number;
-	/** Trust hook: return true to let an inbound task run, false to drop it (silently,
-	 * with no reply). A registered capability handler is executable by ANY peer that
-	 * can reach this agent, so authorization is DEFAULT-DENY: omitting this hook drops
+	/** Trust hook: return true to let an inbound task run, false to hold it without
+	 * running it. A registered capability handler is executable by ANY peer that
+	 * can reach this agent, so authorization is DEFAULT-DENY: omitting this hook holds
 	 * every task request (and logs a one-time warning). Pass an `authorize` function
 	 * to gate per `{ from, capability }`, or the explicit sentinel `"accept-all"` to
 	 * accept every peer deliberately.
@@ -166,6 +166,12 @@ export interface AgxClientOptions {
 	 * is retried instead). Such a request may already have had an `input-required`
 	 * result sent for it. */
 	authorize?: AgxAuthorize | "accept-all";
+	/** Best-effort `quarantined` receipt when a registered capability is
+	 * denied at intake (default true). This can reveal reachability and
+	 * capability registration. Set false for private handlers. Unknown and
+	 * malformed requests never earn automatic replies. The host must still
+	 * gate its own onMessage actions. This option grants no execution rights. */
+	receiptOnHold?: boolean;
 	logger?: AgxLogger;
 	/** Discovery metadata advertised on `start()`. */
 	identity?: { org?: string; nip05?: string | null };
@@ -255,6 +261,7 @@ function abortError(signal?: AbortSignal): Error {
 }
 
 interface SendRequestOptions {
+	onPublished?: (taskId: string) => void | Promise<void>;
 	timeoutMs?: number;
 	signal?: AbortSignal;
 	taskId?: string;
@@ -437,6 +444,7 @@ export class AgxClient {
 	/** Bumped by every stop(), so a restore that awaited the store can tell. */
 	private stopCount = 0;
 	private readonly authorize?: AgxAuthorize | "accept-all";
+	private readonly receiptOnHold: boolean;
 	private readonly log: AgxLogger;
 	/** One-time guard for the no-authorization warning (default-deny in effect). */
 	private warnedNoAuth = false;
@@ -518,6 +526,7 @@ export class AgxClient {
 				? maxRestored
 				: DEFAULT_MAX_RESTORED_REQUESTS;
 		this.authorize = opts.authorize;
+		this.receiptOnHold = opts.receiptOnHold ?? true;
 		this.log = opts.logger ?? noopLogger;
 		this.identity = opts.identity;
 		this.onMessage = opts.onMessage;
@@ -705,6 +714,8 @@ export class AgxClient {
 		opts?: {
 			timeoutMs?: number;
 			validate?: boolean;
+			/** Observe the task id after publication. A failing observer cannot change the result. */
+			onPublished?: (taskId: string) => void | Promise<void>;
 			/** Receives the responder's `working` updates, in `seq` order. It is
 			 * called without being awaited and never delays dispatch; a thrown
 			 * error or rejected promise is logged. */
@@ -1205,6 +1216,13 @@ export class AgxClient {
 		}
 
 		pending.published = true;
+		if (opts?.onPublished) {
+			try {
+				void Promise.resolve(opts.onPublished(taskId)).catch(() => undefined);
+			} catch {
+				// An observer cannot undo a published request.
+			}
+		}
 		// A result, the deadline, an abort, or an ordinary stop() may have settled
 		// the request during the publish and removed its record: do not write it
 		// back. A restart stop keeps it, so the next process can still collect the
@@ -1896,10 +1914,22 @@ export class AgxClient {
 			});
 		}
 		if (denied) {
-			// A denied task is NOT silently swallowed and is NOT auto-replied to: fall
-			// through to onMessage so a host that gates all inbound traffic there (peer
-			// registration, audit trail, counters) still sees it.
-			// Consistent with how an unserviceable task falls through in dispatchMessage.
+			// Keep host triage working even if a transport throws synchronously,
+			// rejects the promise, or returns a negative publish acknowledgement.
+			if (this.receiptOnHold) {
+				let published = false;
+				try {
+					const result = await this.transport.publishReceipt(msg.from, {
+						refEventId: msg.eventId,
+						contextId: msg.contextId,
+						status: "quarantined",
+					});
+					published = result.ok;
+				} catch {
+					// Avoid logging raw transport errors or private proposal content.
+				}
+				if (!published) this.log.warn?.("AGX: held receipt could not be published");
+			}
 			await this.onMessage?.(msg);
 			return;
 		}

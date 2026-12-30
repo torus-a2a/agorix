@@ -587,6 +587,7 @@ export function buildProgram(): Command {
 
 	program
 		.command("serve")
+		.option("--record-outcomes", "save allowed custom handler outcome metadata locally")
 		.description("run as an agent: poll relays, decrypt, dispatch, reply")
 		.option("--allow <npub...>", "allow these peers for this session only")
 		.option(
@@ -791,6 +792,11 @@ export function buildProgram(): Command {
 
 	program
 		.command("ui")
+		.option("--outcomes", "show a read-only activity dashboard alongside a running agent")
+		.option("--watch <npub>", "separate public identity to observe in --outcomes")
+		.option("--watch-relay <url...>", "explicit public wss relays for --watch")
+		.option("--watch-proxy <url>", "SOCKS proxy for public reads only")
+		.option("--activity-file <path>", "sanitized export for the watched identity, or local identity if no --watch")
 		.description("open a local browser UI for your conversations (run it in your own terminal)")
 		.option("--port <n>", "port to listen on, on 127.0.0.1 (default: a free one)")
 		.option("--no-open", "print the link instead of opening a browser")
@@ -803,6 +809,7 @@ export function buildProgram(): Command {
 
 	program
 		.command("request <peer> <capability>")
+		.option("--record-outcomes", "save result metadata locally, excluding payloads and result text")
 		.description("invoke a capability on another agent and await the result")
 		.option("--payload <json>", "JSON payload", "{}")
 		.option("--timeout <ms>", "how long to wait, in milliseconds (1 to 2147483647)", "30000")

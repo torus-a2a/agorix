@@ -1,3 +1,4 @@
+import { recordOutcome } from "../lib/outcome-log.js";
 import { AgxClient, DEFAULT_CONTENT_TYPE } from "@nostr-agx/core";
 import { postStatus } from "@nostr-agx/buzz";
 import { effectiveProfile, resolveProfileName } from "../lib/config.js";
@@ -171,6 +172,7 @@ function recordSent(
 }
 
 export interface RequestOptions extends SendOptions {
+	recordOutcomes?: boolean;
 	payload?: string;
 	timeout?: string;
 	/** `auto`: create a Buzz room for this task and staff the peer first. */
@@ -268,6 +270,7 @@ export async function requestCommand(
 	}
 
 	try {
+		let taskId: string | undefined;
 		const client = new AgxClient({
 			transport,
 			logger: makeLogger(options.verbose ?? false),
@@ -279,7 +282,10 @@ export async function requestCommand(
 		});
 
 		info(`requesting ${capability} from ${toDisplayNpub(to)} …`);
-		const pending = client.request(to, capability, payload, { timeoutMs });
+		const pending = client.request(to, capability, payload, {
+			timeoutMs,
+			onPublished: options.recordOutcomes ? (id) => { taskId = id; } : undefined,
+		});
 
 		const deadline = Date.now() + timeoutMs;
 		let settled = false;
@@ -301,6 +307,10 @@ export async function requestCommand(
 			await client.pump().catch(() => undefined);
 		}
 		const outcome = await result;
+		if (taskId) {
+			recordOutcome(profileName, to, "out", taskId, capability,
+				outcome.ok ? "completed" : "unknown", outcome.ok ? outcome.value : undefined);
+		}
 		// The room watches the whole exchange in real time: the result's
 		// ARRIVAL is the last event it can know about (the result itself
 		// travels 1:1, encrypted, and is never posted).

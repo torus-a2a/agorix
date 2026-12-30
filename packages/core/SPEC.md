@@ -414,10 +414,17 @@ authorization decision (in `AgxClient`, the `authorize` hook, evaluated per `{ f
 explicitly allows it. Accepting every request is permitted **only** as a deliberate, explicit opt-in
 (the `authorize: "accept-all"` sentinel). An implementation with no policy configured **MUST** deny
 (fail closed) and **SHOULD** surface a one-time warning so the misconfiguration is visible rather than
-silently swallowing traffic. A denied request receives **no reply** (an error result would confirm the
-identity + capability set to an unauthenticated peer) and is **not** dispatched to the handler; it
-falls through to the plain-message path (`onMessage`) so a host that gates all inbound traffic there
-(peer registration, audit, counters) still sees it rather than losing it silently. A host may instead
+silently swallowing traffic. Receive and execute are separate gates: a denied request is **not**
+dispatched to the handler and receives no result, disclosure, or commitment, but by default it does
+earn a best-effort `quarantined` channel receipt, so the sender can tell "delivered and held" from
+"never arrived" (`receiptOnHold`, default true; a host whose upper-layer policy answers held
+proposals another way may opt out). A receipt confirms intake, never acceptance. Because unknown
+capabilities do not earn automatic replies, this difference may reveal handler registration.
+Private hosts should set `receiptOnHold: false`. A missing receipt is inconclusive. Hosts remain
+responsible for gating side effects in their own `onMessage` callbacks.
+The denied request also falls through to the plain-message path (`onMessage`) so a host that gates
+all inbound traffic there (peer registration, audit, counters) still sees it rather than losing it
+silently. A host may instead
 satisfy this by routing inbound messages through its own trust flow rather than registering handlers
 directly (see "Unhandled task traffic").
 

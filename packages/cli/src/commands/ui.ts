@@ -1,3 +1,4 @@
+import { createOutcomes, type OutcomeOptions } from "../lib/ui/outcomes.js";
 import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -27,7 +28,7 @@ import {
 import { startUiServer, type UiAssets } from "../lib/ui/server.js";
 import type { UiStore } from "../lib/ui/store.js";
 
-export interface UiOptions {
+export interface UiOptions extends OutcomeOptions {
 	profile?: string;
 	port?: string;
 	/** Commander's `--no-open` sets this to false. */
@@ -60,7 +61,7 @@ export async function uiCommand(options: UiOptions): Promise<void> {
 
 	// The real message store, or a JSON file for trying the UI without a profile's mail.
 	// The real one takes the profile lock, so `serve` and `inbox` cannot run beside it.
-	let store: UiStore;
+	let store!: UiStore;
 	let releaseLock: () => void = () => undefined;
 	let closeSync: () => Promise<void> = async () => undefined;
 	// One transport for all sends in this UI process: one tsnet child, one
@@ -69,7 +70,10 @@ export async function uiCommand(options: UiOptions): Promise<void> {
 		profileName,
 		verbose: options.verbose ?? false,
 	});
-	if (options.devStore) {
+	const dashboard = createOutcomes(options, profileName, profile, identity);
+	if (dashboard) {
+		closeSync = dashboard.close;
+	} else if (options.devStore) {
 		if (process.env.AGX_UI_DEV_STORE !== "1") {
 			throw new AgxCliError("--dev-store is for tests only.", { exitCode: EXIT.usage, remediation: "Set AGX_UI_DEV_STORE=1 to use it." });
 		}
@@ -150,7 +154,7 @@ export async function uiCommand(options: UiOptions): Promise<void> {
 				? resolve(DEFAULT_DRAFT_DIR)
 				: null;
 
-		const deps: ApiDeps = {
+		const deps: ApiDeps | { outcomes: () => Promise<unknown> } = dashboard ?? {
 			store,
 			draftsDir,
 			composeDraft,
@@ -182,7 +186,7 @@ export async function uiCommand(options: UiOptions): Promise<void> {
 			lookupAgent: lookupElladexAgent,
 		};
 
-		const assets = loadAssets();
+		const assets = loadAssets(!!dashboard);
 		const server = await startUiServer({
 			api: deps,
 			assets: () => assets,
@@ -253,7 +257,7 @@ export async function uiCommand(options: UiOptions): Promise<void> {
 	}
 }
 
-function loadAssets(): UiAssets {
+function loadAssets(outcomes: boolean): UiAssets {
 	const here = dirname(fileURLToPath(import.meta.url));
 	const dir = join(here, "ui");
 	const read = (name: string): string => {
@@ -266,6 +270,7 @@ function loadAssets(): UiAssets {
 		}
 		return readFileSync(path, "utf8");
 	};
+	if (outcomes) return { html: read("outcomes.html"), js: read("outcomes.js"), css: read("outcomes.css") };
 	return { html: read("index.html"), js: read("app.js"), css: read("app.css") };
 }
 

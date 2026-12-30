@@ -30,7 +30,7 @@ export interface UiAssets {
 }
 
 export interface UiServerOptions {
-	api: ApiDeps;
+	api: ApiDeps | { outcomes: () => Promise<unknown> };
 	assets: () => UiAssets;
 	port?: number;
 	/** Idle exit in ms; 0 disables. */
@@ -80,6 +80,10 @@ export async function startUiServer(options: UiServerOptions): Promise<UiServer>
 			const verdict = security.authorizeApi(req);
 			if (!verdict.ok) {
 				return sendJson(res, verdict.status, { error: { code: "forbidden", message: verdict.reason } });
+			}
+			if ("outcomes" in options.api) {
+				if (method !== "GET" || url.pathname !== "/api/outcomes") return sendJson(res, 404, { error: "read only" });
+				return sendJson(res, 200, await options.api.outcomes());
 			}
 			let body: unknown = {};
 			if (method === "POST" || method === "PUT" || method === "PATCH" || method === "DELETE") {
@@ -152,10 +156,11 @@ export async function startUiServer(options: UiServerOptions): Promise<UiServer>
 		idle.unref();
 		timers.push(idle);
 	}
-	const sync = options.api.store.sync;
+	const store = "store" in options.api ? options.api.store : undefined;
+	const sync = store?.sync;
 	if (sync && options.syncEveryMs) {
 		const pull = (): void => {
-			void sync.call(options.api.store).catch((error: unknown) => options.onSyncError?.(error));
+			void sync.call(store).catch((error: unknown) => options.onSyncError?.(error));
 		};
 		pull();
 		const tick = setInterval(pull, options.syncEveryMs);

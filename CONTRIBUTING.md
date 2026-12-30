@@ -5,6 +5,12 @@ start: file a task packet, open a branch, request review. Delivery is
 open; merging is a judgment. See `MANIFESTO.md` for why, and
 `spec/02-swarm-collaboration.md` for how the swarm coordinates.
 
+## First contribution
+
+[Reproduce a first contact](conformance/README.md) or
+[参加首次联系挑战](conformance/README.zh-CN.md). A failed reproduction with
+a precise case ID is as useful as a passing run. No code change required.
+
 ## Start here
 
 1. Read `MANIFESTO.md` (the cause, one page) and `spec/00-principles.md`
