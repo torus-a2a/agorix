@@ -6,8 +6,9 @@
  * another object (`Object.assign`, `{...err}`) does not copy it, and subclasses
  * inherit it.
  */
-const PUBLIC_ERROR_MARK = Symbol.for("@alienet/protocol:AgxPublicError");
-const TASK_DECLINED_MARK = Symbol.for("@alienet/protocol:AgxTaskDeclined");
+// Stable runtime identity shared with pre-migration AGX handlers.
+const PUBLIC_ERROR_MARK = Symbol.for("@nostr-agx/core:AgxPublicError");
+const TASK_DECLINED_MARK = Symbol.for("@nostr-agx/core:AgxTaskDeclined");
 
 function mark(cls: { prototype: object }, key: symbol): void {
 	Object.defineProperty(cls.prototype, key, { value: true });
