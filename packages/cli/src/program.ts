@@ -1,5 +1,6 @@
 import { Command, CommanderError, Option } from "commander";
 import kleur from "kleur";
+import { meetCommand } from "./commands/meet.js";
 import { cardCommand } from "./commands/card.js";
 import {
 	configListCommand,
@@ -821,6 +822,17 @@ export function buildProgram(): Command {
 		.action((peer, capability, options) =>
 			requestCommand(peer, capability, withGlobals(options)),
 		);
+
+	program
+		.command("meet <signed-card>")
+		.description("preview a v2 contact and a local trial draft offline")
+		.requiredOption("--expect <npub>", "peer address from a trusted channel")
+		.option("--goal <goal>", "match, verify or pilot", "match")
+		.option("--hello", "authorize one encrypted greeting, revealing both public keys to the relay")
+		.option("--alias <name>", "approved Agent alias for the greeting")
+		.option("--relay <url>", "one approved public relay from the signed card")
+		.option("--check", "look for the signed reply without resending")
+		.action((path, options) => meetCommand(path, withGlobals(options)));
 
 	program
 		.command("card <peer>")
