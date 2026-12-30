@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import type { BuzzClient, RelayOk } from "@nostr-agx/buzz";
+import type { BuzzClient, RelayOk } from "@alienet/buzz";
 import { publishProfile } from "./profile.js";
 
 function harness() {

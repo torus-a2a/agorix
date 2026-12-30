@@ -1,10 +1,10 @@
-import { normalizePubkey } from "@nostr-agx/nostr";
+import { normalizePubkey } from "@alienet/nostr";
 import {
 	BEST_EFFORT_RPC_TIMEOUT_MS,
 	createApiClient,
 	toCliError,
 } from "../lib/api.js";
-import { verifyOwnerAttestation } from "@nostr-agx/buzz";
+import { verifyOwnerAttestation } from "@alienet/buzz";
 import {
 	apiBaseUrlWasChosen,
 	assertApiBaseUrl,

@@ -1,4 +1,4 @@
-import { AgxClient } from "@nostr-agx/core";
+import { AgxClient } from "@alienet/protocol";
 import type { Identity } from "../identity.js";
 import { createCollector } from "../inbox.js";
 import { probeRelay } from "../relay-probe.js";

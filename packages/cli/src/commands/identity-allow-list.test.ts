@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { toNpub } from "@nostr-agx/nostr";
+import { toNpub } from "@alienet/nostr";
 import kleur from "kleur";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { EXIT } from "../lib/errors.js";

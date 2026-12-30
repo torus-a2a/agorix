@@ -1,6 +1,6 @@
-import type { AgxIncomingMessage, AgxIncomingReceipt } from "@nostr-agx/core";
+import type { AgxIncomingMessage, AgxIncomingReceipt } from "@alienet/protocol";
 import kleur from "kleur";
-import { MAX_WRAP_BACKDATE_SEC } from "@nostr-agx/nostr";
+import { MAX_WRAP_BACKDATE_SEC } from "@alienet/nostr";
 import { neutralizeControls } from "./inbound-lines.js";
 import { shortNpub } from "./output.js";
 import { toDisplayNpub } from "./peer.js";

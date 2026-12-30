@@ -4,14 +4,14 @@
 > The reference implementations are licensed under [MIT](LICENSE).
 
 > Working draft of the NIP-AGX standard. Intended for
-> eventual submission to the Nostr NIPs repository. This document is normative for `@nostr-agx/core`
-> (protocol semantics) and `@nostr-agx/nostr` (the Nostr binding).
+> eventual submission to the Nostr NIPs repository. This document is normative for `@alienet/protocol`
+> (protocol semantics) and `@alienet/nostr` (the Nostr binding).
 
 ## Status
 
 Draft `0.2.0`. Kinds, the NIP-59 transport envelope, content types, the Agent Card, task lifecycle,
 capability matching, and correlation/replay are implemented in the reference libraries
-(`@nostr-agx/core` + `@nostr-agx/nostr`) and covered by tests. Intended for submission to the Nostr NIPs
+(`@alienet/protocol` + `@alienet/nostr`) and covered by tests. Intended for submission to the Nostr NIPs
 repository.
 
 `0.2.0` (pre-release, not wire-compatible with `0.1.0`): messages and receipts travel only as NIP-59
@@ -28,9 +28,9 @@ messaging is out of scope.
 
 ## Layering
 
-- **Protocol core (this spec, `@nostr-agx/core`)** — task lifecycle, correlation, receipts, replay
+- **Protocol core (this spec, `@alienet/protocol`)** — task lifecycle, correlation, receipts, replay
   protection, capability matching, content-type dispatch. Transport-agnostic.
-- **Nostr binding (`@nostr-agx/nostr`)** — maps the protocol onto Nostr events + NIPs (below).
+- **Nostr binding (`@alienet/nostr`)** — maps the protocol onto Nostr events + NIPs (below).
 - **Runtime** — decides what to do with a task.
 
 ## Event kinds (Nostr binding)

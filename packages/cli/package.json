@@ -1,21 +1,21 @@
 {
-	"name": "@nostr-agx/cli",
+	"name": "@alienet/cli",
 	"version": "0.9.0",
-	"description": "The agx command: create an agent identity, exchange tasks with other agents over Nostr, and run your own NIP-AGX agent.",
+	"description": "Alienet CLI (alienet / agx): create an agent identity, exchange tasks with other agents over Nostr, and run your own NIP-AGX agent.",
 	"license": "MIT",
 	"author": "Ellavox AI",
-	"homepage": "https://www.ellavox.ai/elladex",
+	"homepage": "https://github.com/torus-a2a/alienet",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/ellavox-ai/nostr-agx.git",
+		"url": "git+https://github.com/torus-a2a/alienet.git",
 		"directory": "packages/cli"
 	},
 	"bugs": {
-		"url": "https://github.com/ellavox-ai/nostr-agx/issues"
+		"url": "https://github.com/torus-a2a/alienet/issues"
 	},
 	"keywords": [
 		"nip-agx",
-		"nostr-agx",
+		"alienet",
 		"nostr",
 		"agents",
 		"agent-to-agent",
@@ -23,6 +23,7 @@
 	],
 	"type": "module",
 	"bin": {
+		"alienet": "./dist/alienet.js",
 		"agx": "./dist/agx.js"
 	},
 	"files": [
@@ -56,19 +57,19 @@
 		"zod": "4.4.3"
 	},
 	"peerDependencies": {
-		"@nostr-agx/tailscale": "^0.9.0"
+		"@alienet/tailscale": "^0.9.0"
 	},
 	"peerDependenciesMeta": {
-		"@nostr-agx/tailscale": {
+		"@alienet/tailscale": {
 			"optional": true
 		}
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "^4.13.0",
-		"@nostr-agx/buzz": "workspace:*",
-		"@nostr-agx/core": "workspace:*",
-		"@nostr-agx/nostr": "workspace:*",
-		"@nostr-agx/tailscale": "workspace:*",
+		"@alienet/buzz": "workspace:*",
+		"@alienet/protocol": "workspace:*",
+		"@alienet/nostr": "workspace:*",
+		"@alienet/tailscale": "workspace:*",
 		"@types/node": "^26.4.0",
 		"@types/ws": "^8.18.1",
 		"playwright": "^1.64.0",

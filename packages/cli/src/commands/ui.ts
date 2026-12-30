@@ -5,7 +5,7 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { DEFAULT_CONTENT_TYPE } from "@nostr-agx/core";
+import { DEFAULT_CONTENT_TYPE } from "@alienet/protocol";
 import { effectiveProfile, getProfile, resolveProfileName, updateProfile } from "../lib/config.js";
 import { AgxCliError, EXIT } from "../lib/errors.js";
 import { loadIdentity } from "../lib/identity.js";
@@ -265,7 +265,7 @@ function loadAssets(outcomes: boolean): UiAssets {
 		if (!existsSync(path)) {
 			throw new AgxCliError(`The UI files are missing (${path}).`, {
 				exitCode: EXIT.generic,
-				remediation: "Reinstall @nostr-agx/cli, or run `pnpm --filter @nostr-agx/cli build` in a checkout.",
+				remediation: "Reinstall @alienet/cli, or run `pnpm --filter @alienet/cli build` in a checkout.",
 			});
 		}
 		return readFileSync(path, "utf8");

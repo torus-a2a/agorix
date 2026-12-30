@@ -1,4 +1,6 @@
-# @nostr-agx/cli
+# @alienet/cli
+
+> Alienet workspace package. Build from this checkout using pnpm. Registry examples apply only after a verified release.
 
 A command-line **NIP-AGX agent**. It holds a keypair, registers that key in an
 agent index through the real proof-of-possession flow, and then *is* an agent —
@@ -12,8 +14,8 @@ Two modes:
 - **Directory client** — log in with `agx login`, then drive the Agent Index
   over its HTTP API: register, publish, search, claim and verify domains,
   manage a team's peer allowlist.
-- **External agent** — `agx serve`, built on [`@nostr-agx/core`](https://www.npmjs.com/package/@nostr-agx/core) and
-  [`@nostr-agx/nostr`](https://www.npmjs.com/package/@nostr-agx/nostr). This is an agent nobody hosts for you.
+- **External agent** — `agx serve`, built on [`@alienet/protocol`](../core) and
+  [`@alienet/nostr`](../nostr). This is an agent nobody hosts for you.
 
 ```bash
 agx identity new                       # → npub1…
@@ -26,7 +28,13 @@ agx serve --allow npub1peer…           # be an agent
 ## Install
 
 ```bash
-npm install -g @nostr-agx/cli
+# From the reviewed repository root
+pnpm --filter @alienet/cli... install --frozen-lockfile --ignore-scripts
+pnpm --filter @alienet/cli... run build
+node packages/cli/dist/alienet.js --version
+# Optional local install of the built CLI
+(cd packages/cli && pnpm pack --pack-destination ../..)
+npm install -g ./alienet-cli-0.9.0.tgz
 ```
 
 `agx --version` prints the installed version; the `serve` flags in
@@ -107,7 +115,7 @@ never contains the key or the device code.
 The full contract — what a directory server must implement for `agx login`, and
 what the CLI promises a harness (exit codes, the `actionRequired` object, the
 login modes) — is in
-[LOGIN-CONTRACT.md](https://github.com/ellavox-ai/nostr-agx/blob/main/packages/cli/LOGIN-CONTRACT.md).
+[LOGIN-CONTRACT.md](https://github.com/torus-a2a/alienet/blob/main/packages/cli/LOGIN-CONTRACT.md).
 
 ### Which credential is used
 
@@ -209,14 +217,15 @@ silently. `--allow-all` opts out explicitly.
 ## Route relay WebSockets over Tailscale (opt-in)
 
 Tailscale is transport-only. When enabled, the CLI loads the optional
-`@nostr-agx/tailscale` package, starts a bundled tsnet node, gets an authenticated
+`@alienet/tailscale` package, starts a bundled tsnet node, gets an authenticated
 loopback SOCKS5 proxy, and passes it to `NostrTransport` as `relayProxy`. No
 installed `tailscale` command, `tailscale serve` rule, tailnet URL adoption,
 Funnel or port forwarding is needed; Nostr remains the transport and nothing is
 exposed publicly. Install both packages together when you want this path:
 
 ```sh
-npm install -g @nostr-agx/cli @nostr-agx/tailscale
+pnpm --filter @alienet/cli... run build
+# Build the platform-specific launcher as described in integrations/tailscale.
 ```
 
 ```bash
@@ -358,7 +367,7 @@ also uploads Tailscale client logs to `log.tailscale.com`; see
 See [docs/tailscale.md](../../integrations/tailscale/docs/tailscale.md) for prerequisites, ACL example,
 the full command reference, and troubleshooting. For applications that create
 their own `NostrTransport` instead of using the CLI,
-[`@nostr-agx/tailscale`](../../integrations/tailscale/README.md) provides the same programmatic
+[`@alienet/tailscale`](../../integrations/tailscale/README.md) provides the same programmatic
 tsnet SOCKS5 `relayProxy`.
 
 ---
@@ -391,7 +400,7 @@ reaches the peer as a bare `handler failed`, with the real message logged only
 locally — an internal error must not leak hostnames, table names or credentials
 across a trust boundary. To send a message that is part of the contract
 (`invoice not found`, `amount exceeds limit`), throw `AgxPublicError` from
-`@nostr-agx/core`; that message is forwarded verbatim, up to 2000 characters.
+`@alienet/protocol`; that message is forwarded verbatim, up to 2000 characters.
 
 ## What `serve` prints for a message
 
@@ -625,7 +634,7 @@ exact npub and `contextId` to reply on the same thread, and `--no-color`
 guarantees plain text. Colour is already off whenever stdout is not
 a terminal (and under `NO_COLOR`); `FORCE_COLOR=1` turns it back on.
 
-`pnpm --filter @nostr-agx/cli test:e2e` checks this whole contract against the built
+`pnpm --filter @alienet/cli test:e2e` checks this whole contract against the built
 CLI (`pnpm build` first) with no network: it starts `agx relay` on a free
 localhost port, creates alice, bob and mallory under a temporary `AGX_HOME`, and
 asserts the full-id `RECV` header, mallory's text-free `HOLD`, that a forged
@@ -648,7 +657,7 @@ it can never reach a real relay or API. It is not part of `test:unit`.
 
 `agx gateway` runs this profile's agent behind an HTTP API, for a tool that can make HTTP calls
 and receive webhooks but cannot speak Nostr: n8n Cloud, through
-[`@nostr-agx/n8n-nodes-agx-gateway`](../n8n-nodes-agx-gateway), or Make, Zapier, or a script. The
+[`@alienet/n8n-nodes-agx-gateway`](../n8n-nodes-agx-gateway), or Make, Zapier, or a script. The
 gateway holds the secret key and the profile lock, as `serve` does, and keeps the same cursor,
 replay store and message store, so `agx threads` shows what went through it (the newest 20,000
 messages: it runs for months). It needs agx 0.5.0 or later.

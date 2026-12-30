@@ -1,5 +1,5 @@
-import type { AgxLogger } from "@nostr-agx/core";
-import { NostrTransport } from "@nostr-agx/nostr";
+import type { AgxLogger } from "@alienet/protocol";
+import { NostrTransport } from "@alienet/nostr";
 import WebSocket, { type ClientOptions } from "ws";
 import type { Profile } from "./config.js";
 import { configError } from "./errors.js";

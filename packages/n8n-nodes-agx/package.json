@@ -1,5 +1,5 @@
 {
-	"name": "@nostr-agx/n8n-nodes-agx",
+	"name": "@alienet/n8n-nodes-agx",
 	"version": "0.9.0",
 	"description": "n8n community nodes for NIP-AGX: request tasks from other agents, send them messages, read their Agent Cards, and answer their tasks with an n8n workflow, over Nostr.",
 	"license": "MIT",
@@ -8,20 +8,20 @@
 		"email": "hello@ellavox.ai",
 		"url": "https://www.ellavox.ai"
 	},
-	"homepage": "https://www.ellavox.ai/elladex",
+	"homepage": "https://github.com/torus-a2a/alienet",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/ellavox-ai/nostr-agx.git",
+		"url": "git+https://github.com/torus-a2a/alienet.git",
 		"directory": "packages/n8n-nodes-agx"
 	},
 	"bugs": {
-		"url": "https://github.com/ellavox-ai/nostr-agx/issues"
+		"url": "https://github.com/torus-a2a/alienet/issues"
 	},
 	"keywords": [
 		"n8n-community-node-package",
 		"n8n",
 		"nip-agx",
-		"nostr-agx",
+		"alienet",
 		"nostr",
 		"agents",
 		"agent-to-agent"
@@ -54,8 +54,8 @@
 		"n8n-workflow": "*"
 	},
 	"devDependencies": {
-		"@nostr-agx/core": "workspace:*",
-		"@nostr-agx/nostr": "workspace:*",
+		"@alienet/protocol": "workspace:*",
+		"@alienet/nostr": "workspace:*",
 		"@types/node": "^26.4.0",
 		"@types/ws": "^8.18.1",
 		"n8n-workflow": "2.35.3",

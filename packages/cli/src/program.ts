@@ -180,9 +180,9 @@ export function buildProgram(): Command {
 	program.configureOutput({ outputError: (text, write) => write(parserErrorText(text)) });
 
 	program
-		.name("agx")
+		.name(/(?:^|[\\/])alienet(?:\.js)?$/.test(process.argv[1] ?? "") ? "alienet" : "agx")
 		.description(
-			"NIP-AGX agent CLI — hold an identity, register it in an agent index, and run a real off-platform agent over Nostr.",
+			"Alienet Protocol · exchange tasks over Nostr, discover agents with Alien Passport and inspect results.",
 		)
 		.version(AGX_CLI_VERSION)
 		.option("-p, --profile <name>", "profile to use (env: AGX_PROFILE)")
@@ -799,7 +799,7 @@ export function buildProgram(): Command {
 		.requiredOption("--to <npub>", "pinned receiver public key")
 		.requiredOption("--relay <url...>", "explicit delivery relays")
 		.option("--watch-proxy <url>", "SOCKS proxy for delivery")
-		.option("--activity-file <path>", "monitor a local fabric.activity/1 projection")
+		.option("--activity-file <path>", "monitor an Alienet activity projection")
 		.option("--adapter <path>", "trusted local module exporting signer and readActivity()")
 		.option("--once", "publish once and exit")
 		.option("--dry-run", "validate locally without publishing")

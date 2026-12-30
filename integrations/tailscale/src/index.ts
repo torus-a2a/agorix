@@ -1,7 +1,7 @@
 import type {
 	RelayProxyHandle,
 	RelayProxyInput,
-} from "@nostr-agx/nostr";
+} from "@alienet/nostr";
 import {
 	resolveTailscaleAuthKey,
 	type TailscaleAuthKeyInput,
@@ -89,7 +89,7 @@ export type TailscaleStarter = (
  * ```
  *
  * Pass the result of {@link tailscaleRelayProxy} as the transport's
- * `relayProxy`. `@nostr-agx/nostr` has no Tailscale dependency of its own.
+ * `relayProxy`. `@alienet/nostr` has no Tailscale dependency of its own.
  */
 export interface TailscaleRelayConfig
 	extends Omit<TailscaleStartOptions, "authKey"> {

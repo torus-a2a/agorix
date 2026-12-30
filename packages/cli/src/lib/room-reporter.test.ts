@@ -2,9 +2,9 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { BuzzClient, RelayOk } from "@nostr-agx/buzz";
+import type { BuzzClient, RelayOk } from "@alienet/buzz";
 import { ActivityHub, createActivityContext } from "./activity.js";
-import { AgxPublicError, AgxTaskDeclined } from "@nostr-agx/core";
+import { AgxPublicError, AgxTaskDeclined } from "@alienet/protocol";
 import { RoomStatusReporter, roomFailureReason, shouldReactToRoomMessage } from "./room-reporter.js";
 import { RoomStore } from "./store/room-store.js";
 

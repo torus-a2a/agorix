@@ -1,4 +1,4 @@
-import { AgxClient } from "@nostr-agx/core";
+import { AgxClient } from "@alienet/protocol";
 import { effectiveProfile, resolveProfileName } from "../lib/config.js";
 import { AgxCliError, EXIT } from "../lib/errors.js";
 import { loadIdentity } from "../lib/identity.js";

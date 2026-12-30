@@ -1,4 +1,4 @@
-import { hexToBytes, localSigner, NostrTransport } from "@nostr-agx/nostr";
+import { hexToBytes, localSigner, NostrTransport } from "@alienet/nostr";
 import kleur from "kleur";
 import WebSocket, { WebSocketServer } from "ws";
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";

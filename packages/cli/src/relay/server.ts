@@ -19,7 +19,7 @@ import { NIP11_MEDIA_TYPE, relayInformation } from "../lib/relay-information.js"
  * WebSocket implementation that downgrades `wss://localhost` (localhost only, so
  * it cannot mask a scheme bug against a real host).
  *
- * Implements only what `@nostr-agx/nostr`'s relay pool uses: EVENT publish with an OK
+ * Implements only what `@alienet/nostr`'s relay pool uses: EVENT publish with an OK
  * reply, REQ with filters + EOSE and live matching events, CLOSE, NIP-01
  * replaceable events (kinds 0, 3, and 10000–19999 such as 11337 cards and 10002
  * relay lists), NIP-09 deletions (kind 5), and NIP-40 (expired events are not

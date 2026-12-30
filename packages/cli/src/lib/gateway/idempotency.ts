@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import { existsSync, readFileSync, renameSync } from "node:fs";
-import type { PendingRequestRecord, PendingRequestStore, RecoveredPendingRequest } from "@nostr-agx/core";
+import type { PendingRequestRecord, PendingRequestStore, RecoveredPendingRequest } from "@alienet/protocol";
 import { z } from "zod";
 import { gatewayTaskOperationsPath, writePrivateJson } from "../paths.js";
 import { ApiError } from "./http.js";

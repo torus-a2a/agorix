@@ -19,7 +19,7 @@ need tailnet DNS.
 From the repository root, after `pnpm install && pnpm build`:
 
 ```sh
-pnpm --filter @nostr-agx/tailscale example:two-agents-auth-key -- \
+pnpm --filter @alienet/tailscale example:two-agents-auth-key -- \
   --auth-key tskey-auth-... \
   --relay wss://relay.my-tailnet.ts.net
 ```
@@ -44,7 +44,7 @@ stdin:
 
 ```sh
 printf %s "$CLIENT_SECRET" | \
-  pnpm --filter @nostr-agx/tailscale example:two-agents-oauth -- \
+  pnpm --filter @alienet/tailscale example:two-agents-oauth -- \
     --client-id "$CLIENT_ID" \
     --client-secret-stdin \
     --relay wss://relay.my-tailnet.ts.net
@@ -87,7 +87,7 @@ client cannot choose them.
 ```sh
 # Terminal 1: the server creates a dummy client and prints its id/secret once.
 TAILSCALE_API_ACCESS_TOKEN=tskey-api-... \
-  pnpm --filter @nostr-agx/tailscale dummy-oauth:server
+  pnpm --filter @alienet/tailscale dummy-oauth:server
 ```
 
 Environment for the server:
@@ -106,7 +106,7 @@ Check the flow with the small client (it authenticates, mints a key, and prints 
 
 ```sh
 export DUMMY_OAUTH_CLIENT_ID=... DUMMY_OAUTH_CLIENT_SECRET=...  # printed by the server
-pnpm --filter @nostr-agx/tailscale dummy-oauth:client
+pnpm --filter @alienet/tailscale dummy-oauth:client
 ```
 
 Or run the full two-agent example against the dummy endpoint. The server answers
@@ -115,7 +115,7 @@ server-side:
 
 ```sh
 printf %s "$DUMMY_OAUTH_CLIENT_SECRET" | \
-  pnpm --filter @nostr-agx/tailscale example:two-agents-oauth -- \
+  pnpm --filter @alienet/tailscale example:two-agents-oauth -- \
     --client-id "$DUMMY_OAUTH_CLIENT_ID" \
     --client-secret-stdin \
     --token-url http://127.0.0.1:8788/oauth/token \
@@ -143,6 +143,6 @@ Service hosts; it does not allow the agent to connect. See
 4. The requester sends a task and prints the result; a `finally` block stops both agents and then
    the Tailscale node.
 
-`@nostr-agx/nostr` has no Tailscale dependency. For a single agent, `tailscaleRelayProxy({ authKey })`
+`@alienet/nostr` has no Tailscale dependency. For a single agent, `tailscaleRelayProxy({ authKey })`
 returns a lazy `relayProxy` that the transport owns instead; see the
 [package README](../README.md).

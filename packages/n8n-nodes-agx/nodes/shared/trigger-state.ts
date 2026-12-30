@@ -3,8 +3,8 @@ import {
 	InMemorySeenStore,
 	MAX_FUTURE_SKEW_SEC,
 	type SeenStore,
-} from "@nostr-agx/core";
-import { MAX_WRAP_BACKDATE_SEC } from "@nostr-agx/nostr";
+} from "@alienet/protocol";
+import { MAX_WRAP_BACKDATE_SEC } from "@alienet/nostr";
 import type { IDataObject } from "n8n-workflow";
 
 /**

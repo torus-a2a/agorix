@@ -1,5 +1,5 @@
-import type { AgxLogger } from "@nostr-agx/core";
-import { normalizePubkey } from "@nostr-agx/nostr";
+import type { AgxLogger } from "@alienet/protocol";
+import { normalizePubkey } from "@alienet/nostr";
 import { type Event, type EventTemplate } from "nostr-tools";
 import { randomUUID } from "node:crypto";
 import { isEncryptedRoomText, type RoomCipher } from "./cipher.js";

@@ -1,5 +1,5 @@
-import { AgxPublicError } from "@nostr-agx/core";
-import { localSigner, MAX_WRAP_BACKDATE_SEC, NostrTransport, toNpub } from "@nostr-agx/nostr";
+import { AgxPublicError } from "@alienet/protocol";
+import { localSigner, MAX_WRAP_BACKDATE_SEC, NostrTransport, toNpub } from "@alienet/nostr";
 import WebSocket from "ws";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { Agx } from "../nodes/Agx/Agx.node";

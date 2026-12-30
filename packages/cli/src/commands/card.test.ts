@@ -1,4 +1,4 @@
-import { AgxClient } from "@nostr-agx/core";
+import { AgxClient } from "@alienet/protocol";
 import {
 	type AgentCard,
 	type AgentSkill,
@@ -11,7 +11,7 @@ import {
 	resolvePeerCard,
 	signCardEvent,
 	toNpub,
-} from "@nostr-agx/nostr";
+} from "@alienet/nostr";
 import WebSocket from "ws";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { updateProfile } from "../lib/config.js";

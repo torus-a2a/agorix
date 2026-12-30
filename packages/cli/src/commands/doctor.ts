@@ -1,6 +1,6 @@
 import { chmodSync, existsSync } from "node:fs";
 import { hostname } from "node:os";
-import { GIFT_WRAP_KIND, normalizePubkey } from "@nostr-agx/nostr";
+import { GIFT_WRAP_KIND, normalizePubkey } from "@alienet/nostr";
 import kleur from "kleur";
 import WebSocket from "ws";
 import { createApiClient, toCliError } from "../lib/api.js";

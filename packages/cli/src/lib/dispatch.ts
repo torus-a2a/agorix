@@ -1,13 +1,13 @@
-import { CARD_KIND, fetchByFilterWithStatus, parsePeerCard, toNpub, type WebSocketImpl } from "@nostr-agx/nostr";
+import { CARD_KIND, fetchByFilterWithStatus, parsePeerCard, toNpub, type WebSocketImpl } from "@alienet/nostr";
 import type { Event } from "nostr-tools";
-import type { AgxLogger } from "@nostr-agx/core";
+import type { AgxLogger } from "@alienet/protocol";
 
 /**
  * `ctx.spawn` dispatch, `existing` mode: find an agent that advertises a
  * capability, through the same trust rules a direct request needs.
  *
  * Pipeline: a bounded card scan over the profile's relays (kind 11337, the
- * SSRF/fan-out discipline of `@nostr-agx/nostr` discovery) → capability match →
+ * SSRF/fan-out discipline of `@alienet/nostr` discovery) → capability match →
  * the caller's allowlist predicate (default-deny: discovery finds candidates,
  * authorization decides) → deterministic pick. Cards are claims; the allowlist
  * is the decision.

@@ -258,7 +258,7 @@ function portOpen(port: number): Promise<boolean> {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-function roomCa(): import("@nostr-agx/buzz").TlsCa | undefined {
+function roomCa(): import("@alienet/buzz").TlsCa | undefined {
 	return TLS_CERT ? readFileSync(TLS_CERT) : undefined;
 }
 

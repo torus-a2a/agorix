@@ -1,4 +1,4 @@
-import { bytesToHex, publicKeyFromSecret } from "@nostr-agx/nostr";
+import { bytesToHex, publicKeyFromSecret } from "@alienet/nostr";
 import type { Command } from "commander";
 import { generateSecretKey, nip19 } from "nostr-tools";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";

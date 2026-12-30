@@ -6,8 +6,8 @@
  * another object (`Object.assign`, `{...err}`) does not copy it, and subclasses
  * inherit it.
  */
-const PUBLIC_ERROR_MARK = Symbol.for("@nostr-agx/core:AgxPublicError");
-const TASK_DECLINED_MARK = Symbol.for("@nostr-agx/core:AgxTaskDeclined");
+const PUBLIC_ERROR_MARK = Symbol.for("@alienet/protocol:AgxPublicError");
+const TASK_DECLINED_MARK = Symbol.for("@alienet/protocol:AgxTaskDeclined");
 
 function mark(cls: { prototype: object }, key: symbol): void {
 	Object.defineProperty(cls.prototype, key, { value: true });
@@ -47,7 +47,7 @@ export class AgxPublicError extends Error {
 
 /**
  * Whether `value` is an {@link AgxPublicError}, from this copy of
- * `@nostr-agx/core` or another one. A handler loaded from its own install
+ * `@alienet/protocol` or another one. A handler loaded from its own install
  * (`agx serve --handler x.mjs`) imports a different copy of the class than the
  * client that runs it, and `instanceof` does not match across copies. Only the
  * class, or code that sets this registry key on purpose, carries the mark, so
@@ -103,7 +103,7 @@ export class AgxTaskDeclined extends Error {
 
 /**
  * Whether `value` is an {@link AgxTaskDeclined}, from this copy of
- * `@nostr-agx/core` or another one (see {@link isAgxPublicError}).
+ * `@alienet/protocol` or another one (see {@link isAgxPublicError}).
  */
 export function isAgxTaskDeclined(value: unknown): value is AgxTaskDeclined {
 	return value instanceof AgxTaskDeclined || hasMark(value, TASK_DECLINED_MARK);

@@ -2,7 +2,7 @@ import { AgxCliError, EXIT } from "../errors.js";
 
 /** Only the SDK surface the CLI uses. Imported as types so no Tailscale code is
  * loaded until a Tailscale-enabled command actually needs it. */
-export type TailscaleSdk = typeof import("@nostr-agx/tailscale");
+export type TailscaleSdk = typeof import("@alienet/tailscale");
 
 export type TailscaleRelayConfig = NonNullable<
 	Parameters<TailscaleSdk["startTailscaleRelayProxy"]>[0]
@@ -47,7 +47,7 @@ function missingSdkError(cause: unknown): AgxCliError {
 	return new AgxCliError("Tailscale support is not installed.", {
 		exitCode: EXIT.config,
 		remediation:
-			"Install the optional package alongside agx, then retry. For a global install:\n    npm install -g @nostr-agx/cli @nostr-agx/tailscale\nThe package was not found because: " +
+			"Build the optional @alienet/tailscale package from the same reviewed Alienet checkout, then retry.\nThe package was not found because: " +
 			detail,
 	});
 }
@@ -58,7 +58,7 @@ export async function loadTailscaleSdk(): Promise<TailscaleSdk> {
 			throw missingSdkError(cause);
 		});
 	}
-	sdkPromise ??= import("@nostr-agx/tailscale").catch((cause: unknown) => {
+	sdkPromise ??= import("@alienet/tailscale").catch((cause: unknown) => {
 		sdkPromise = undefined;
 		throw missingSdkError(cause);
 	});

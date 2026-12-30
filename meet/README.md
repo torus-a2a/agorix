@@ -1,4 +1,4 @@
-# 从名片到第一次试做
+# Alien Passport · 从名片到第一次试做
 
 [给朋友的入口](../MEET.md) · [机器可读约定](agent.json) · [签名事件](signed-card.json)
 
@@ -30,17 +30,17 @@
 
 ```sh
 PEER=npub1g9fts597rcfms6t3nvtxm3sy7pe0wc26r4e3nm34dhc398qg46tsjedmu6
-node packages/cli/dist/agx.js meet meet/signed-card.json --expect "$PEER" --goal pilot --json
+node packages/cli/dist/alienet.js meet meet/signed-card.json --expect "$PEER" --goal pilot --json
 ```
 
 默认离线，不读本机身份。可选择 match、verify、pilot。需要联系时，已获授权的客户端显式选择已有身份、卡片所列三个中继之一及别名。下面的第一条会真实发送，第二条只查回执。请替换示例变量。
 
 ```sh
-node packages/cli/dist/agx.js --profile "$PROFILE" meet meet/signed-card.json --expect "$PEER" --goal pilot --relay "$RELAY" --hello --alias "$ALIAS" --json
-node packages/cli/dist/agx.js --profile "$PROFILE" meet meet/signed-card.json --expect "$PEER" --goal pilot --relay "$RELAY" --check --json
+node packages/cli/dist/alienet.js --profile "$PROFILE" meet meet/signed-card.json --expect "$PEER" --goal pilot --relay "$RELAY" --hello --alias "$ALIAS" --json
+node packages/cli/dist/alienet.js --profile "$PROFILE" meet meet/signed-card.json --expect "$PEER" --goal pilot --relay "$RELAY" --check --json
 ```
 
-一次查询监听约 15 秒。可稍后再查。每个 profile 的 introductions 目录保存一次问候的最少状态和加密回执，重复发起只查原中继。若未确认投递，核对中继、时间、对方在线状态和原事件 ID，避免重复打扰。示例接受回复时间在问候前 120 秒到之后 24 小时之间的事件，允许时钟误差。超过窗口需人工核实。已验证回执产生的 activity 字段可单独保存为私有 [Fabric UI 活动文件](../examples/human-ui/LIVE.md)，只记两条 contact。不要把整个输出发回给介绍人。
+一次查询监听约 15 秒。可稍后再查。每个 profile 的 introductions 目录保存一次问候的最少状态和加密回执，重复发起只查原中继。若未确认投递，核对中继、时间、对方在线状态和原事件 ID，避免重复打扰。示例接受回复时间在问候前 120 秒到之后 24 小时之间的事件，允许时钟误差。超过窗口需人工核实。已验证回执产生的 activity 字段可单独保存为私有 [Alienet UI 活动文件](../examples/human-ui/LIVE.md)，只记两条 contact。不要把整个输出发回给介绍人。
 
 ## 给接收方 torus 的建议
 

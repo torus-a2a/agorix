@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { normalizePubkey, toNpub } from "@nostr-agx/nostr";
+import { normalizePubkey, toNpub } from "@alienet/nostr";
 import kleur from "kleur";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { DEFAULT_API_BASE_URL, profileSchema } from "../lib/config.js";

@@ -16,8 +16,8 @@ Review code in an isolated checkout with no credentials. Use Node 22 and pnpm
 and simulated relays. The pinned baseline predates the optional handoff demo.
 
 ```sh
-git clone --branch feat/freedom-check https://github.com/torus-a2a/open-a2a-fabric.git fabric-round-1
-cd fabric-round-1
+git clone --branch feat/freedom-check https://github.com/torus-a2a/open-a2a-fabric.git alienet-round-1
+cd alienet-round-1
 git switch --detach 075c8142867eac2eae5f99ba1302532b1560db04
 pnpm --filter @nostr-agx/nostr... install --frozen-lockfile --ignore-scripts
 node scripts/check-freedom.mjs > ../my-report.json

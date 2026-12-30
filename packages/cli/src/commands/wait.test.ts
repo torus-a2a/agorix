@@ -1,4 +1,4 @@
-import { DEFAULT_CONTENT_TYPE } from "@nostr-agx/core";
+import { DEFAULT_CONTENT_TYPE } from "@alienet/protocol";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { effectiveProfile, updateProfile } from "../lib/config.js";
 import { EXIT } from "../lib/errors.js";

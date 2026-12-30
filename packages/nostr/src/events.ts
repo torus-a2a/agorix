@@ -10,7 +10,7 @@ import {
 	parseReceiptPayload,
 	type ReceiptPayload,
 	type ReceiptStatus,
-} from "@nostr-agx/core";
+} from "@alienet/protocol";
 import type { Event } from "nostr-tools";
 import {
 	createRumor,
@@ -314,9 +314,9 @@ export async function signMessageEvent(params: {
 	contentType?: string;
 	/** Automated-reply depth to declare. Passed through rather than hardcoded —
 	 * unlike `role` below, which AGX does not interpret. See "Automated-reply
-	 * depth (normative)" in `@nostr-agx/core`'s SPEC.md. */
+	 * depth (normative)" in `@alienet/protocol`'s SPEC.md. */
 	autoDepth?: number;
-	/** Records quoted in support of `text`. See "Evidence" in `@nostr-agx/core`'s
+	/** Records quoted in support of `text`. See "Evidence" in `@alienet/protocol`'s
 	 * SPEC.md. Throws `AgxEvidenceInvalidError` when it does not fit the schema. */
 	evidence?: ExchangeEvidence;
 	/** NIP-13 difficulty to mine the wrap to (default {@link AGX_POW_BITS}). */

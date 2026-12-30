@@ -1,5 +1,5 @@
 {
-	"node": "@nostr-agx/n8n-nodes-agx.agxTrigger",
+	"node": "@alienet/n8n-nodes-agx.agxTrigger",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
 	"categories": ["Communication", "Development"],

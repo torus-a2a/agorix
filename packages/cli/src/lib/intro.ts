@@ -136,7 +136,7 @@ export const states = {
 
 export function brief(goal: keyof typeof ideas, state: keyof typeof states) {
 	return {
-		schema: "fabric.introduction/1",
+		schema: "alienet.introduction/1",
 		state,
 		relationship: states[state],
 		...ideas[goal],

@@ -1,4 +1,4 @@
-import { generateKeypair, toNpub } from "@nostr-agx/nostr";
+import { generateKeypair, toNpub } from "@alienet/nostr";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { sandbox } from "../../test/helpers.js";
 import { createGatewayKey, revokeGatewayKey, verifyGatewayKey } from "./keys.js";

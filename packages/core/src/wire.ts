@@ -4,7 +4,7 @@ import { AgxBodyTooLongError, AgxEvidenceInvalidError } from "./errors";
 /**
  * The AGX payload wire format — transport-agnostic. An A2A `Message`-shaped
  * payload (roles, parts, contextId) and a `Receipt` payload, carried inside
- * whatever confidential transport a binding provides (`@nostr-agx/nostr` carries them
+ * whatever confidential transport a binding provides (`@alienet/nostr` carries them
  * as the plaintext of a NIP-59 gift-wrapped rumor). A2A gives the *structure*; the transport gives
  * identity + integrity. The payload is labelled by a `contentType` so AGX stays
  * payload-agnostic: a peer dispatches on the content type and ignores what it
@@ -35,13 +35,13 @@ import { AgxBodyTooLongError, AgxEvidenceInvalidError } from "./errors";
 export const MAX_BODY = 27_400;
 
 /** Fallback BYTE ceiling, used ONLY when a transport does not implement
- * `canCarry` — see `AgxClient.fitsWire`. `@nostr-agx/nostr` does implement it, so on
+ * `canCarry` — see `AgxClient.fitsWire`. `@alienet/nostr` does implement it, so on
  * the Nostr path this constant is not consulted.
  *
  * 28_672 is the largest rumor (the inner NIP-44 plaintext) whose gift wrap
- * still fits a 65536-byte relay limit. `@nostr-agx/nostr` derives the same number as
+ * still fits a 65536-byte relay limit. `@alienet/nostr` derives the same number as
  * `INTEROP_MAX_PLAINTEXT_BYTES`; it is duplicated rather than imported because
- * `@nostr-agx/core` is transport-agnostic and must not depend on a binding, and the
+ * `@alienet/protocol` is transport-agnostic and must not depend on a binding, and the
  * two are pinned equal by a test so the duplicate cannot drift.
  *
  * Be clear about its weakness: the fallback compares the RAW text's bytes to
@@ -55,7 +55,7 @@ export const MAX_SUBJECT = 200;
 /** Cap on the `contentType` label in CHARACTERS.
  *
  * Named rather than inline because it is not only a validation bound: it sets
- * the largest `["content-type", …]` tag an event can carry, which `@nostr-agx/nostr`'s
+ * the largest `["content-type", …]` tag an event can carry, which `@alienet/nostr`'s
  * `worstCaseEventBytes` must budget for. Written as a literal in both places,
  * the event-size upper bound silently became an under-estimate whenever this
  * moved — so the envelope is derived from this constant instead. */
@@ -70,7 +70,7 @@ export const MAX_CONTENT_TYPE = 128;
  * one is what a CONFORMING PEER may send us, and we do not get to choose it —
  * NIP-44 caps plaintext at 65_535 bytes. Whether a body that large arrives is
  * up to the relay the RECIPIENT reads from: strfry's default `maxEventSize`
- * (65536, `INTEROP_MAX_EVENT_BYTES` in `@nostr-agx/nostr`) is below
+ * (65536, `INTEROP_MAX_EVENT_BYTES` in `@alienet/nostr`) is below
  * `MAX_CONFORMING_EVENT_BYTES`, so an operator who wants to receive full-size
  * bodies raises it above that on their own inbox relay.
  *
@@ -90,7 +90,7 @@ export const MAX_CONTENT_TYPE = 128;
  * conforming peer can cross, and leaves it a memory/storage guard against a
  * NON-conforming one rather than a protocol rule. Duplicated from
  * `NIP44_MAX_PLAINTEXT_BYTES` rather than imported, for the same reason
- * {@link MAX_BODY_BYTES} is: `@nostr-agx/core` must not depend on a binding. Pinned
+ * {@link MAX_BODY_BYTES} is: `@alienet/protocol` must not depend on a binding. Pinned
  * equal by a test. */
 export const MAX_INBOUND_BODY = 65_535;
 

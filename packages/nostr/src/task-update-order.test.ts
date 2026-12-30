@@ -5,7 +5,7 @@ import {
 	parseTaskEnvelope,
 	TASK_CONTENT_TYPE,
 	type TaskEnvelope,
-} from "@nostr-agx/core";
+} from "@alienet/protocol";
 import {
 	type Event,
 	type Filter,

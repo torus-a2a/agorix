@@ -9,11 +9,11 @@ export default defineConfig({
 	resolve: {
 		alias: [
 			{
-				find: "@nostr-agx/core",
+				find: "@alienet/protocol",
 				replacement: fileURLToPath(new URL("../../packages/core/src/index.ts", import.meta.url)),
 			},
 			{
-				find: "@nostr-agx/nostr",
+				find: "@alienet/nostr",
 				replacement: fileURLToPath(new URL("../../packages/nostr/src/index.ts", import.meta.url)),
 			},
 		],

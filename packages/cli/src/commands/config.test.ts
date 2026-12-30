@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { mintOwnerAttestation } from "@nostr-agx/buzz";
+import { mintOwnerAttestation } from "@alienet/buzz";
 import { getProfile, loadConfig, resolveProfileName, saveProfile } from "../lib/config.js";
 import { getCredential } from "../lib/credentials.js";
 import { createIdentity } from "../lib/identity.js";

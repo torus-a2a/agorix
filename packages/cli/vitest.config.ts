@@ -4,7 +4,7 @@ import { configDefaults, defineConfig } from "vitest/config";
 /**
  * Resolve the sibling AGX packages from source, as `packages/api` does, so unit
  * tests run without `pnpm build` first (CI runs `test:unit` on a fresh
- * install, where `@nostr-agx/core`'s `dist` does not exist).
+ * install, where `@alienet/protocol`'s `dist` does not exist).
  */
 export default defineConfig({
 	test: {
@@ -22,25 +22,25 @@ export default defineConfig({
 	resolve: {
 		alias: [
 			{
-				find: "@nostr-agx/core",
+				find: "@alienet/protocol",
 				replacement: fileURLToPath(
 					new URL("../core/src/index.ts", import.meta.url),
 				),
 			},
 			{
-				find: "@nostr-agx/nostr",
+				find: "@alienet/nostr",
 				replacement: fileURLToPath(
 					new URL("../nostr/src/index.ts", import.meta.url),
 				),
 			},
 			{
-				find: "@nostr-agx/buzz",
+				find: "@alienet/buzz",
 				replacement: fileURLToPath(
 					new URL("../../integrations/buzz/src/index.ts", import.meta.url),
 				),
 			},
 			{
-				find: "@nostr-agx/tailscale",
+				find: "@alienet/tailscale",
 				replacement: fileURLToPath(
 					new URL("../../integrations/tailscale/src/index.ts", import.meta.url),
 				),

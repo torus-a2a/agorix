@@ -1,4 +1,4 @@
-import type { NostrTransport } from "@nostr-agx/nostr";
+import type { NostrTransport } from "@alienet/nostr";
 import type { Profile } from "../config.js";
 import type { Identity } from "../identity.js";
 import { createTransport, makeLogger } from "../transport.js";

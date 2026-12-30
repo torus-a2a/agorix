@@ -1,4 +1,4 @@
-import { normalizePubkey, toNpub } from "@nostr-agx/nostr";
+import { normalizePubkey, toNpub } from "@alienet/nostr";
 import { usageError } from "./errors.js";
 import { holdsSecretKey } from "./secrets.js";
 

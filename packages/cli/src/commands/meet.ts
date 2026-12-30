@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { hexToBytes, publishToRelays } from "@nostr-agx/nostr";
+import { hexToBytes, publishToRelays } from "@alienet/nostr";
 import { getPublicKey, type Event } from "nostr-tools";
 import WebSocket from "ws";
 import { SocksProxyAgent } from "socks-proxy-agent";
@@ -91,7 +91,7 @@ export async function meetCommand(path: string, options: MeetOptions) {
 		const activity =
 			p && e
 				? {
-						schema: "fabric.activity/1",
+						schema: "alienet.activity/1",
 						owner: p.owner,
 						events: [
 							{

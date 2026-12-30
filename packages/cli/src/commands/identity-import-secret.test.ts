@@ -1,6 +1,6 @@
 import { chmodSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { hexToBytes } from "@nostr-agx/nostr";
+import { hexToBytes } from "@alienet/nostr";
 import { nip19 } from "nostr-tools";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { EXIT } from "../lib/errors.js";

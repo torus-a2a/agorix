@@ -301,10 +301,10 @@ const SAMPLES = [
     decision: 0,
   },
 ];
-const storeKey = "fabric.outcomes.preview.v1";
+const storeKey = "alienet.outcomes.preview.v1";
 let saved = {};
 try {
-  saved = JSON.parse(localStorage.getItem(storeKey) || "{}") || {};
+  saved = JSON.parse(localStorage.getItem(storeKey) ?? localStorage.getItem("fabric.outcomes.preview.v1") ?? "{}") || {};
 } catch {}
 let samples = saved.samples !== false,
   decisions = Array.isArray(saved.decisions)
@@ -989,7 +989,7 @@ function download(name, text, type = "text/markdown;charset=utf-8") {
 }
 function brief() {
   let data = [
-    "# Fabric 协作简报",
+    "# Alienet 协作简报",
     "生成于 " + new Date().toLocaleString("zh-CN"),
     "## 首次联系挑战",
     "以下为模拟中继自测。独立性未核实，需人工复核。",
@@ -1018,7 +1018,7 @@ function brief() {
             "- " + r.title + " · " + (decision(r.decision)?.choice || r.status),
         ),
     );
-  download("fabric-brief.md", data.join("\n\n"));
+  download("alienet-brief.md", data.join("\n\n"));
 }
 function validate(o) {
   const keys = Object.keys(CASES);

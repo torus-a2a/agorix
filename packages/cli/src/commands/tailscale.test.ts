@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { hostname } from "node:os";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import type { TailscaleStartOptions } from "@nostr-agx/tailscale";
+import type { TailscaleStartOptions } from "@alienet/tailscale";
 import { getProfile } from "../lib/config.js";
 import { setCredential } from "../lib/credentials.js";
 import { configPath, tailscaleSecretsPath } from "../lib/paths.js";

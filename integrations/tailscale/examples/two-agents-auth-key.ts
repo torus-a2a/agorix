@@ -10,7 +10,7 @@
  * From the repository root:
  *
  *   pnpm install && pnpm build
- *   pnpm --filter @nostr-agx/tailscale example:two-agents-auth-key -- \
+ *   pnpm --filter @alienet/tailscale example:two-agents-auth-key -- \
  *     --auth-key tskey-auth-... \
  *     --relay wss://relay.my-tailnet.ts.net
  *

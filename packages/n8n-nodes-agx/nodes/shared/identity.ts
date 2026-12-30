@@ -1,4 +1,4 @@
-import type { AgxLogger } from "@nostr-agx/core";
+import type { AgxLogger } from "@alienet/protocol";
 import {
 	type AgxSigner,
 	hexToBytes,
@@ -6,7 +6,7 @@ import {
 	NostrTransport,
 	publicKeyFromSecret,
 	toNpub,
-} from "@nostr-agx/nostr";
+} from "@alienet/nostr";
 import type {
 	ICredentialDataDecryptedObject,
 	Logger,
@@ -51,7 +51,7 @@ function urlProtocol(input: string): string | null {
 }
 
 /** Accept an `nsec1…` key or a bare 64-character hex secret, as the CLI does.
- * `@nostr-agx/nostr` deliberately exposes no nsec codec, so `nostr-tools`'
+ * `@alienet/nostr` deliberately exposes no nsec codec, so `nostr-tools`'
  * `nip19` is used directly. */
 export function parseSecretKey(input: string): Uint8Array {
 	const trimmed = input.trim();

@@ -12,7 +12,7 @@ it("only shows a scoped round and rejects extra data, duplicate evidence and cre
 			id: String(n).repeat(64),
 		});
 		const data = {
-			schema: "nostrjam.round/1",
+			schema: "alienet.round/1",
 			owner: "a".repeat(64),
 			peer: "b".repeat(64),
 			from: "a",
@@ -28,6 +28,7 @@ it("only shows a scoped round and rejects extra data, duplicate evidence and cre
 			writeFileSync(path, JSON.stringify({ ...data, ...x }));
 			return readRound(path, data.owner);
 		};
+		expect(read({ schema: "nostrjam.round/1" }).schema).toBe("alienet.round/1");
 		expect(read({}).reply).toBeUndefined();
 		expect(
 			read({ reply: { ...item(4), state: "delivered", summary: "Result", items: ["One"] } }).reply?.items,

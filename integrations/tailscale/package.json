@@ -1,21 +1,21 @@
 {
-	"name": "@nostr-agx/tailscale",
+	"name": "@alienet/tailscale",
 	"version": "0.9.0",
-	"description": "Opt-in Tailscale private-relay support for @nostr-agx/nostr: composable auth keys and a local tsnet SOCKS5 relay proxy.",
+	"description": "Opt-in Tailscale private-relay support for @alienet/nostr: composable auth keys and a local tsnet SOCKS5 relay proxy.",
 	"license": "MIT",
 	"author": "Ellavox AI",
-	"homepage": "https://www.ellavox.ai/elladex",
+	"homepage": "https://github.com/torus-a2a/alienet",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/ellavox-ai/nostr-agx.git",
+		"url": "git+https://github.com/torus-a2a/alienet.git",
 		"directory": "integrations/tailscale"
 	},
 	"bugs": {
-		"url": "https://github.com/ellavox-ai/nostr-agx/issues"
+		"url": "https://github.com/torus-a2a/alienet/issues"
 	},
 	"keywords": [
 		"nip-agx",
-		"nostr-agx",
+		"alienet",
 		"nostr",
 		"tailscale",
 		"tsnet",
@@ -57,11 +57,11 @@
 		"dummy-oauth:client": "tsx examples/dummy-oauth-client.ts"
 	},
 	"peerDependencies": {
-		"@nostr-agx/nostr": "^0.9.0"
+		"@alienet/nostr": "^0.9.0"
 	},
 	"devDependencies": {
-		"@nostr-agx/core": "workspace:*",
-		"@nostr-agx/nostr": "workspace:*",
+		"@alienet/protocol": "workspace:*",
+		"@alienet/nostr": "workspace:*",
 		"@types/node": "^26.4.0",
 		"@types/ws": "^8.18.1",
 		"socks-proxy-agent": "^10.1.0",

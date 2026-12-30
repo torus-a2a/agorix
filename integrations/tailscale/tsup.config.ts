@@ -12,5 +12,5 @@ export default defineConfig({
 	treeshake: true,
 	// The tsnet launcher is bundled in this package (src/launcher.ts + bin/).
 	// Only the host's transport stays external; it is a type-only dependency.
-	external: ["@nostr-agx/nostr"],
+	external: ["@alienet/nostr"],
 });

@@ -7,7 +7,7 @@ import {
 	localSigner,
 	publicKeyFromSecret,
 	toNpub,
-} from "@nostr-agx/nostr";
+} from "@alienet/nostr";
 import { nip19 } from "nostr-tools";
 import { z } from "zod";
 import { AgxCliError, configError, EXIT, usageError } from "./errors.js";
@@ -16,7 +16,7 @@ import { identityPath, isTooPermissive, writePrivateJson } from "./paths.js";
 /**
  * The agent's secp256k1 identity. Stored as hex — that is the form every call
  * site wants, and it keeps the file diffable; `agx identity export --nsec`
- * produces the portable NIP-19 form on demand. `@nostr-agx/core`/`@nostr-agx/nostr`
+ * produces the portable NIP-19 form on demand. `@alienet/protocol`/`@alienet/nostr`
  * deliberately expose no nsec codec, so `nostr-tools`' `nip19` is used directly.
  */
 

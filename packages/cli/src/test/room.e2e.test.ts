@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Event } from "nostr-tools";
-import { roomSealAad, aesRoomCipher, decodeRoomKey, encodeRoomKey, generateRoomKey, ROOM_SEAL_PREFIX } from "@nostr-agx/buzz";
+import { roomSealAad, aesRoomCipher, decodeRoomKey, encodeRoomKey, generateRoomKey, ROOM_SEAL_PREFIX } from "@alienet/buzz";
 import { startMockBuzzRelay, type MockBuzzRelay } from "./mock-buzz-relay.js";
 
 /** The v2 seal's AAD, rebuilt from a stored kind:9 event — what a member
@@ -24,7 +24,7 @@ function openStored(cipher: ReturnType<typeof aesRoomCipher>, event: Event): str
  * create → staff → post → archive end to end, plus the invariant that gives the
  * room layer its shape — a task envelope never enters a room message.
  *
- *   pnpm build && pnpm --filter @nostr-agx/cli vitest run src/test/room.e2e.test.ts
+ *   pnpm build && pnpm --filter @alienet/cli vitest run src/test/room.e2e.test.ts
  *
  * Not part of `test:unit`: it needs a fresh build.
  */
@@ -205,7 +205,7 @@ describe.skipIf(!existsSync(AGX))("room lifecycle e2e", () => {
 		const { roomId } = JSON.parse(created.stdout) as { roomId: string };
 
 		// Ask the mock to refuse this participant in the members report.
-		const { normalizePubkey } = await import("@nostr-agx/nostr");
+		const { normalizePubkey } = await import("@alienet/nostr");
 		const strangerHex = normalizePubkey(stranger);
 		expect(strangerHex).not.toBeNull();
 		relay.refuseInStaffReport(strangerHex as string);

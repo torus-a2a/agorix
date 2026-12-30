@@ -1,7 +1,7 @@
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { setTimeout as wait } from "node:timers/promises";
-import type { AgxSigner } from "@nostr-agx/nostr";
+import type { AgxSigner } from "@alienet/nostr";
 import { effectiveProfile, resolveProfileName } from "../lib/config.js";
 import { usageError } from "../lib/errors.js";
 import { loadIdentity } from "../lib/identity.js";

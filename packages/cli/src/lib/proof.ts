@@ -1,4 +1,4 @@
-import type { AgxSigner } from "@nostr-agx/nostr";
+import type { AgxSigner } from "@alienet/nostr";
 
 /**
  * Proof of possession — the anti-squatting control.

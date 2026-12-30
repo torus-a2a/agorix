@@ -6,8 +6,8 @@ import {
 	type PendingRequestRecord,
 	type PendingRequestStore,
 	parseTaskEnvelope,
-} from "@nostr-agx/core";
-import { MAX_WRAP_BACKDATE_SEC } from "@nostr-agx/nostr";
+} from "@alienet/protocol";
+import { MAX_WRAP_BACKDATE_SEC } from "@alienet/nostr";
 import { describe, expect, it, vi } from "vitest";
 import { type OperationDeps, runRecoveredTaskRequest, runTaskRequest } from "./operations.js";
 import { Requester } from "./requester.js";

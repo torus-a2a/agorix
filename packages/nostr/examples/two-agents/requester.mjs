@@ -19,13 +19,13 @@
  */
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { AgxClient } from "@nostr-agx/core";
+import { AgxClient } from "@alienet/protocol";
 import {
 	hexToBytes,
 	localSigner,
 	NostrTransport,
 	resolvePeerCard,
-} from "@nostr-agx/nostr";
+} from "@alienet/nostr";
 import WebSocket from "ws";
 import { chat, resolveLlmSetup } from "./llm.mjs";
 

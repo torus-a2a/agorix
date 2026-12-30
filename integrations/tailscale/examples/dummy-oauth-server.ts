@@ -9,7 +9,7 @@
  * ignored.
  *
  *   export TAILSCALE_API_ACCESS_TOKEN=tskey-api-...     # real token, needs auth_keys scope
- *   pnpm --filter @nostr-agx/tailscale dummy-oauth:server
+ *   pnpm --filter @alienet/tailscale dummy-oauth:server
  *
  * If DUMMY_OAUTH_CLIENT_ID / DUMMY_OAUTH_CLIENT_SECRET are not set, a random
  * dummy client is created at startup and printed once. Point the AGX example at

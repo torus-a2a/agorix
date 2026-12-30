@@ -20,8 +20,8 @@ export interface AgxTransportListenerOptions {
 }
 
 /**
- * The transport seam. A binding (e.g. `@nostr-agx/nostr`) implements confidential,
- * authenticated delivery between agent identities; `@nostr-agx/core` layers task
+ * The transport seam. A binding (e.g. `@alienet/nostr`) implements confidential,
+ * authenticated delivery between agent identities; `@alienet/protocol` layers task
  * lifecycle, correlation, receipts, replay protection, and capability matching on
  * top. Identities are opaque strings the binding understands (hex pubkey / npub
  * for Nostr).

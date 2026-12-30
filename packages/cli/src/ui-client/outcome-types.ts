@@ -14,7 +14,7 @@ export type Row = {
 };
 type Evidence = { id: string; at: string };
 export type Round = {
-	schema: "nostrjam.round/1";
+	schema: "alienet.round/1";
 	owner: string;
 	peer: string;
 	from: string;

@@ -7,8 +7,8 @@ import { waitCommand } from "./wait.js";
 const pulls = vi.hoisted(() => ({ made: 0, answered: 0 }));
 
 // The first `answered` pulls complete at once; any pull after them never does.
-vi.mock("@nostr-agx/core", async (importOriginal) => ({
-	...(await importOriginal<typeof import("@nostr-agx/core")>()),
+vi.mock("@alienet/protocol", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@alienet/protocol")>()),
 	AgxClient: class {
 		async start(): Promise<void> {}
 		async pump(): Promise<{ cursor: number; dispatched: number; complete: boolean }> {

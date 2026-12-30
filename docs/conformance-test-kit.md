@@ -17,7 +17,7 @@ WHEN an implementation runs `conformance/task-envelopes.json` THEN it SHALL acce
 ## Reference verification
 
 ```sh
-pnpm --filter @nostr-agx/core exec vitest run src/conformance.test.ts
+pnpm --filter @alienet/protocol exec vitest run src/conformance.test.ts
 ```
 
 Pass: every vector passes, vector IDs are unique, every valid vector includes its expected envelope, the vectors cover all four envelope types and all four `res` statuses, and the `spec` anchor resolves to a heading in the SPEC.

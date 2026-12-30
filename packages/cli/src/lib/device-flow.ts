@@ -686,7 +686,7 @@ export async function pollDeviceToken(
 					{
 						exitCode: EXIT.remote,
 						remediation:
-							`Upgrade agx (npm install -g @nostr-agx/cli), then start again:\n    ${rerun}`,
+							`Upgrade agx using a reviewed Alienet build, then start again:\n    ${rerun}`,
 					},
 				);
 		}

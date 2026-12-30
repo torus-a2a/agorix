@@ -1,4 +1,4 @@
-import { toNpub } from "@nostr-agx/nostr";
+import { toNpub } from "@alienet/nostr";
 import kleur from "kleur";
 import { type AgxApiClient, createApiClient, toCliError } from "../lib/api.js";
 import {

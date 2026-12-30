@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { once } from "node:events";
 import { generateSecretKey, getPublicKey } from "nostr-tools";
-import { localSigner, type NostrEvent } from "@nostr-agx/nostr";
+import { localSigner, type NostrEvent } from "@alienet/nostr";
 import { WebSocketServer } from "ws";
 import { newest, seal, mergeBatch, project, receiver, publisher } from "./outcome-sync.js";
 import { toDisplayNpub } from "./peer.js";
@@ -95,7 +95,7 @@ describe("owner activity replication", () => {
 		expect(new Set(f.rows.map((x) => x.peer)).size).toBe(1);
 	});
 	it("publishes over a WebSocket relay, suppresses unchanged snapshots and recovers encrypted cache after restart", async () => {
-		const home = mkdtempSync(join(tmpdir(), "fabric-sync-"));
+		const home = mkdtempSync(join(tmpdir(), "alienet-sync-"));
 		vi.stubEnv("AGX_HOME", home);
 		const server = new WebSocketServer({ host: "127.0.0.1", port: 0 });
 		await once(server, "listening");

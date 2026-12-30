@@ -1,7 +1,7 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { BuzzClient, postStatus } from "@nostr-agx/buzz";
-import { hexToBytes, localSigner } from "@nostr-agx/nostr";
+import { BuzzClient, postStatus } from "@alienet/buzz";
+import { hexToBytes, localSigner } from "@alienet/nostr";
 import kleur from "kleur";
 import WebSocket from "ws";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";

@@ -16,20 +16,20 @@ export default defineConfig([
 		shims: true,
 		// Bundled so the published CLI is self-contained apart from its runtime deps.
 		// That is why both sit in devDependencies: as `dependencies`, npm would still
-		// try to fetch them on `npm i -g @nostr-agx/cli`. Every bare import left in
+		// try to fetch them on `npm i -g @alienet/cli`. Every bare import left in
 		// dist/agx.js must be listed in `dependencies`.
-		noExternal: ["@nostr-agx/core", "@nostr-agx/nostr", "@nostr-agx/buzz"],
+		noExternal: ["@alienet/protocol", "@alienet/nostr", "@alienet/buzz"],
 		// `ws` is a real runtime dependency (the relay server needs WebSocketServer);
 		// never bundle a native-ish socket implementation.
-		// `socks-proxy-agent` (via `@nostr-agx/nostr`) is CommonJS. Bundling it
+		// `socks-proxy-agent` (via `@alienet/nostr`) is CommonJS. Bundling it
 		// into the ESM output leaves `require("events")`/`require("net")` calls
 		// that throw "Dynamic require ... is not supported" when a relay proxy
 		// is first used. Leave it as a runtime import instead.
-		// `@nostr-agx/tailscale` is an optional peer; it must stay a runtime
+		// `@alienet/tailscale` is an optional peer; it must stay a runtime
 		// dynamic import so ordinary installs do not fetch/load its ~100MB of
 		// bundled binaries. The CLI prints an actionable error only when the
 		// package is actually needed.
-		external: ["@nostr-agx/tailscale", "socks-proxy-agent", "ws"],
+		external: ["@alienet/tailscale", "socks-proxy-agent", "ws"],
 		banner: {
 			js: "#!/usr/bin/env node",
 		},
@@ -37,6 +37,8 @@ export default defineConfig([
 		// install resolves the bin and then fails with EACCES.
 		onSuccess: async () => {
 			await chmod("dist/agx.js", 0o755);
+			await writeFile("dist/alienet.js", '#!/usr/bin/env node\nimport "./agx.js";\n', { mode: 0o755 });
+			await chmod("dist/alienet.js", 0o755);
 		},
 	},
 	{

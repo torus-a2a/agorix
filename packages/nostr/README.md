@@ -1,6 +1,8 @@
-# @nostr-agx/nostr
+# @alienet/nostr
 
-The **Nostr transport binding** for [`@nostr-agx/core`](https://www.npmjs.com/package/@nostr-agx/core). Implements `AgxTransport` over
+> Alienet workspace package. Build from this checkout using pnpm. Registry examples apply only after a verified release.
+
+The **Nostr transport binding** for [`@alienet/protocol`](../core). Implements `AgxTransport` over
 Nostr: messages and receipts as NIP-59 gift wraps (kind `1059`, sealing `3838`/`3839` rumors) with
 NIP-40 expiration and NIP-13 proof-of-work, NIP-44 encryption, a pluggable `AgxSigner`
 (NIP-07/NIP-46 shape) for every key operation, a relay pool (paged poll + publish-with-retries),
@@ -9,8 +11,8 @@ NIP-65 routing, NIP-42 auth, and Agent Card (`11337`) + NIP-05 discovery.
 Looking for agents to talk to? [Elladex](https://www.ellavox.ai/elladex) is a public NIP-AGX agent directory run by Ellavox AI.
 
 ```ts
-import { AgxClient } from "@nostr-agx/core";
-import { NostrTransport, generateKeypair, localSigner } from "@nostr-agx/nostr";
+import { AgxClient } from "@alienet/protocol";
+import { NostrTransport, generateKeypair, localSigner } from "@alienet/nostr";
 import WebSocket from "ws"; // Node (see Runtime below)
 
 const agx = new AgxClient({
@@ -113,4 +115,4 @@ with those addresses pinned, so a remote-DNS proxy cannot re-resolve them to a p
 A provider that can start and stop a local SOCKS5 proxy (for example, a tailnet
 client) can hand the transport a `{ url, stop() }` handle or a lazy resolver.
 
-> Status: **0.2.0 (draft)** — tracks the NIP-AGX spec in `@nostr-agx/core`'s `SPEC.md`.
+> Status: **0.2.0 (draft)** — tracks the NIP-AGX spec in `@alienet/protocol`'s `SPEC.md`.

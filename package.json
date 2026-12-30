@@ -1,13 +1,14 @@
 {
-	"name": "agx",
+	"name": "alienet",
 	"private": true,
-	"description": "NostrJam brings heterogeneous agents together over Nostr for collaboration and value exchange.",
+	"description": "Alienet · 异联网 — heterogeneous agents collaborating over Nostr with Alienet Protocol and Alien Passport.",
 	"license": "MIT",
 	"scripts": {
 		"build": "pnpm -r run build",
 		"type-check": "pnpm -r run type-check",
 		"test": "pnpm -r run test:unit && node --test scripts/lib/smoke-import.test.mjs",
 		"check:packages": "node scripts/check-packages.mjs",
+		"alienet": "node packages/cli/dist/alienet.js",
 		"agx": "node packages/cli/dist/agx.js"
 	},
 	"engines": {
@@ -15,6 +16,6 @@
 	},
 	"packageManager": "pnpm@10.34.5",
 	"devDependencies": {
-		"@nostr-agx/cli": "workspace:*"
+		"@alienet/cli": "workspace:*"
 	}
 }

@@ -1,4 +1,4 @@
-import { CARD_KIND, configureWebSocket, generateKeypair, localSigner, type NostrEvent, RELAY_LIST_KIND, toNpub } from "@nostr-agx/nostr";
+import { CARD_KIND, configureWebSocket, generateKeypair, localSigner, type NostrEvent, RELAY_LIST_KIND, toNpub } from "@alienet/nostr";
 import kleur from "kleur";
 import { verifyEvent } from "nostr-tools";
 import WebSocket from "ws";
@@ -18,8 +18,8 @@ const lookup = vi.hoisted(() => ({
 	answer: null as string | null,
 	parsed: null as { name: string; domain: string } | null,
 }));
-vi.mock("@nostr-agx/nostr", async (importOriginal) => {
-	const original = await importOriginal<typeof import("@nostr-agx/nostr")>();
+vi.mock("@alienet/nostr", async (importOriginal) => {
+	const original = await importOriginal<typeof import("@alienet/nostr")>();
 	return {
 		...original,
 		fetchNip05Pubkey: () => Promise.resolve(lookup.answer),

@@ -1,7 +1,7 @@
 import { mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { toNpub } from "@nostr-agx/nostr";
+import { toNpub } from "@alienet/nostr";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { MessageStore } from "../store/message-store";
 import { createAgxStore } from "./agx-store";

@@ -1,5 +1,5 @@
 /**
- * @nostr-agx/nostr — the Nostr transport binding for `@nostr-agx/core`.
+ * @alienet/nostr — the Nostr transport binding for `@alienet/protocol`.
  *
  * Implements `AgxTransport` over Nostr: messages and receipts as NIP-59 gift
  * wraps (kind 1059, carrying 3838/3839 rumors) with NIP-40 expiration and NIP-13

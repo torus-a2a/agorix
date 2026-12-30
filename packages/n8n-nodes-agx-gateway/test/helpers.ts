@@ -3,8 +3,8 @@ import { createServer, type IncomingHttpHeaders, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { AgxClient } from "@nostr-agx/core";
-import { generateKeypair, localSigner, NostrTransport, toNpub } from "@nostr-agx/nostr";
+import { AgxClient } from "@alienet/protocol";
+import { generateKeypair, localSigner, NostrTransport, toNpub } from "@alienet/nostr";
 import type {
 	ICredentialDataDecryptedObject,
 	IDataObject,
@@ -135,7 +135,7 @@ function node(type: string, name: string): INode {
 	return {
 		id: `${name}-node`,
 		name,
-		type: `@nostr-agx/n8n-nodes-agx-gateway.${type}`,
+		type: `@alienet/n8n-nodes-agx-gateway.${type}`,
 		typeVersion: 1,
 		position: [0, 0],
 		parameters: {},

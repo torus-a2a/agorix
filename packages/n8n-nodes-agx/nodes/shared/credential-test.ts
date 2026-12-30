@@ -1,4 +1,4 @@
-import { CARD_KIND, fetchByAuthorWithStatus } from "@nostr-agx/nostr";
+import { CARD_KIND, fetchByAuthorWithStatus } from "@alienet/nostr";
 import WebSocket from "ws";
 import type {
 	ICredentialsDecrypted,

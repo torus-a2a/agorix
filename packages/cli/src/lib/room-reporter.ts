@@ -1,7 +1,7 @@
-import { postStatus } from "@nostr-agx/buzz";
-import type { BuzzClient } from "@nostr-agx/buzz";
+import { postStatus } from "@alienet/buzz";
+import type { BuzzClient } from "@alienet/buzz";
 import type { ActivityEvent, ActivitySink } from "./activity.js";
-import { AgxPublicError, AgxTaskDeclined, type AgxLogger, type Task } from "@nostr-agx/core";
+import { AgxPublicError, AgxTaskDeclined, type AgxLogger, type Task } from "@alienet/protocol";
 import { oneLineJson } from "./inbound-lines.js";
 import { toDisplayNpub } from "./peer.js";
 import { warn } from "./output.js";

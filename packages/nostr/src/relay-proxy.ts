@@ -353,7 +353,7 @@ function abandonRequest(instance: object, req: RecordedRequest): void {
 function droppedAgentError(): RelayProxyError {
 	return new RelayProxyError(
 		"The WebSocket implementation ignored the proxy agent.",
-		"The WebSocket constructor must forward its third argument (the options) to super — see withHandshakeTimeout in @nostr-agx/cli for the shape to copy.",
+		"The WebSocket constructor must forward its third argument (the options) to super — see withHandshakeTimeout in @alienet/cli for the shape to copy.",
 	);
 }
 

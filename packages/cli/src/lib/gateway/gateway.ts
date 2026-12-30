@@ -12,8 +12,8 @@ import {
 	parseTaskEnvelope,
 	type Task,
 	TASK_CONTENT_TYPE,
-} from "@nostr-agx/core";
-import { toNpub } from "@nostr-agx/nostr";
+} from "@alienet/protocol";
+import { toNpub } from "@alienet/nostr";
 import { effectiveProfile } from "../config.js";
 import { loadIdentity } from "../identity.js";
 import { createCollector } from "../inbox.js";
@@ -357,6 +357,8 @@ export async function startGateway(options: GatewayOptions): Promise<RunningGate
 		};
 
 		const client = new AgxClient({
+			// Private subscriptions must not disclose registered webhook capabilities to strangers.
+			receiptOnHold: false,
 			transport,
 			seen,
 			logger: options.logger,

@@ -1,5 +1,5 @@
-import { AgxClient, type AgxLogger } from "@nostr-agx/core";
-import { MAX_WRAP_BACKDATE_SEC } from "@nostr-agx/nostr";
+import { AgxClient, type AgxLogger } from "@alienet/protocol";
+import { MAX_WRAP_BACKDATE_SEC } from "@alienet/nostr";
 import { sleep } from "n8n-workflow";
 import { type AgxIdentity, createTransport } from "./identity";
 

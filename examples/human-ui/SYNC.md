@@ -8,7 +8,7 @@ Build both checkouts using the [live UI instructions](LIVE.md).
 ## Start the owner UI
 
 ```sh
-node packages/cli/dist/agx.js --profile "$RECEIVER_PROFILE" ui --outcomes \
+node packages/cli/dist/alienet.js --profile "$RECEIVER_PROFILE" ui --outcomes \
   --receive-sync --watch "$SENDER_NPUB" --watch-relay "$RELAY_1" "$RELAY_2"
 ```
 
@@ -27,7 +27,7 @@ you want the local task history included. See [coverage](LIVE.md). A failed
 or incomplete source read leaves the previous snapshot alone.
 
 ```sh
-node packages/cli/dist/agx.js --profile "$SENDER_PROFILE" sync-outcomes \
+node packages/cli/dist/alienet.js --profile "$SENDER_PROFILE" sync-outcomes \
   --owner "$SENDER_NPUB" --to "$RECEIVER_NPUB" --relay "$RELAY_1" "$RELAY_2" --dry-run
 ```
 

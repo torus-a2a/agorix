@@ -7,7 +7,7 @@ import {
 	parseNip05,
 	RELAY_LIST_KIND,
 	verifyEvent,
-} from "@nostr-agx/nostr";
+} from "@alienet/nostr";
 import kleur from "kleur";
 import { effectiveProfile, resolveProfileName } from "../lib/config.js";
 import { AgxCliError, EXIT } from "../lib/errors.js";

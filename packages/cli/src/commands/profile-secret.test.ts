@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { hexToBytes } from "@nostr-agx/nostr";
+import { hexToBytes } from "@alienet/nostr";
 import { nip19 } from "nostr-tools";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { getProfile, saveProfile } from "../lib/config.js";

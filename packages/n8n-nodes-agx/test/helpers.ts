@@ -1,10 +1,10 @@
-import { AgxClient } from "@nostr-agx/core";
+import { AgxClient } from "@alienet/protocol";
 import {
 	bytesToHex,
 	generateKeypair,
 	localSigner,
 	NostrTransport,
-} from "@nostr-agx/nostr";
+} from "@alienet/nostr";
 import type {
 	ICredentialDataDecryptedObject,
 	IDataObject,
@@ -71,7 +71,7 @@ export const quietLogger: Logger = {
 const NODE: INode = {
 	id: "test-node",
 	name: "AGX",
-	type: "@nostr-agx/n8n-nodes-agx.agx",
+	type: "@alienet/n8n-nodes-agx.agx",
 	typeVersion: 1,
 	position: [0, 0],
 	parameters: {},

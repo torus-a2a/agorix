@@ -8,7 +8,7 @@ import { defineConfig } from "tsup";
  *
  * Everything but `n8n-workflow` is bundled in, `ws` included, so the published
  * package has no runtime dependencies: n8n's installer has nothing to resolve, and
- * `@noble/hashes` (ESM-only, pulled in by `@nostr-agx/nostr`) never has to be
+ * `@noble/hashes` (ESM-only, pulled in by `@alienet/nostr`) never has to be
  * `require`d. `n8n-workflow` stays external because n8n supplies its own copy,
  * and node classes must share it (error classes are checked with instanceof).
  */

@@ -206,7 +206,7 @@ client or `agx room list` + a member REQ) and confirm the status arc
 - `undecryptable` bodies are forwarded **flagged as such**, never guessed at,
   and never re-sealed into the egress.
 
-**Implementation** (one file, no repo changes; `@nostr-agx/buzz` is already
+**Implementation** (one file, no repo changes; `@alienet/buzz` is already
 built in the checkout):
 
 ```js

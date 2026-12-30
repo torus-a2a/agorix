@@ -25,7 +25,7 @@ async function serve(listener: RequestListener): Promise<string> {
 	return `http://127.0.0.1:${(server.address() as AddressInfo).port}/`;
 }
 
-const AGX = "https://github.com/ellavox-ai/nostr-agx";
+const AGX = "https://github.com/torus-a2a/alienet";
 
 describe("localRelayHttpUrl", () => {
 	it.each([

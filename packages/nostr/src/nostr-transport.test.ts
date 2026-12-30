@@ -36,7 +36,7 @@ vi.mock("./discovery", async (importOriginal) => ({
 	}),
 }));
 
-import { MAX_BODY } from "@nostr-agx/core";
+import { MAX_BODY } from "@alienet/protocol";
 import { generateSecretKey, getPublicKey } from "nostr-tools";
 import {
 	__resetPeerRelayCacheForTests,
@@ -488,7 +488,7 @@ describe("publishMessage measures what it will actually sign", () => {
 	it("rejects a body canCarry accepts, once the REAL subject is counted", async () => {
 		// The literal is deliberate — calibrated to straddle a NIP-44 chunk
 		// boundary once the real subject is counted — so it must not quietly
-		// become a different case if MAX_BODY moves. @nostr-agx/core pins the value;
+		// become a different case if MAX_BODY moves. @alienet/protocol pins the value;
 		// this asserts it HERE too, so the failure lands in the suite that
 		// actually breaks rather than one package over.
 		expect(MAX_BODY).toBe(27_400);

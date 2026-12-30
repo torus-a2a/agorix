@@ -1,4 +1,4 @@
-import { agxEncodedJsonBytes } from "@nostr-agx/core";
+import { agxEncodedJsonBytes } from "@alienet/protocol";
 import { describe, expect, it, vi } from "vitest";
 import { buildCard, CARD_VERSION, TYPED_CARD_VERSION } from "./discovery";
 import {

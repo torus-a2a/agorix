@@ -17,8 +17,8 @@ import { sandbox } from "../test/helpers.js";
 import { meetCommand } from "./meet.js";
 
 const wire = vi.hoisted(() => ({ publish: vi.fn(), read: vi.fn() }));
-vi.mock("@nostr-agx/nostr", async (importOriginal) => ({
-	...(await importOriginal<typeof import("@nostr-agx/nostr")>()),
+vi.mock("@alienet/nostr", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@alienet/nostr")>()),
 	publishToRelays: wire.publish,
 }));
 vi.mock("ws", async () => {
@@ -76,6 +76,7 @@ it("previews offline, resumes one greeting, and emits contact evidence only on a
 		const report = () => JSON.parse(out.mock.calls.at(-1)![0]);
 		await meetCommand(path, options);
 		expect(report().state).toBe("preview");
+		expect(report().schema).toBe("alienet.introduction/1");
 		await expect(meetCommand(path, { ...greeting, relay: "wss://localhost" })).rejects.toThrow();
 		expect(wire.publish).not.toHaveBeenCalled();
 		expect(wire.read).not.toHaveBeenCalled();
@@ -112,6 +113,7 @@ it("previews offline, resumes one greeting, and emits contact evidence only on a
 		});
 		await meetCommand(path, { ...options, relay, check: true });
 		expect(report().state).toBe("verified");
+		expect(report().activity.schema).toBe("alienet.activity/1");
 		expect(report().activity.events.map((e: { status: string }) => e.status)).toEqual(["contact", "contact"]);
 		expect(JSON.stringify(report())).not.toContain("never reflect");
 		await meetCommand(path, greeting);

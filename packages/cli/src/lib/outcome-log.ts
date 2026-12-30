@@ -2,7 +2,7 @@ import { appendFileSync, existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { createHash, randomUUID } from "node:crypto";
 import { z } from "zod";
-import { normalizePubkey } from "@nostr-agx/nostr";
+import { normalizePubkey } from "@alienet/nostr";
 import { toDisplayNpub } from "./peer.js";
 import { profileDir } from "./paths.js";
 import { scanForSecrets } from "./ui/secrets-scan.js";
@@ -36,7 +36,11 @@ const entry = z
 	.strict()
 	.refine((r) => r.status === "contact" || !!(r.taskId && r.capability));
 const schema = z
-	.object({ schema: z.literal("fabric.activity/1"), owner: z.string(), events: z.array(entry).max(5000) })
+	.object({
+		schema: z.enum(["alienet.activity/1", "fabric.activity/1"]),
+		owner: z.string(),
+		events: z.array(entry).max(5000),
+	})
 	.strict();
 const filename = (profile: string) => join(profileDir(profile), "outcomes.jsonl");
 

@@ -1,4 +1,4 @@
-import { toNpub } from "@nostr-agx/nostr";
+import { toNpub } from "@alienet/nostr";
 import { finalizeEvent, getPublicKey, type Event, type EventTemplate } from "nostr-tools";
 import { describe, expect, it, vi } from "vitest";
 import type { BuzzClient, RelayOk } from "./client.js";

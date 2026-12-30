@@ -5,7 +5,7 @@
 export const AGX_CLI_VERSION = "0.9.0";
 
 /** Where this software lives: what an agx relay gives as its `software` (NIP-11). */
-export const AGX_SOFTWARE_URL = "https://github.com/ellavox-ai/nostr-agx";
+export const AGX_SOFTWARE_URL = "https://github.com/torus-a2a/alienet";
 
 const RELEASE_VERSION = /^\d{1,9}\.\d{1,9}\.\d{1,9}([-+][0-9A-Za-z.+-]{1,64})?$/;
 
