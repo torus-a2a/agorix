@@ -144,3 +144,13 @@ select {
 		max-width: 123px;
 	}
 }
+.sync-card {
+	margin: 0 22px 18px;
+	padding: 14px;
+	background: #f5f8f7;
+	border-radius: 12px;
+}
+.sync-card .tag {
+	width: fit-content;
+	margin-bottom: 8px;
+}
