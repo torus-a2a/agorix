@@ -31,7 +31,7 @@
 		"verbatimModuleSyntax": true,
 		"baseUrl": ".",
 		"paths": {
-			"@alienet/tailscale": [
+			"@agorix/tailscale": [
 				"../../integrations/tailscale/dist/index.d.ts"
 			]
 		}

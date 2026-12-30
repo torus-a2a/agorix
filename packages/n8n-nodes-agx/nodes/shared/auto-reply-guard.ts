@@ -1,11 +1,11 @@
-import { AutoReplyGuard } from "@alienet/protocol";
+import { AutoReplyGuard } from "@agorix/protocol";
 
 export {
 	type Admission,
 	AutoReplyGuard,
 	type AutoReplyLimits,
 	DEFAULT_AUTO_REPLY_LIMITS,
-} from "@alienet/protocol";
+} from "@agorix/protocol";
 
 /**
  * One guard per n8n process, shared by every AGX node in it.

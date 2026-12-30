@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
-import { hexToBytes } from "@alienet/nostr";
+import { hexToBytes } from "@agorix/nostr";
 import { nip19 } from "nostr-tools";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { createIdentity, saveIdentity } from "../lib/identity.js";

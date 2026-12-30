@@ -1,5 +1,5 @@
 import type { Event, Filter } from "nostr-tools";
-import { DEFAULT_SEEN_RETENTION_SEC } from "@alienet/protocol";
+import { DEFAULT_SEEN_RETENTION_SEC } from "@agorix/protocol";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // The relay pool talks to an untrusted relay: it must re-enforce the REQ filter

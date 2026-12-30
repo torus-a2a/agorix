@@ -8,7 +8,7 @@ import {
 	matchesCapability,
 	randomId,
 	type TaskStatusUpdate,
-} from "@alienet/protocol";
+} from "@agorix/protocol";
 import {
 	type AgxSigner,
 	fetchNip05Pubkey,
@@ -19,7 +19,7 @@ import {
 	resolvePeerRelays,
 	toNpub,
 	type WebSocketImpl,
-} from "@alienet/nostr";
+} from "@agorix/nostr";
 import type { NewOutboundMessage } from "../store/types.js";
 import { ApiError, integer, isRecord, mayHoldSecretKey, text } from "./http.js";
 import type { RecoveredTaskOperation } from "./idempotency.js";

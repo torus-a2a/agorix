@@ -10,7 +10,7 @@
  * `agx send`, and the held, allow and send flows go through the same code as
  * `agx inbox` and `agx held`. No network: temp AGX_HOME, relay on a free localhost port, everything removed at the end.
  *
- *   pnpm build && pnpm --filter @alienet/cli test:e2e:ui
+ *   pnpm build && pnpm --filter @agorix/cli test:e2e:ui
  *
  * Needs a Playwright Chromium (`pnpm exec playwright install chromium`), or
  * point AGX_UI_CHROMIUM at a Chrome/Chromium binary.

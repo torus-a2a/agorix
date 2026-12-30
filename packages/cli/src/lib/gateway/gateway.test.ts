@@ -4,8 +4,8 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { join } from "node:path";
 import { readdirSync, statSync } from "node:fs";
 import type { AddressInfo } from "node:net";
-import { AgxClient, AgxPublicError, DEFAULT_CONTENT_TYPE, TASK_CONTENT_TYPE } from "@alienet/protocol";
-import { generateKeypair, localSigner, MAX_WRAP_BACKDATE_SEC, NostrTransport, toNpub } from "@alienet/nostr";
+import { AgxClient, AgxPublicError, DEFAULT_CONTENT_TYPE, TASK_CONTENT_TYPE } from "@agorix/protocol";
+import { generateKeypair, localSigner, MAX_WRAP_BACKDATE_SEC, NostrTransport, toNpub } from "@agorix/nostr";
 import { nip19 } from "nostr-tools";
 import { encrypt } from "nostr-tools/nip49";
 import WebSocket from "ws";

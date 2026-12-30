@@ -1,4 +1,4 @@
-import { AgxPublicError } from "@alienet/protocol";
+import { AgxPublicError } from "@agorix/protocol";
 import type { INodeExecutionData, IRun } from "n8n-workflow";
 
 /** Which part of the last node's output becomes the task result. */

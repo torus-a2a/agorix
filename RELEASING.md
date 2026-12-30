@@ -1,11 +1,11 @@
 # Releasing
 
-The new workspace targets the `@alienet` npm scope. Before publishing, verify ownership of the scope, configure trusted publishing and check the repository URL. The rename alone does not publish packages. Core and nostr are built with `tsup` as
+The new workspace targets the `@agorix` npm scope. Before publishing, verify ownership of the scope, configure trusted publishing and check the repository URL. The rename alone does not publish packages. Core and nostr are built with `tsup` as
 ESM + CJS + `.d.ts`, the CLI as one ESM bundle, and the n8n nodes as one CommonJS file per node
 (n8n `require`s them); the gateway n8n nodes are plain `tsc` output, with nothing bundled.
-`@alienet/tailscale` (`integrations/tailscale`) is built with `tsup` and also ships the Go tsnet
+`@agorix/tailscale` (`integrations/tailscale`) is built with `tsup` and also ships the Go tsnet
 launcher for each platform in `bin/`, which is not checked in: `make -C
-integrations/tailscale/launcher stage` builds it (Go from `launcher/go.mod`). `@alienet/buzz`
+integrations/tailscale/launcher stage` builds it (Go from `launcher/go.mod`). `@agorix/buzz`
 (`integrations/buzz`) is built with `tsup` as ESM + CJS + `.d.ts`; the CLI also bundles it. Release
 them all together at the same version.
 
@@ -15,8 +15,8 @@ built from.
 
 1. Bump `version` in `packages/core`, `packages/nostr`, `packages/cli`, `packages/n8n-nodes-agx`,
    `packages/n8n-nodes-agx-gateway`, `integrations/tailscale` and `integrations/buzz`
-   `package.json`, the peer ranges on `@alienet/tailscale` (in `packages/cli`), `@alienet/nostr`
-   (in `integrations/tailscale` and `integrations/buzz`) and `@alienet/protocol` (in
+   `package.json`, the peer ranges on `@agorix/tailscale` (in `packages/cli`), `@agorix/nostr`
+   (in `integrations/tailscale` and `integrations/buzz`) and `@agorix/protocol` (in
    `integrations/buzz`) — a `^0.x` range does not reach the next minor — plus
    `AGX_CORE_VERSION` (`packages/core/src/index.ts`), `AGX_NOSTR_VERSION`
    (`packages/nostr/src/index.ts`) and `AGX_CLI_VERSION` (`packages/cli/src/lib/version.ts`; `version.test.ts` fails if it
@@ -49,10 +49,10 @@ built from.
 
 The workflow authenticates with npm Trusted Publishing, so no token is stored in the repository.
 On npmjs.com, open each package's **Settings → Trusted Publisher**, choose GitHub Actions, and
-enter the repository `torus-a2a/alienet` and the workflow `publish.yml`.
+enter the actual repository name (`torus-a2a/open-a2a-fabric` until the in-place rename to `torus-a2a/agorix`) and the workflow `publish.yml`.
 
 npm only lets you add a trusted publisher to a package that already exists. For a package's first release
-(`@alienet/buzz` has none until 0.8.0 is published), add a granular npm access token with publish rights to
+(`@agorix/buzz` has none until 0.8.0 is published), add a granular npm access token with publish rights to
 the scope as the repository secret `NPM_TOKEN`; the workflow uses it while it is set, still with
 provenance. Configure the trusted publisher afterwards and delete the secret.
 

@@ -9,7 +9,7 @@
  */
 import { createInterface } from "node:readline/promises";
 import { stdin, stdout } from "node:process";
-import { AgxClient } from "@alienet/protocol";
+import { AgxClient } from "@agorix/protocol";
 import WebSocket from "ws";
 import { generateKeypair, localSigner, NostrTransport } from "../src/index";
 

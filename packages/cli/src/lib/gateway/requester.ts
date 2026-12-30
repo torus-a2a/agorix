@@ -7,8 +7,8 @@ import {
 	type RecoveredPendingRequest,
 	type SeenStore,
 	type TaskStatusUpdate,
-} from "@alienet/protocol";
-import { MAX_WRAP_BACKDATE_SEC } from "@alienet/nostr";
+} from "@agorix/protocol";
+import { MAX_WRAP_BACKDATE_SEC } from "@agorix/nostr";
 import { MAX_BACKGROUND_TASKS_IN_FLIGHT, MAX_TASK_OPERATIONS_IN_FLIGHT } from "./idempotency.js";
 import { MAX_TASK_TIMEOUT_SEC } from "./operations.js";
 

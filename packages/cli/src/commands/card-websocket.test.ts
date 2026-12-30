@@ -5,7 +5,7 @@ import {
 	publishToRelays,
 	RELAY_LIST_KIND,
 	toNpub,
-} from "@alienet/nostr";
+} from "@agorix/nostr";
 import kleur from "kleur";
 import WebSocket from "ws";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";

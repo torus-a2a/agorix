@@ -10,7 +10,7 @@ import { agx, jsonDocuments, sandbox } from "../test/helpers.js";
 
 type Check = { name: string; verdict: string; detail: string; remediation?: string };
 
-const AGX = "https://github.com/torus-a2a/alienet";
+const AGX = "https://github.com/torus-a2a/agorix";
 const [major, minor] = AGX_CLI_VERSION.split(".");
 const LATER_MINOR = `${major}.${Number(minor) + 10}.0`;
 

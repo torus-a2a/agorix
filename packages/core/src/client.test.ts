@@ -2694,7 +2694,7 @@ describe("AgxClient task request/response", () => {
 		await expect(p2).rejects.not.toThrow(/db-host/);
 	});
 
-	describe("an error class from another copy of @alienet/protocol", () => {
+	describe("an error class from another copy of @agorix/protocol", () => {
 		// A handler loaded from its own install (`agx serve --handler x.mjs`)
 		// imports a different copy of these classes than the client that runs it,
 		// and `instanceof` does not match across copies.

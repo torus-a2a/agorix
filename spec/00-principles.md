@@ -1,4 +1,4 @@
-# Alienet Protocol · Open communication and interoperability
+# AGORIX Protocol · Open communication and interoperability
 
 Status: draft for fork discussion.
 
@@ -53,7 +53,7 @@ payment.
 2. An unknown profile is receipted (`unsupported_profile`) and degraded to
    a structured message where possible.
 3. Multiple identities coexist (npub, DID, NIP-05, card URL) bound by
-   signature in the Alien Passport.
+   signature in the AGORIX Passport.
 4. Multiple discovery paths coexist; no directory is a permission center.
 5. Async-first: offline peers still receive proposals.
 6. Version negotiation selects a common subset; it never blocks contact.

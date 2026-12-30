@@ -1,21 +1,21 @@
 {
-	"name": "@alienet/nostr",
+	"name": "@agorix/nostr",
 	"version": "0.9.0",
-	"description": "Nostr transport for @alienet/protocol: end-to-end encrypted task exchange between agents, with relay routing and authentication, Agent Cards and NIP-05 domain checks.",
+	"description": "Nostr transport for @agorix/protocol: end-to-end encrypted task exchange between agents, with relay routing and authentication, Agent Cards and NIP-05 domain checks.",
 	"license": "MIT",
 	"author": "Ellavox AI",
-	"homepage": "https://github.com/torus-a2a/alienet",
+	"homepage": "https://github.com/torus-a2a/open-a2a-fabric",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/torus-a2a/alienet.git",
+		"url": "git+https://github.com/torus-a2a/open-a2a-fabric.git",
 		"directory": "packages/nostr"
 	},
 	"bugs": {
-		"url": "https://github.com/torus-a2a/alienet/issues"
+		"url": "https://github.com/torus-a2a/open-a2a-fabric/issues"
 	},
 	"keywords": [
 		"nip-agx",
-		"alienet",
+		"agorix",
 		"nostr",
 		"nip-44",
 		"nip-59",
@@ -51,7 +51,7 @@
 	},
 	"dependencies": {
 		"@noble/hashes": "2.0.1",
-		"@alienet/protocol": "workspace:*",
+		"@agorix/protocol": "workspace:*",
 		"nostr-tools": "^2.25.0"
 	},
 	"peerDependencies": {

@@ -3,13 +3,13 @@ import {
 	agxEncodedJsonBytes,
 	parseAgxAgentCardExtension,
 	parseAgxAgentSkill,
-} from "@alienet/protocol";
+} from "@agorix/protocol";
 import type {
 	AgxAgentCardExtension,
 	AgxAgentCardMetadataWarning,
 	AgxAgentSkill,
 	AgxJsonSchema,
-} from "@alienet/protocol";
+} from "@agorix/protocol";
 import { z } from "zod";
 
 export type AgentSkill = AgxAgentSkill;

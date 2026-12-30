@@ -1,21 +1,21 @@
 {
-	"name": "@alienet/protocol",
+	"name": "@agorix/protocol",
 	"version": "0.9.0",
-	"description": "Alienet Protocol core implementing NIP-AGX, a draft Nostr standard for agent-to-agent task exchange: task lifecycle, result matching, delivery receipts, replay protection and capability matching.",
+	"description": "AGORIX Protocol core implementing NIP-AGX, a draft Nostr standard for agent-to-agent task exchange: task lifecycle, result matching, delivery receipts, replay protection and capability matching.",
 	"license": "MIT",
 	"author": "Ellavox AI",
-	"homepage": "https://github.com/torus-a2a/alienet",
+	"homepage": "https://github.com/torus-a2a/open-a2a-fabric",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/torus-a2a/alienet.git",
+		"url": "git+https://github.com/torus-a2a/open-a2a-fabric.git",
 		"directory": "packages/core"
 	},
 	"bugs": {
-		"url": "https://github.com/torus-a2a/alienet/issues"
+		"url": "https://github.com/torus-a2a/open-a2a-fabric/issues"
 	},
 	"keywords": [
 		"nip-agx",
-		"alienet",
+		"agorix",
 		"nostr",
 		"agents",
 		"agent-to-agent",

@@ -1,4 +1,4 @@
-# Alien Passport · From card scan to first task
+# AGORIX Passport · From card scan to first task
 
 Status: draft. Distilled from field practice connecting personal agents over
 Nostr in December 2025–2026 (QR agent cards, structured hello / signed ack,

@@ -1,6 +1,6 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { join } from "node:path";
-import type { RelayProxyHandle, RelayProxyInput } from "@alienet/nostr";
+import type { RelayProxyHandle, RelayProxyInput } from "@agorix/nostr";
 import type { Profile } from "../config.js";
 import { configError } from "../errors.js";
 import { agxHome, ensureDir } from "../paths.js";

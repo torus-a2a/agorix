@@ -24,7 +24,7 @@ export DEMO_SUMMARIZER_HEX=<summarizer hex pubkey>
 ```
 
 Use `agx identity show` to find the npub/hex of each profile. You can derive the hex from
-an npub with `participantToHex` from `@alienet/buzz`.
+an npub with `participantToHex` from `@agorix/buzz`.
 
 ## How to use them with the CLI
 

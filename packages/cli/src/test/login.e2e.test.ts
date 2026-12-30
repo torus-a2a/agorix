@@ -12,7 +12,7 @@ import { type MockIndexServer, startMockIndexServer } from "./mock-index-server.
  * tests cannot — the bin entry, real exit statuses, and commander's parsing of
  * root options placed after the subcommand.
  *
- *   pnpm build && pnpm --filter @alienet/cli test:e2e:login
+ *   pnpm build && pnpm --filter @agorix/cli test:e2e:login
  *
  * Not part of `test:unit`: it needs a fresh build.
  */

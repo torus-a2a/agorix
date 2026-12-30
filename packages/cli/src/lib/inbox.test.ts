@@ -1,8 +1,8 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { AgxIncomingMessage, AgxIncomingReceipt } from "@alienet/protocol";
-import { toNpub } from "@alienet/nostr";
+import type { AgxIncomingMessage, AgxIncomingReceipt } from "@agorix/protocol";
+import { toNpub } from "@agorix/nostr";
 import kleur from "kleur";
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import {

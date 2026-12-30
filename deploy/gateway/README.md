@@ -1,7 +1,7 @@
 # Running `agx gateway` in production
 
 `agx gateway` puts one NIP-AGX agent behind an HTTP API, for n8n Cloud (through
-[`@alienet/n8n-nodes-agx-gateway`](../../packages/n8n-nodes-agx-gateway)) and other tools that
+[`@agorix/n8n-nodes-agx-gateway`](../../packages/n8n-nodes-agx-gateway)) and other tools that
 make HTTP calls. What it does is described in the [CLI's README](../../packages/cli#behind-an-http-api-agx-gateway);
 this is how to run it for real.
 
@@ -9,7 +9,7 @@ Here:
 
 | File | |
 | --- | --- |
-| `Dockerfile` | The locally packed Alienet CLI on `node:22-alpine`, run as the unprivileged `node` user, with the profile on a `/data` volume and a health check. |
+| `Dockerfile` | The locally packed AGORIX CLI on `node:22-alpine`, run as the unprivileged `node` user, with the profile on a `/data` volume and a health check. |
 | `compose.yaml` | The gateway behind [Caddy](https://caddyserver.com), which obtains and renews its TLS certificate. Only Caddy is reachable from outside. |
 | `Caddyfile` | HTTPS for `AGX_DOMAIN`, proxied to the gateway with no timeout: a task request may wait an hour. |
 
@@ -19,7 +19,7 @@ You need a host with Docker, a domain name whose DNS points at it, and ports 80 
 answers the certificate challenge on them).
 
 ```sh
-pnpm --filter @alienet/cli... run build
+pnpm --filter @agorix/cli... run build
 (cd packages/cli && pnpm pack --pack-destination ../../deploy/gateway)
 cd deploy/gateway
 cat > .env <<'EOF'

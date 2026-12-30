@@ -1,11 +1,11 @@
-import { parseTaskEnvelope, TASK_CONTENT_TYPE } from "@alienet/protocol";
+import { parseTaskEnvelope, TASK_CONTENT_TYPE } from "@agorix/protocol";
 
 /**
  * Which typed capabilities `agx serve` answers. Pure, so the one decision that
  * makes a watch sign and publish results on its own can be tested on its own.
  *
  * `--no-tasks` registers NO handler — not the built-in `invoice.review`
- * stand-in, not `agx.ping`. With nothing registered, `@alienet/protocol` consumes no
+ * stand-in, not `agx.ping`. With nothing registered, `@agorix/protocol` consumes no
  * task request: every one falls through to `onMessage` and prints like any
  * other message (RECV, or HOLD under `--allowed-only`), and no receipt or
  * result is ever published.

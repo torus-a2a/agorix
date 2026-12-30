@@ -1,5 +1,5 @@
 import { beforeEach, expect, it, vi } from "vitest";
-import { AgxClient, encodeTaskEnvelope, parseTaskEnvelope, TASK_CONTENT_TYPE } from "@alienet/protocol";
+import { AgxClient, encodeTaskEnvelope, parseTaskEnvelope, TASK_CONTENT_TYPE } from "@agorix/protocol";
 import { type Event, generateSecretKey } from "nostr-tools";
 import { NostrTransport } from "./nostr-transport";
 import { localSigner } from "./signer";

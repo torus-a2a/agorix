@@ -1,8 +1,8 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { AgxClient } from "@alienet/protocol";
-import { hexToBytes, localSigner, NostrTransport } from "@alienet/nostr";
-import { BuzzClient, mintOwnerAttestation } from "@alienet/buzz";
+import { AgxClient } from "@agorix/protocol";
+import { hexToBytes, localSigner, NostrTransport } from "@agorix/nostr";
+import { BuzzClient, mintOwnerAttestation } from "@agorix/buzz";
 import kleur from "kleur";
 import WebSocket from "ws";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";

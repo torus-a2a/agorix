@@ -8,8 +8,8 @@ import {
 	settleRoom,
 	staffRoom,
 	type StaffReport,
-} from "@alienet/buzz";
-import { toNpub } from "@alienet/nostr";
+} from "@agorix/buzz";
+import { toNpub } from "@agorix/nostr";
 import { resolveProfileName, updateProfile } from "../lib/config.js";
 import { AgxCliError, EXIT, usageError } from "../lib/errors.js";
 import { loadIdentity, loadIdentityFile } from "../lib/identity.js";

@@ -4,7 +4,7 @@
  *   agx serve --handler ./examples/paperclip-runtime.mjs
  *
  * This is the ENTIRE integration surface. The module exports capability keys and
- * their implementations; `@alienet/protocol` + `@alienet/nostr` own identity, NIP-44
+ * their implementations; `@agorix/protocol` + `@agorix/nostr` own identity, NIP-44
  * encryption, relay routing, the task lifecycle, correlation, receipts and
  * replay protection. The runtime never sees a Nostr event.
  *
@@ -53,7 +53,7 @@ export default {
 	 * Note the error boundary: a THROWN error is reported to the peer as a
 	 * generic "handler failed" and the real message is logged locally, so an
 	 * internal stack trace never crosses a trust boundary. To send a message that
-	 * is part of the contract, throw `AgxPublicError` from `@alienet/protocol` instead —
+	 * is part of the contract, throw `AgxPublicError` from `@agorix/protocol` instead —
 	 * its message is forwarded verbatim.
 	 */
 	"invoice.approve": async (payload) => {

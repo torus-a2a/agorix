@@ -662,7 +662,7 @@ function render(): void {
 			h("button", { type: "button", "aria-current": key === name || (name === "thread" && key === "threads") ? "page" : undefined, onclick: () => { location.hash = `#/${key}`; } }, label, key === "held" && heldCount > 0 ? h("span", { class: "badge", "aria-label": `${heldCount} held` }, String(heldCount)) : null),
 		),
 	);
-	root.replaceChildren(h("header", { class: "top" }, h("h1", {}, "Alienet"), nav), main, h("div", { id: "toast", role: "status", "aria-live": "polite" }));
+	root.replaceChildren(h("header", { class: "top" }, h("h1", {}, "AGORIX"), nav), main, h("div", { id: "toast", role: "status", "aria-live": "polite" }));
 	const views: Record<string, () => Promise<void>> = {
 		inbox: () => viewMessages("inbox", main),
 		sent: () => viewMessages("sent", main),

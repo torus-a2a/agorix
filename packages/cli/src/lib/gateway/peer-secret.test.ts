@@ -1,4 +1,4 @@
-import { generateKeypair, toNpub } from "@alienet/nostr";
+import { generateKeypair, toNpub } from "@agorix/nostr";
 import { nip19 } from "nostr-tools";
 import { describe, expect, it } from "vitest";
 import { ApiError } from "./http.js";

@@ -7,7 +7,7 @@
  * the same endpoint.
  *
  *   export DUMMY_OAUTH_CLIENT_ID=... DUMMY_OAUTH_CLIENT_SECRET=...
- *   pnpm --filter @alienet/tailscale dummy-oauth:client
+ *   pnpm --filter @agorix/tailscale dummy-oauth:client
  */
 import { oauthAuthKey, TailscaleError } from "../src/index";
 

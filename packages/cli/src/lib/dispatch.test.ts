@@ -3,9 +3,9 @@ import type { Event } from "nostr-tools";
 import { pickPeer, scanAgentCards, type DispatchCandidate } from "./dispatch.js";
 
 // scanAgentCards is a thin scan over `fetchByFilterWithStatus`; the parsing and
-// the relay plumbing live in @alienet/nostr. What THIS module owns is the
+// the relay plumbing live in @agorix/nostr. What THIS module owns is the
 // candidate shaping and the pick.
-vi.mock("@alienet/nostr", () => ({
+vi.mock("@agorix/nostr", () => ({
 	CARD_KIND: 11337,
 	toNpub: (pubkey: string) => `npub1${pubkey.slice(0, 8)}`,
 	fetchByFilterWithStatus: vi.fn(),
@@ -13,7 +13,7 @@ vi.mock("@alienet/nostr", () => ({
 }));
 
 const { fetchByFilterWithStatus, parsePeerCard } = vi.mocked(
-	await import("@alienet/nostr"),
+	await import("@agorix/nostr"),
 );
 
 function cardEvent(pubkey: string, content: unknown): { event: Record<string, unknown>; card: unknown } {

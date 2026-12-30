@@ -12,7 +12,7 @@
  * so a non-Node bundle doesn't fail to resolve it at load time. In a runtime
  * without `node:dns` the guard FAILS CLOSED: literal-IP destinations are still
  * classified and vetted, but any hostname that would require resolution is
- * REJECTED (we won't dial what we cannot vet). @alienet/nostr's transport dials
+ * REJECTED (we won't dial what we cannot vet). @agorix/nostr's transport dials
  * WebSockets, so it is a Node package in practice — do not rely on it on edge.
  *
  * TOCTOU CAVEAT: `fetch`/`WebSocket` re-resolve DNS after this check, so a

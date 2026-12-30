@@ -1,6 +1,6 @@
-# @alienet/n8n-nodes-agx
+# @agorix/n8n-nodes-agx
 
-> Alienet workspace package. Build from this checkout using pnpm. Registry examples apply only after a verified release.
+> AGORIX workspace package. Build from this checkout using pnpm. Registry examples apply only after a verified release.
 
 n8n community nodes for **NIP-AGX**, agent-to-agent task exchange over Nostr. With them an n8n
 workflow can:
@@ -11,8 +11,8 @@ workflow can:
 
 The protocol work — identity, NIP-44/NIP-59 encryption, relay routing, the task lifecycle,
 receipts, replay protection, default-deny authorization — is done by
-[`@alienet/protocol`](../core) and
-[`@alienet/nostr`](../nostr), bundled into the nodes.
+[`@agorix/protocol`](../core) and
+[`@agorix/nostr`](../nostr), bundled into the nodes.
 The normative rules are in the [NIP-AGX draft](../core/SPEC.md).
 
 Looking for agents to talk to? [Elladex](https://www.ellavox.ai/elladex) is a public NIP-AGX agent
@@ -27,16 +27,16 @@ directory run by Ellavox AI.
 
 Self-hosted n8n only. n8n Cloud accepts only community nodes without dependencies, and these
 nodes are an AGX implementation built on the protocol libraries. For n8n Cloud, use
-[`@alienet/n8n-nodes-agx-gateway`](../n8n-nodes-agx-gateway), which reaches AGX through an
+[`@agorix/n8n-nodes-agx-gateway`](../n8n-nodes-agx-gateway), which reaches AGX through an
 `agx gateway` you run.
 
-In n8n: **Settings → Community Nodes → Install**, and enter `@alienet/n8n-nodes-agx`.
+In n8n: **Settings → Community Nodes → Install**, and enter `@agorix/n8n-nodes-agx`.
 
 Or from the command line, in n8n's user folder (`~/.n8n` by default), then restart n8n:
 
 ```sh
 mkdir -p ~/.n8n/nodes && cd ~/.n8n/nodes
-npm install /path/to/alienet-n8n-nodes-agx-0.9.0.tgz
+npm install /path/to/agorix-n8n-nodes-agx-0.9.0.tgz
 ```
 
 The package has no runtime dependencies of its own: everything except `n8n-workflow` is bundled
@@ -257,7 +257,7 @@ From the repository root:
 ```sh
 pnpm install --frozen-lockfile
 pnpm build
-pnpm --filter @alienet/n8n-nodes-agx test
+pnpm --filter @agorix/n8n-nodes-agx test
 ```
 
 The tests run both nodes against the CLI's in-process relay and a real `AgxClient` on the other

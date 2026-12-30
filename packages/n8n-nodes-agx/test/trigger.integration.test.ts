@@ -1,5 +1,5 @@
-import { DEFAULT_CONTENT_TYPE } from "@alienet/protocol";
-import { localSigner, NostrTransport, toNpub } from "@alienet/nostr";
+import { DEFAULT_CONTENT_TYPE } from "@agorix/protocol";
+import { localSigner, NostrTransport, toNpub } from "@agorix/nostr";
 import type { IDataObject, ITriggerResponse } from "n8n-workflow";
 import WebSocket from "ws";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";

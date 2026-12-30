@@ -1,4 +1,4 @@
-import type { TaskStatusUpdate } from "@alienet/protocol";
+import type { TaskStatusUpdate } from "@agorix/protocol";
 
 /** A buffered `working` update. The terminal event is not buffered: it is
  * read from the task operation store when it is written. */

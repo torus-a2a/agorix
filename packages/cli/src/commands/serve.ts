@@ -10,8 +10,8 @@ import {
 	DEFAULT_AUTO_REPLY_LIMITS,
 	DEFAULT_CONTENT_TYPE,
 	type Task,
-} from "@alienet/protocol";
-import { BuzzClient, postStatus, publishProfile, staffRoom, subscribeRoom } from "@alienet/buzz";
+} from "@agorix/protocol";
+import { BuzzClient, postStatus, publishProfile, staffRoom, subscribeRoom } from "@agorix/buzz";
 import kleur from "kleur";
 import { effectiveProfile, resolveProfileName } from "../lib/config.js";
 import { getCredential } from "../lib/credentials.js";

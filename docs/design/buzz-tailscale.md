@@ -51,7 +51,7 @@ config keys, and nothing cross-posts.
 
 ## 3. Changes mapped to real seams
 
-** — `BuzzClient` dials through a proxied WebSocket.** `@alienet/nostr`
+** — `BuzzClient` dials through a proxied WebSocket.** `@agorix/nostr`
 already builds what we need: `NostrTransport.create` turns a `RelayProxyHandle`
 into a proxied `WebSocketImpl` (generic and pinned-DNS variants) and exposes it
 (`get webSocket()`, `webSocketForRelay(url)`). Give `BuzzClient` the same

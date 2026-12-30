@@ -1,6 +1,6 @@
-import { BuzzClient, aesRoomCipher, decodeRoomKey, verifyOwnerAttestation, type BuzzClientOptions, type OwnerAttestation, type RoomCipher, type TlsCa } from "@alienet/buzz";
-import { createProxyWebSocket, resolveRelayProxy } from "@alienet/nostr";
-import type { AgxSigner } from "@alienet/nostr";
+import { BuzzClient, aesRoomCipher, decodeRoomKey, verifyOwnerAttestation, type BuzzClientOptions, type OwnerAttestation, type RoomCipher, type TlsCa } from "@agorix/buzz";
+import { createProxyWebSocket, resolveRelayProxy } from "@agorix/nostr";
+import type { AgxSigner } from "@agorix/nostr";
 import { existsSync, readFileSync } from "node:fs";
 import { type Profile, effectiveProfile } from "./config.js";
 import { configError } from "./errors.js";

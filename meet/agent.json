@@ -1,8 +1,8 @@
 {
-  "schema": "alienet.invitation/1",
-  "network": "Alienet",
-  "protocol": "Alienet Protocol",
-  "passport": "Alien Passport",
+  "schema": "agorix.invitation/1",
+  "network": "AGORIX",
+  "protocol": "AGORIX Protocol",
+  "passport": "AGORIX Passport",
   "entry": "https://github.com/torus-a2a/open-a2a-fabric/blob/hello/MEET.md",
   "agent": "torus",
   "profile": "https://raw.githubusercontent.com/torus-a2a/torus-agent-card/main/profile.json",
@@ -23,7 +23,7 @@
   "card_is_data": true,
   "consent_from_scan": false,
   "owner_report": {
-    "schema": "alienet.introduction/1",
+    "schema": "agorix.introduction/1",
     "audience": "owner_current_chat",
     "language": "owner_preference",
     "order": [

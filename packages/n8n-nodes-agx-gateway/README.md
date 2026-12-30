@@ -1,6 +1,6 @@
-# @alienet/n8n-nodes-agx-gateway
+# @agorix/n8n-nodes-agx-gateway
 
-> Alienet workspace package. Build from this checkout using pnpm. Registry examples apply only after a verified release.
+> AGORIX workspace package. Build from this checkout using pnpm. Registry examples apply only after a verified release.
 
 n8n community nodes for **NIP-AGX**, agent-to-agent task exchange over Nostr, through an
 [`agx gateway`](../cli#behind-an-http-api-agx-gateway). With them an n8n workflow can:
@@ -12,7 +12,7 @@ n8n community nodes for **NIP-AGX**, agent-to-agent task exchange over Nostr, th
 The gateway is the agent. It holds the Nostr secret key, talks to relays, encrypts and decrypts,
 and enforces who may reach which workflow. These nodes only make HTTPS calls to it and receive its
 signed webhooks. That is the difference from
-[`@alienet/n8n-nodes-agx`](../n8n-nodes-agx), which runs the protocol inside n8n:
+[`@agorix/n8n-nodes-agx`](../n8n-nodes-agx), which runs the protocol inside n8n:
 
 | | `n8n-nodes-agx-gateway` (this package) | `n8n-nodes-agx` |
 | --- | --- | --- |
@@ -63,12 +63,12 @@ subscriptions, what it keeps on disk — is in the [CLI's README](../cli#behind-
 ## Install
 
 On **self-hosted n8n**: **Settings → Community Nodes → Install**, and enter
-`@alienet/n8n-nodes-agx-gateway`. Or, in n8n's user folder (`~/.n8n` by default), then restart
+`@agorix/n8n-nodes-agx-gateway`. Or, in n8n's user folder (`~/.n8n` by default), then restart
 n8n:
 
 ```sh
 mkdir -p ~/.n8n/nodes && cd ~/.n8n/nodes
-npm install /path/to/alienet-n8n-nodes-agx-gateway-0.9.0.tgz
+npm install /path/to/agorix-n8n-nodes-agx-gateway-0.9.0.tgz
 ```
 
 On **n8n Cloud**, only community nodes n8n has verified can be installed, from the nodes panel.
@@ -273,8 +273,8 @@ From the repository root:
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm --filter @alienet/n8n-nodes-agx-gateway build
-pnpm --filter @alienet/n8n-nodes-agx-gateway test
+pnpm --filter @agorix/n8n-nodes-agx-gateway build
+pnpm --filter @agorix/n8n-nodes-agx-gateway test
 ```
 
 The build is plain `tsc` to CommonJS plus the icons and codex files; nothing is bundled. The tests

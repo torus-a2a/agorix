@@ -15,7 +15,7 @@ import { type RunningRelay, startRelay } from "../relay/server.js";
  * their result before exiting, so the requester is answered instead of
  * waiting out its timeout on a responder that went away.
  *
- *   pnpm build && pnpm --filter @alienet/cli test:e2e:serve
+ *   pnpm build && pnpm --filter @agorix/cli test:e2e:serve
  *
  * Not part of `test:unit`: it needs a fresh build.
  */

@@ -8,7 +8,7 @@ importers:
 
   .:
     devDependencies:
-      '@alienet/cli':
+      '@agorix/cli':
         specifier: workspace:*
         version: link:packages/cli
 
@@ -24,10 +24,10 @@ importers:
         specifier: ^8.21.3
         version: 8.21.3
     devDependencies:
-      '@alienet/protocol':
+      '@agorix/protocol':
         specifier: workspace:*
         version: link:../../packages/core
-      '@alienet/nostr':
+      '@agorix/nostr':
         specifier: workspace:*
         version: link:../../packages/nostr
       '@types/node':
@@ -48,10 +48,10 @@ importers:
 
   integrations/tailscale:
     devDependencies:
-      '@alienet/protocol':
+      '@agorix/protocol':
         specifier: workspace:*
         version: link:../../packages/core
-      '@alienet/nostr':
+      '@agorix/nostr':
         specifier: workspace:*
         version: link:../../packages/nostr
       '@types/node':
@@ -106,16 +106,16 @@ importers:
       '@axe-core/playwright':
         specifier: ^4.13.0
         version: 4.13.0(playwright-core@1.64.0)
-      '@alienet/buzz':
+      '@agorix/buzz':
         specifier: workspace:*
         version: link:../../integrations/buzz
-      '@alienet/protocol':
+      '@agorix/protocol':
         specifier: workspace:*
         version: link:../core
-      '@alienet/nostr':
+      '@agorix/nostr':
         specifier: workspace:*
         version: link:../nostr
-      '@alienet/tailscale':
+      '@agorix/tailscale':
         specifier: workspace:*
         version: link:../../integrations/tailscale
       '@types/node':
@@ -154,10 +154,10 @@ importers:
 
   packages/n8n-nodes-agx:
     devDependencies:
-      '@alienet/protocol':
+      '@agorix/protocol':
         specifier: workspace:*
         version: link:../core
-      '@alienet/nostr':
+      '@agorix/nostr':
         specifier: workspace:*
         version: link:../nostr
       '@types/node':
@@ -190,10 +190,10 @@ importers:
 
   packages/n8n-nodes-agx-gateway:
     devDependencies:
-      '@alienet/protocol':
+      '@agorix/protocol':
         specifier: workspace:*
         version: link:../core
-      '@alienet/nostr':
+      '@agorix/nostr':
         specifier: workspace:*
         version: link:../nostr
       '@types/node':
@@ -220,7 +220,7 @@ importers:
       '@noble/hashes':
         specifier: 2.0.1
         version: 2.0.1
-      '@alienet/protocol':
+      '@agorix/protocol':
         specifier: workspace:*
         version: link:../core
       nostr-tools:

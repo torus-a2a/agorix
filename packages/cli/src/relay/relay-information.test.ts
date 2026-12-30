@@ -61,7 +61,7 @@ describe("a relay asked what it is (NIP-11)", () => {
 		expect(answer?.status).toBe(200);
 		expect(answer?.headers["content-type"]).toContain("application/nostr+json");
 		expect(JSON.parse(answer?.body ?? "null")).toEqual({
-			software: "https://github.com/torus-a2a/alienet",
+			software: "https://github.com/torus-a2a/agorix",
 			version: AGX_CLI_VERSION,
 		});
 	});

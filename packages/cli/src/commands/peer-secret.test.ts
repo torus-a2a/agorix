@@ -1,4 +1,4 @@
-import { hexToBytes } from "@alienet/nostr";
+import { hexToBytes } from "@agorix/nostr";
 import { nip19 } from "nostr-tools";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { getProfile, updateProfile } from "../lib/config.js";

@@ -2,7 +2,7 @@ import {
 	DEFAULT_CONTENT_TYPE,
 	encodeTaskEnvelope,
 	TASK_CONTENT_TYPE,
-} from "@alienet/protocol";
+} from "@agorix/protocol";
 import { describe, expect, it } from "vitest";
 import {
 	capabilitiesToServe,

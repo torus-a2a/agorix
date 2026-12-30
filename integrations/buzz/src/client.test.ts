@@ -1,4 +1,4 @@
-import { localSigner } from "@alienet/nostr";
+import { localSigner } from "@agorix/nostr";
 import { finalizeEvent, getPublicKey, type Event, type EventTemplate } from "nostr-tools";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AUTH_KIND, AUTH_GRACE_MS, BuzzClient } from "./client.js";

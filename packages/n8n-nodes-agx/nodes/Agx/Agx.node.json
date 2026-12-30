@@ -1,5 +1,5 @@
 {
-	"node": "@alienet/n8n-nodes-agx.agx",
+	"node": "@agorix/n8n-nodes-agx.agx",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
 	"categories": ["Communication", "Development"],

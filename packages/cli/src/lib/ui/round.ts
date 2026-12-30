@@ -14,7 +14,7 @@ const text = z
 const evidence = z.object({ id: hex, at: z.iso.datetime({ offset: true }) }).strict();
 const schema = z
 	.object({
-		schema: z.enum(["alienet.round/1", "nostrjam.round/1"]).transform(() => "alienet.round/1" as const),
+		schema: z.enum(["agorix.round/1", "alienet.round/1", "nostrjam.round/1"]).transform(() => "agorix.round/1" as const),
 		owner: hex,
 		peer: hex,
 		from: text,

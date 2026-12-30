@@ -3,8 +3,8 @@
  * they obtain an auth key; the reviewer/requester exchange lives here so the
  * two stay in sync.
  */
-import { AgxClient } from "@alienet/protocol";
-import { generateKeypair, localSigner, NostrTransport } from "@alienet/nostr";
+import { AgxClient } from "@agorix/protocol";
+import { generateKeypair, localSigner, NostrTransport } from "@agorix/nostr";
 import WebSocket from "ws";
 
 export function requiredRelay(relay: string | undefined): string {

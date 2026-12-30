@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { AgxIncomingMessage } from "@alienet/protocol";
+import type { AgxIncomingMessage } from "@agorix/protocol";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { EXIT } from "../lib/errors.js";
 import { setJsonMode } from "../lib/output.js";
@@ -25,8 +25,8 @@ const control = vi.hoisted(() => ({
 	},
 }));
 
-vi.mock("@alienet/protocol", async (importOriginal) => ({
-	...(await importOriginal<typeof import("@alienet/protocol")>()),
+vi.mock("@agorix/protocol", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@agorix/protocol")>()),
 	AgxClient: class {
 		private readonly onMessage: (msg: AgxIncomingMessage) => void;
 

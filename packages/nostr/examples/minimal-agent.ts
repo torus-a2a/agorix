@@ -9,7 +9,7 @@
  *
  * (Point RELAY at any Nostr relay; a local one works: `ws://127.0.0.1:7447`.)
  */
-import { AgxClient } from "@alienet/protocol";
+import { AgxClient } from "@agorix/protocol";
 import WebSocket from "ws";
 import { generateKeypair, localSigner, NostrTransport } from "../src/index";
 

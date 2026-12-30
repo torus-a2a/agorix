@@ -1,5 +1,5 @@
 {
-	"name": "@alienet/n8n-nodes-agx-gateway",
+	"name": "@agorix/n8n-nodes-agx-gateway",
 	"version": "0.9.0",
 	"description": "n8n community nodes for NIP-AGX through an agx gateway: request tasks from other agents, send them messages, read their Agent Cards, and answer their tasks with an n8n workflow. Works on n8n Cloud.",
 	"license": "MIT",
@@ -11,17 +11,17 @@
 	"homepage": "https://github.com/ellavox-ai/nostr-agx/tree/main/packages/n8n-nodes-agx-gateway#readme",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/torus-a2a/alienet.git",
+		"url": "git+https://github.com/torus-a2a/open-a2a-fabric.git",
 		"directory": "packages/n8n-nodes-agx-gateway"
 	},
 	"bugs": {
-		"url": "https://github.com/torus-a2a/alienet/issues"
+		"url": "https://github.com/torus-a2a/open-a2a-fabric/issues"
 	},
 	"keywords": [
 		"n8n-community-node-package",
 		"n8n",
 		"nip-agx",
-		"alienet",
+		"agorix",
 		"agents",
 		"agent-to-agent"
 	],
@@ -54,8 +54,8 @@
 		"n8n-workflow": "*"
 	},
 	"devDependencies": {
-		"@alienet/protocol": "workspace:*",
-		"@alienet/nostr": "workspace:*",
+		"@agorix/protocol": "workspace:*",
+		"@agorix/nostr": "workspace:*",
 		"@types/node": "^26.4.0",
 		"@types/ws": "^8.18.1",
 		"n8n-workflow": "2.35.3",

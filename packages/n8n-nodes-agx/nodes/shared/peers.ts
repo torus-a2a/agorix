@@ -1,4 +1,4 @@
-import { normalizePubkey } from "@alienet/nostr";
+import { normalizePubkey } from "@agorix/nostr";
 import { holdsSecretKey, refuseSecretCapability } from "./secrets";
 import { asText } from "./text";
 

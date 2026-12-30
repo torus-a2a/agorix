@@ -276,7 +276,7 @@ export function bundledBinaryPath(): string {
 	const path = fileURLToPath(new URL(`../bin/${platform}/${BINARY_NAME}`, import.meta.url));
 	if (!existsSync(path)) {
 		throw new Error(
-			`@alienet/tailscale has no bundled launcher for ${platform} at ${path}. ` +
+			`@agorix/tailscale has no bundled launcher for ${platform} at ${path}. ` +
 				`Rebuild it with "make -C launcher stage", or set AGX_TAILSCALE_BINARY to a local build.`,
 		);
 	}
@@ -287,7 +287,7 @@ export function bundledBinaryPath(): string {
 /**
  * Give a bundled launcher back its executable bit if the install lost it.
  *
- * `@alienet/tailscale@0.7.0` was packed without it (pnpm only marks a
+ * `@agorix/tailscale@0.7.0` was packed without it (pnpm only marks a
  * manifest's `bin` entries executable), so every POSIX spawn failed with
  * EACCES. The tarball is fixed, but an install that copied files without their
  * mode would fail the same way. Windows has no executable bit.

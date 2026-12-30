@@ -16,20 +16,20 @@ export default defineConfig([
 		shims: true,
 		// Bundled so the published CLI is self-contained apart from its runtime deps.
 		// That is why both sit in devDependencies: as `dependencies`, npm would still
-		// try to fetch them on `npm i -g @alienet/cli`. Every bare import left in
+		// try to fetch them on `npm i -g @agorix/cli`. Every bare import left in
 		// dist/agx.js must be listed in `dependencies`.
-		noExternal: ["@alienet/protocol", "@alienet/nostr", "@alienet/buzz"],
+		noExternal: ["@agorix/protocol", "@agorix/nostr", "@agorix/buzz"],
 		// `ws` is a real runtime dependency (the relay server needs WebSocketServer);
 		// never bundle a native-ish socket implementation.
-		// `socks-proxy-agent` (via `@alienet/nostr`) is CommonJS. Bundling it
+		// `socks-proxy-agent` (via `@agorix/nostr`) is CommonJS. Bundling it
 		// into the ESM output leaves `require("events")`/`require("net")` calls
 		// that throw "Dynamic require ... is not supported" when a relay proxy
 		// is first used. Leave it as a runtime import instead.
-		// `@alienet/tailscale` is an optional peer; it must stay a runtime
+		// `@agorix/tailscale` is an optional peer; it must stay a runtime
 		// dynamic import so ordinary installs do not fetch/load its ~100MB of
 		// bundled binaries. The CLI prints an actionable error only when the
 		// package is actually needed.
-		external: ["@alienet/tailscale", "socks-proxy-agent", "ws"],
+		external: ["@agorix/tailscale", "socks-proxy-agent", "ws"],
 		banner: {
 			js: "#!/usr/bin/env node",
 		},
@@ -37,8 +37,11 @@ export default defineConfig([
 		// install resolves the bin and then fails with EACCES.
 		onSuccess: async () => {
 			await chmod("dist/agx.js", 0o755);
-			await writeFile("dist/alienet.js", '#!/usr/bin/env node\nimport "./agx.js";\n', { mode: 0o755 });
-			await chmod("dist/alienet.js", 0o755);
+			for (const alias of ["agorix", "alienet"]) {
+				const path = `dist/${alias}.js`;
+				await writeFile(path, '#!/usr/bin/env node\nimport "./agx.js";\n', { mode: 0o755 });
+				await chmod(path, 0o755);
+			}
 		},
 	},
 	{

@@ -59,7 +59,7 @@ function classify(text: string): RelayAnswer {
 		return { kind: "other" };
 	}
 	const { software, version } = parsed as { software?: unknown; version?: unknown };
-	return software === AGX_SOFTWARE_URL
+	return software === AGX_SOFTWARE_URL || software === "https://github.com/torus-a2a/alienet"
 		? { kind: "agx", version: readReleaseVersion(version) }
 		: { kind: "other" };
 }

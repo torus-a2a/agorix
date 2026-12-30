@@ -297,7 +297,7 @@ function signerFor(profile: string): unknown {
 	return localSigner(new Uint8Array(identity.secretKeyHex.match(/.{2}/g)!.map((h) => parseInt(h, 16))));
 }
 
-function roomCa(): import("@alienet/buzz").TlsCa | undefined {
+function roomCa(): import("@agorix/buzz").TlsCa | undefined {
 	return TLS_CERT ? readFileSync(TLS_CERT) : undefined;
 }
 

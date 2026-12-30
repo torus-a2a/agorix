@@ -1,4 +1,4 @@
-import { hexToBytes } from "@alienet/nostr";
+import { hexToBytes } from "@agorix/nostr";
 import { nip19 } from "nostr-tools";
 import { describe, expect, it } from "vitest";
 import { AgxCliError, EXIT } from "./errors.js";

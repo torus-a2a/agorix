@@ -1,4 +1,4 @@
-import { generateKeypair, toNpub } from "@alienet/nostr";
+import { generateKeypair, toNpub } from "@agorix/nostr";
 import kleur from "kleur";
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { updateProfile } from "../lib/config.js";

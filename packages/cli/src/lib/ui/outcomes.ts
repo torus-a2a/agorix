@@ -1,5 +1,5 @@
 import { readRound } from "./round.js";
-import { parseTaskEnvelope, TASK_CONTENT_TYPE, type AgxIncomingMessage } from "@alienet/protocol";
+import { parseTaskEnvelope, TASK_CONTENT_TYPE, type AgxIncomingMessage } from "@agorix/protocol";
 import type { Feed, Row, Snapshot } from "../../ui-client/outcome-types.js";
 import { getProfile, type Profile } from "../config.js";
 import type { Identity } from "../identity.js";

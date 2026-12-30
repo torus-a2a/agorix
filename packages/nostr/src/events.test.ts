@@ -4,7 +4,7 @@ import {
 	MAX_EVIDENCE_FIELDS,
 	MAX_EVIDENCE_RECORDS,
 	MAX_EVIDENCE_VALUE,
-} from "@alienet/protocol";
+} from "@agorix/protocol";
 import { verifyEvent } from "nostr-tools";
 import { describe, expect, it } from "vitest";
 import {

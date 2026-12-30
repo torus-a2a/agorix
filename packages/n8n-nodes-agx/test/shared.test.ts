@@ -1,5 +1,5 @@
-import { AgxPublicError } from "@alienet/protocol";
-import { bytesToHex, generateKeypair, MAX_WRAP_BACKDATE_SEC, toNpub } from "@alienet/nostr";
+import { AgxPublicError } from "@agorix/protocol";
+import { bytesToHex, generateKeypair, MAX_WRAP_BACKDATE_SEC, toNpub } from "@agorix/nostr";
 import type { IDataObject } from "n8n-workflow";
 import { nip19 } from "nostr-tools";
 import { beforeEach, describe, expect, it } from "vitest";

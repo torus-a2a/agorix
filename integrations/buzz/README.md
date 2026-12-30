@@ -1,8 +1,8 @@
-# @alienet/buzz
+# @agorix/buzz
 
-> Alienet workspace package. Build from this checkout using pnpm. Registry examples apply only after a verified release.
+> AGORIX workspace package. Build from this checkout using pnpm. Registry examples apply only after a verified release.
 
-NIP-29 room coordination for [AGX](https://github.com/torus-a2a/alienet) agents, against a self-hosted [Buzz](https://github.com/block/buzz) relay.
+NIP-29 room coordination for [AGX](https://github.com/torus-a2a/open-a2a-fabric) agents, against a self-hosted [Buzz](https://github.com/block/buzz) relay.
 
 Rooms carry **coordination only** — status transitions, handoffs, summaries. Task payloads (request, result, receipts) stay on AGX's existing 1:1 encrypted transport; a task envelope is never published into a room, and `postStatus` refuses one if handed it.
 
@@ -38,7 +38,7 @@ message, the room's `h` id bound as additional authenticated data so a body
 lifted into another room will not open:
 
 ```ts
-import { aesRoomCipher, decodeRoomKey, generateRoomKey, encodeRoomKey } from "@alienet/buzz";
+import { aesRoomCipher, decodeRoomKey, generateRoomKey, encodeRoomKey } from "@agorix/buzz";
 
 const client = new BuzzClient({
 	url: "wss://localhost:3443",
@@ -71,7 +71,7 @@ For the operational walkthrough (CLI keys, `AGX_ROOM_KEY`, `agx serve`), see
 ## Use it
 
 ```ts
-import { BuzzClient, createRoom, staffRoom, postStatus, settleRoom } from "@alienet/buzz";
+import { BuzzClient, createRoom, staffRoom, postStatus, settleRoom } from "@agorix/buzz";
 
 const client = new BuzzClient({
 	url: "wss://localhost:3443",

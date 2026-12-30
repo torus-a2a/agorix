@@ -1,4 +1,4 @@
-# `agx gateway` in a container: the locally packed Alienet CLI, run as an unprivileged
+# `agx gateway` in a container: the locally packed AGORIX CLI, run as an unprivileged
 # user, with the profile — identity, API keys, subscriptions, inbox state — on
 # a volume. See README.md here for setup.
 #
@@ -11,7 +11,7 @@ ARG BASE_IMAGE=node:22-alpine
 FROM ${BASE_IMAGE}
 
 # The CLI release to install; kept equal to packages/cli's version by its tests.
-ARG AGX_PACKAGE=/artifacts/alienet-cli-0.9.0.tgz
+ARG AGX_PACKAGE=/artifacts/agorix-cli-0.9.0.tgz
 
 RUN --mount=type=bind,source=.,target=/artifacts,readonly npm install --global --omit=dev --no-audit --no-fund "${AGX_PACKAGE}" \
 	&& npm cache clean --force \

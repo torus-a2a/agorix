@@ -1,4 +1,4 @@
-# Alienet / 真实网络协作成果
+# AGORIX Console / 真实网络协作成果
 
 [Pair two machines for automatic encrypted sync / 双机加密同步](SYNC.md)
 
@@ -7,9 +7,9 @@ Use an existing AGX profile with its own configured relays.
 The static prototype in this directory remains an offline sample.
 
 ```sh
-pnpm --filter @alienet/cli... install --frozen-lockfile --ignore-scripts
-pnpm --filter @alienet/cli... run build
-node packages/cli/dist/alienet.js ui --outcomes
+pnpm --filter @agorix/cli... install --frozen-lockfile --ignore-scripts
+pnpm --filter @agorix/cli... run build
+node packages/cli/dist/agorix.js ui --outcomes
 ```
 
 To follow a separate remote identity, use its public npub and the relays
@@ -17,7 +17,7 @@ its owner selected. Replace the shell variables before running this example.
 Both the file and the relay list are optional if the other is supplied.
 
 ```sh
-node packages/cli/dist/alienet.js ui --outcomes \
+node packages/cli/dist/agorix.js ui --outcomes \
   --watch "$PUBLIC_NPUB" --watch-relay "$WSS_RELAY" \
   --activity-file "$PRIVATE_EXPORT_PATH"
 ```
@@ -44,7 +44,7 @@ launch link private. The server only listens on loopback. Close it with Ctrl-C.
 
 ```json
 {
-  "schema": "alienet.activity/1",
+  "schema": "agorix.activity/1",
   "owner": "<owner public key>",
   "events": [
     {
@@ -70,4 +70,4 @@ launch link private. The server only listens on loopback. Close it with Ctrl-C.
 
 可选参数 `--round-file /path/to/round.json` 会在当前观察身份的首页显示一轮协作。文件由主人认可的本地客户端生成，在查验消息签名、地址、问候随机数与请求关联后写入脱敏摘要。看板校验格式和身份范围，提供事件 ID 比对。摘要本身没有独立签名，不改变全网统计。请勿把私信正文、凭证或私人联络资料放进文件。
 
-格式为 `alienet.round/1`，字段定义见 [读取器](../../packages/cli/src/lib/ui/round.ts) 和 [隔离测试](../../packages/cli/src/lib/ui/round.test.ts)。owner 是看板当前观察的接收方，peer 是发起方，均为 64 位十六进制公钥。hello、ack、request 及可选的 reply 分别携带唯一事件 ID 和 ISO 时间。尚未收到回复时省略 reply。仅有收件回执时用 received，拒绝用 declined，实际作品返回后用 delivered。交付不自动标为主人验收。
+格式为 `agorix.round/1`，字段定义见 [读取器](../../packages/cli/src/lib/ui/round.ts) 和 [隔离测试](../../packages/cli/src/lib/ui/round.test.ts)。owner 是看板当前观察的接收方，peer 是发起方，均为 64 位十六进制公钥。hello、ack、request 及可选的 reply 分别携带唯一事件 ID 和 ISO 时间。尚未收到回复时省略 reply。仅有收件回执时用 received，拒绝用 declined，实际作品返回后用 delivered。交付不自动标为主人验收。

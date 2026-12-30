@@ -1,4 +1,4 @@
-import { InMemorySeenStore, type AgxPollResult, type AgxTransport, type PendingRequestStore } from "@alienet/protocol";
+import { InMemorySeenStore, type AgxPollResult, type AgxTransport, type PendingRequestStore } from "@agorix/protocol";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Requester } from "./requester.js";
 

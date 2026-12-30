@@ -23,6 +23,7 @@ import { smokeImport } from "./lib/smoke-import.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 /** Paths are relative to the repository root. */
+const cliBins = ["dist/agorix.js", "dist/alienet.js", "dist/agx.js"];
 const REQUIRED = {
 	"packages/core": ["package.json", "README.md", "LICENSE", "LICENSE-SPEC", "SPEC.md"],
 	"packages/nostr": ["package.json", "README.md", "LICENSE"],
@@ -40,12 +41,13 @@ const REQUIRED = {
 		"bin/win32-x64/agx-tailscale.exe",
 	],
 	"integrations/buzz": ["package.json", "README.md", "LICENSE"],
-	"packages/cli": ["package.json", "README.md", "LICENSE"],
+	"packages/cli": ["package.json", "README.md", "LICENSE", ...cliBins],
 	"packages/n8n-nodes-agx": ["package.json", "README.md", "LICENSE"],
 	"packages/n8n-nodes-agx-gateway": ["package.json", "README.md", "LICENSE"],
 };
 /** Files that are spawned, so must be packed 0755 (0.7.0 shipped them 0644). */
 const EXECUTABLE = {
+	"packages/cli": cliBins,
 	"integrations/tailscale": [
 		"bin/darwin-arm64/agx-tailscale",
 		"bin/darwin-x64/agx-tailscale",

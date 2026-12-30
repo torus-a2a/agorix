@@ -59,7 +59,7 @@ import {
  * `AgxClient` makes an exchange correct + interoperable by default. A runtime only
  * registers capability handlers ({@link AgxClient.handle}); the client owns
  * dispatch → task lifecycle → result → receipt → correlation, plus replay
- * protection. The Nostr transport binding is `@alienet/nostr`, but any `AgxTransport`
+ * protection. The Nostr transport binding is `@agorix/nostr`, but any `AgxTransport`
  * works.
  */
 

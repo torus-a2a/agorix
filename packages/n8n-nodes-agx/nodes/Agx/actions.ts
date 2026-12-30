@@ -2,7 +2,7 @@ import {
 	DEFAULT_CONTENT_TYPE,
 	matchesCapability,
 	randomId,
-} from "@alienet/protocol";
+} from "@agorix/protocol";
 import {
 	fetchNip05Pubkey,
 	type NostrTransport,
@@ -10,7 +10,7 @@ import {
 	resolvePeerCardWithStatus,
 	resolvePeerRelays,
 	toNpub,
-} from "@alienet/nostr";
+} from "@agorix/nostr";
 import {
 	type IDataObject,
 	type IExecuteFunctions,

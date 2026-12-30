@@ -50,7 +50,7 @@ jobs:
       # Trusted Publishing needs npm 11.5.1 or later.
       - run: npm install -g npm@^11.5.1
       - run: pnpm install --frozen-lockfile
-      # bin/ is not checked in: @alienet/tailscale ships these launchers, and
+      # bin/ is not checked in: @agorix/tailscale ships these launchers, and
       # its tests and check-packages need them. Built from the tag, so each
       # launcher reports the release version.
       - name: Stage bundled Tailscale launchers

@@ -3,7 +3,7 @@ import { generateSecretKey, getPublicKey, finalizeEvent } from "nostr-tools";
 import { mkdtempSync, readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { TASK_CONTENT_TYPE, type AgxIncomingMessage } from "@alienet/protocol";
+import { TASK_CONTENT_TYPE, type AgxIncomingMessage } from "@agorix/protocol";
 import { evidence, readRelay } from "./public-activity.js";
 import { incoming, consolidate } from "./outcomes.js";
 import { exportedRows, journal, recordOutcome } from "../outcome-log.js";
@@ -80,7 +80,7 @@ describe("live outcomes", () => {
 		).toHaveLength(3);
 	});
 	it("keeps exported totals separate, requires the owner and rejects payload fields", () => {
-		const dir = mkdtempSync(join(tmpdir(), "alienet-test-"));
+		const dir = mkdtempSync(join(tmpdir(), "agorix-test-"));
 		try {
 			const file = join(dir, "activity.json");
 			const header = {
@@ -92,7 +92,7 @@ describe("live outcomes", () => {
 			expect(exportedRows(file, owner)).toMatchObject({ rows: [], inbox: { count: 951 } });
 			expect(() => exportedRows(file, key)).toThrow();
 			const { source, ...base } = row;
-			for (const schema of ["alienet.activity/1", "fabric.activity/1"]) {
+			for (const schema of ["agorix.activity/1", "alienet.activity/1", "fabric.activity/1"]) {
 				writeFileSync(file, JSON.stringify({ schema, owner, events: [base] }));
 				expect(exportedRows(file, owner).rows[0].id).toBe(base.id);
 				expect(() => exportedRows(file, key)).toThrow();
@@ -113,7 +113,7 @@ describe("live outcomes", () => {
 		}
 	});
 	it("persists a digest and no result text", () => {
-		const home = mkdtempSync(join(tmpdir(), "alienet-log-"));
+		const home = mkdtempSync(join(tmpdir(), "agorix-log-"));
 		vi.stubEnv("AGX_HOME", home);
 		try {
 			mkdirSync(join(home, "profiles", "demo"), { recursive: true });

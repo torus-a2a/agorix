@@ -16,7 +16,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { type RunningRelay, startRelay } from "../relay/server.js";
 
 /**
- * The built CLI, not the TypeScript sources: bundling `@alienet/nostr` into
+ * The built CLI, not the TypeScript sources: bundling `@agorix/nostr` into
  * one ESM file used to inline the CommonJS `socks` package, whose
  * `require("events")` / `require("net")` throw at runtime. Unit tests alias the
  * sources and cannot see that. This test drives `dist/agx.js` with a local

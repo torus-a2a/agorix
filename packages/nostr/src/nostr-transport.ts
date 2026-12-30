@@ -14,7 +14,7 @@ import {
 	MAX_EVIDENCE_RECORDS,
 	MAX_EVIDENCE_VALUE,
 	type ReceiptStatus,
-} from "@alienet/protocol";
+} from "@agorix/protocol";
 import type { Event } from "nostr-tools";
 import { normalizePubkey } from "./address";
 import {
@@ -394,7 +394,7 @@ export class NostrTransport implements AgxTransport {
 		// what a peer's relay will store — so a body between the two encrypted
 		// fine, published fine to OUR relay, and was rejected by the recipient's.
 		// AgxClient.fitsWire consults canCarry, but direct transport callers
-		// (`agx send` in @alienet/cli) bypass the core entirely, so the
+		// (`agx send` in @agorix/cli) bypass the core entirely, so the
 		// check belongs here as well.
 		// Measured with the ACTUAL contentType and subject rather than
 		// canCarry's placeholders, because signMessageEvent below signs the real

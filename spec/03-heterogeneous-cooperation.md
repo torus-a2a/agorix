@@ -14,7 +14,7 @@ The person can refuse a proposal, withdraw an unspent grant or leave with the re
 
 | Surface | Existing foothold | Next module and its acceptance test |
 | --- | --- | --- |
-| Reach | Nostr binding and [Alien Passport](../schemas/alien-passport.schema.json) | Resolve a known address with the directory off. Verify each binding before linking two addresses. |
+| Reach | Nostr binding and [AGORIX Passport](../schemas/agorix-passport.schema.json) | Resolve a known address with the directory off. Verify each binding before linking two addresses. |
 | Discovery | Cards and capabilities | Publish a minimal skill and version. A Chat-only client can still receive a public summary. |
 | Translation | [A2A Message and AGX result demo](../examples/handoff/bridge.mjs) | An independent A2A HTTP client exchanges one result with a Nostr host. Keep the source profile and loss record. ANP can follow as another adapter. |
 | Work | [Task packet](../conformance/packets/first-contact.json), rooms, core task lifecycle | Split work into bounded attempts, track dependencies and let two builders compete. Expired attempts cannot spend more budget. |

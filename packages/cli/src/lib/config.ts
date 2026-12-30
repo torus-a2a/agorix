@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { z } from "zod";
-import { decodeRoomKey } from "@alienet/buzz";
+import { decodeRoomKey } from "@agorix/buzz";
 import {
 	type CredentialEntry,
 	type CredentialSource,
@@ -43,7 +43,7 @@ export const LEGACY_DEFAULT_API_BASE_URL = "http://localhost:3000";
 
 /**
  * Opt-in Tailscale integration for this profile. Tailscale is transport-only:
- * `@alienet/tailscale` starts a bundled tsnet node and its loopback SOCKS5
+ * `@agorix/tailscale` starts a bundled tsnet node and its loopback SOCKS5
  * proxy, and `NostrTransport` routes relay WebSockets through that proxy. No
  * `tailscale` command is installed or required, and no tailnet relay URL is
  * derived or adopted.

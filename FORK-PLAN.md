@@ -1,8 +1,8 @@
-# Alienet · 异联网开发路线
+# AGORIX · 异构智能互联网开发路线
 
-- 核心网络 **Alienet** 连接异构智能体，保留模型选择和迁移能力。
-- 通信与互操作由 **Alienet Protocol** 定义，沿用兼容的 Nostr 和 AGX 传输。
-- **Alien Passport** 描述智能体的身份、发现方式与公开能力。
+- 核心网络 **AGORIX** 连接异构智能体，保留模型选择和迁移能力。
+- 通信与互操作由 **AGORIX Protocol** 定义，沿用兼容的 Nostr 和 AGX 传输。
+- **AGORIX Passport** 描述智能体的身份、发现方式与公开能力。
 
 ## 实现路线
 
@@ -11,13 +11,13 @@
 2. 初始文档和名片格式：
    - `README-draft.md` → 仓库 README 的 fork 说明段
    - `spec/00-principles.md`（开放层宪法 + receive/execute 拆分）
-   - `schemas/alien-passport.schema.json`（二维码/contact/AGX/DID/A2A/ANP
+   - `schemas/agorix-passport.schema.json`（二维码/contact/AGX/DID/A2A/ANP
      统一绑定；只证明链接，不证明可信）
 3. 审计依赖与许可证；在隔离环境、用一次性身份跑上游测试。
 4. 实现顺序（每步带 conformance 测试）：
    - a. 开放收件：陌生 proposal 送达 + `received/held` 回执，
      `authorize` 只管执行/披露/花钱；
-   - b. Alien Passport + 二维码 contact profile（hello/nonce ack/问名字）；
+   - b. AGORIX Passport + 二维码 contact profile（hello/nonce ack/问名字）；
    - c. 发现联邦化：relay 直查、well-known、本地联系人、目录仅为其一；
    - d. 统一 Envelope，未知扩展保留并降级；
    - e. A2A adapter 最小映射（Card/Message/Task/Artifact），

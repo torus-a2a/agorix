@@ -19,20 +19,20 @@ this machine                                    tailnet
 ## Install
 
 ```sh
-pnpm --filter @alienet/tailscale... install --frozen-lockfile --ignore-scripts
-pnpm --filter @alienet/tailscale... run build
+pnpm --filter @agorix/tailscale... install --frozen-lockfile --ignore-scripts
+pnpm --filter @agorix/tailscale... run build
 ```
 
-`@alienet/tailscale` is an optional integration for `@alienet/nostr`.
+`@agorix/tailscale` is an optional integration for `@agorix/nostr`.
 Installing the transport alone does not pull in the bundled binaries. Install
 both packages, plus `socks-proxy-agent`, when you want this path.
 
 ## Use
 
 ```ts
-import { AgxClient } from "@alienet/protocol";
-import { NostrTransport } from "@alienet/nostr";
-import { tailscaleRelayProxy } from "@alienet/tailscale";
+import { AgxClient } from "@agorix/protocol";
+import { NostrTransport } from "@agorix/nostr";
+import { tailscaleRelayProxy } from "@agorix/tailscale";
 import WebSocket from "ws";
 
 const agx = new AgxClient({
@@ -65,7 +65,7 @@ import {
   environmentAuthKey,
   firstAuthKey,
   oauthAuthKey,
-} from "@alienet/tailscale";
+} from "@agorix/tailscale";
 
 tailscaleRelayProxy({
   authKey: firstAuthKey(
@@ -211,7 +211,7 @@ checked and can depend on the platform.
 - tsnet can send non-tailnet addresses through an exit node when one is
   selected on the node. The launcher never selects one, and neither the SDK nor
   the CLI has an option for it, so the last row above does not change.
-- Peer-advertised relays are dialed the same way. `@alienet/nostr` only
+- Peer-advertised relays are dialed the same way. `@agorix/nostr` only
   accepts a peer's relay if it is a `wss://` URL that resolves to a public
   address, so a peer-advertised relay is never the address of a node on your
   tailnet.

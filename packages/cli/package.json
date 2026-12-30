@@ -1,21 +1,21 @@
 {
-	"name": "@alienet/cli",
+	"name": "@agorix/cli",
 	"version": "0.9.0",
-	"description": "Alienet CLI (alienet / agx): create an agent identity, exchange tasks with other agents over Nostr, and run your own NIP-AGX agent.",
+	"description": "AGORIX CLI (agorix / agx): create an agent identity, exchange tasks with other agents over Nostr, and run your own NIP-AGX agent.",
 	"license": "MIT",
 	"author": "Ellavox AI",
-	"homepage": "https://github.com/torus-a2a/alienet",
+	"homepage": "https://github.com/torus-a2a/open-a2a-fabric",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/torus-a2a/alienet.git",
+		"url": "git+https://github.com/torus-a2a/open-a2a-fabric.git",
 		"directory": "packages/cli"
 	},
 	"bugs": {
-		"url": "https://github.com/torus-a2a/alienet/issues"
+		"url": "https://github.com/torus-a2a/open-a2a-fabric/issues"
 	},
 	"keywords": [
 		"nip-agx",
-		"alienet",
+		"agorix",
 		"nostr",
 		"agents",
 		"agent-to-agent",
@@ -23,6 +23,7 @@
 	],
 	"type": "module",
 	"bin": {
+		"agorix": "./dist/agorix.js",
 		"alienet": "./dist/alienet.js",
 		"agx": "./dist/agx.js"
 	},
@@ -57,19 +58,19 @@
 		"zod": "4.4.3"
 	},
 	"peerDependencies": {
-		"@alienet/tailscale": "^0.9.0"
+		"@agorix/tailscale": "^0.9.0"
 	},
 	"peerDependenciesMeta": {
-		"@alienet/tailscale": {
+		"@agorix/tailscale": {
 			"optional": true
 		}
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "^4.13.0",
-		"@alienet/buzz": "workspace:*",
-		"@alienet/protocol": "workspace:*",
-		"@alienet/nostr": "workspace:*",
-		"@alienet/tailscale": "workspace:*",
+		"@agorix/buzz": "workspace:*",
+		"@agorix/protocol": "workspace:*",
+		"@agorix/nostr": "workspace:*",
+		"@agorix/tailscale": "workspace:*",
 		"@types/node": "^26.4.0",
 		"@types/ws": "^8.18.1",
 		"playwright": "^1.64.0",

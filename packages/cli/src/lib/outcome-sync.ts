@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { registerContentType } from "@alienet/protocol";
+import { registerContentType } from "@agorix/protocol";
 import {
 	type AgxSigner,
 	type NostrEvent,
@@ -12,7 +12,7 @@ import {
 	signMessageEvent,
 	verifyEvent,
 	MAX_WRAP_BACKDATE_SEC,
-} from "@alienet/nostr";
+} from "@agorix/nostr";
 import { SocksProxyAgent } from "socks-proxy-agent";
 import WebSocket from "ws";
 import { z } from "zod";

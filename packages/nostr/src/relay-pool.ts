@@ -4,7 +4,7 @@ import {
 	type AgxLogger,
 	type AgxTransportListenerOptions,
 	noopLogger,
-} from "@alienet/protocol";
+} from "@agorix/protocol";
 import { type Event, type Filter, getEventHash, verifyEvent } from "nostr-tools";
 import { Relay, Subscription } from "nostr-tools/relay";
 import { GIFT_WRAP_KIND } from "./kinds";

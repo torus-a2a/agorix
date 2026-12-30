@@ -356,7 +356,7 @@ async function removeHome(): Promise<void> {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-function roomCa(): import("@alienet/buzz").TlsCa | undefined {
+function roomCa(): import("@agorix/buzz").TlsCa | undefined {
 	return TLS_CERT ? readFileSync(TLS_CERT) : undefined;
 }
 

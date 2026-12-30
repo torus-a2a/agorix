@@ -15,4 +15,4 @@ const result = html
   );
 if (result.includes('src="app.js"') || result.includes('href="style.css"'))
   throw new Error("Inlining failed");
-await writeFile(process.argv[2] || "Alienet.html", result);
+await writeFile(process.argv[2] || "AGORIX.html", result);

@@ -12,7 +12,7 @@
  *
  *   pnpm install && pnpm build
  *   printf %s "$CLIENT_SECRET" | \
- *     pnpm --filter @alienet/tailscale example:two-agents-oauth -- \
+ *     pnpm --filter @agorix/tailscale example:two-agents-oauth -- \
  *       --relay wss://relay.my-tailnet.ts.net \
  *       --client-id "$CLIENT_ID" \
  *       --client-secret-stdin

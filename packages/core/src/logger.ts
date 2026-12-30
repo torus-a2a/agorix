@@ -1,5 +1,5 @@
 /**
- * Optional structured logger. `@alienet/*` never depends on a concrete logging
+ * Optional structured logger. `@agorix/*` never depends on a concrete logging
  * library — a host injects one (or nothing). All methods are optional; the
  * default is a no-op so libraries stay silent unless a host opts in.
  */

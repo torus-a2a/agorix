@@ -1,5 +1,5 @@
 import { dirname } from "node:path";
-import { normalizePubkey, toNpub } from "@alienet/nostr";
+import { normalizePubkey, toNpub } from "@agorix/nostr";
 import kleur from "kleur";
 import {
 	effectiveProfile,

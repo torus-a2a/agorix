@@ -1,4 +1,4 @@
-import { localSigner, NostrTransport } from "@alienet/nostr";
+import { localSigner, NostrTransport } from "@agorix/nostr";
 import { describe, expect, it, vi } from "vitest";
 import {
 	startTailscaleRelayProxy,

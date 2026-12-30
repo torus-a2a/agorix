@@ -1,5 +1,5 @@
 import { request } from "node:http";
-import { generateKeypair, toNpub } from "@alienet/nostr";
+import { generateKeypair, toNpub } from "@agorix/nostr";
 import { nip19 } from "nostr-tools";
 import { encrypt } from "nostr-tools/nip49";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";

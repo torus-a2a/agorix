@@ -18,7 +18,7 @@ describe("the gateway container", () => {
 	it("installs and is tagged with this release", () => {
 		const read = (file: string) =>
 			readFileSync(new URL(`../../../../deploy/gateway/${file}`, import.meta.url), "utf8");
-		expect(read("Dockerfile")).toContain(`ARG AGX_PACKAGE=/artifacts/alienet-cli-${AGX_CLI_VERSION}.tgz\n`);
+		expect(read("Dockerfile")).toContain(`ARG AGX_PACKAGE=/artifacts/agorix-cli-${AGX_CLI_VERSION}.tgz\n`);
 		expect(read("compose.yaml")).toContain(`image: agx-gateway:${AGX_CLI_VERSION}\n`);
 	});
 });

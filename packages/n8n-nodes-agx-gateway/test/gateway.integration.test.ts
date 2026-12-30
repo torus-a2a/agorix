@@ -1,7 +1,7 @@
 import { createHmac } from "node:crypto";
-import type { AgxClient } from "@alienet/protocol";
-import { DEFAULT_CONTENT_TYPE } from "@alienet/protocol";
-import { generateKeypair, toNpub } from "@alienet/nostr";
+import type { AgxClient } from "@agorix/protocol";
+import { DEFAULT_CONTENT_TYPE } from "@agorix/protocol";
+import { generateKeypair, toNpub } from "@agorix/nostr";
 import type { IDataObject, ICredentialDataDecryptedObject } from "n8n-workflow";
 import { NodeApiError } from "n8n-workflow";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";

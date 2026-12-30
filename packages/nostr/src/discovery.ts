@@ -1,4 +1,4 @@
-import type { AgxPeerCard } from "@alienet/protocol";
+import type { AgxPeerCard } from "@agorix/protocol";
 import type { Event } from "nostr-tools";
 import { z } from "zod";
 import { toNpub } from "./address";

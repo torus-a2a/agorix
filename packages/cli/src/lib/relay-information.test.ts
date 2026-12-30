@@ -25,7 +25,7 @@ async function serve(listener: RequestListener): Promise<string> {
 	return `http://127.0.0.1:${(server.address() as AddressInfo).port}/`;
 }
 
-const AGX = "https://github.com/torus-a2a/alienet";
+const AGX = "https://github.com/torus-a2a/agorix";
 
 describe("localRelayHttpUrl", () => {
 	it.each([
@@ -55,10 +55,10 @@ describe("localRelayHttpUrl", () => {
 });
 
 describe("askRelayVersion", () => {
-	it("reads the version of an agx relay", async () => {
+	it.each([AGX, "https://github.com/torus-a2a/alienet"])("reads the version of %s", async (software) => {
 		const url = await serve((_req, res) => {
 			res.setHeader("content-type", "application/nostr+json");
-			res.end(JSON.stringify({ software: AGX, version: "0.0.1" }));
+			res.end(JSON.stringify({ software, version: "0.0.1" }));
 		});
 		expect(await askRelayVersion(url, 500)).toEqual({ kind: "agx", version: "0.0.1" });
 	});

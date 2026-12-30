@@ -1,4 +1,4 @@
-import { normalizePubkey } from "@alienet/nostr";
+import { normalizePubkey } from "@agorix/nostr";
 import kleur from "kleur";
 import { createApiClient, toCliError } from "../lib/api.js";
 import {

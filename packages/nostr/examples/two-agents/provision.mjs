@@ -20,7 +20,7 @@ import {
 	writeFileSync,
 } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { bytesToHex, generateKeypair } from "@alienet/nostr";
+import { bytesToHex, generateKeypair } from "@agorix/nostr";
 
 const dir = fileURLToPath(new URL("./.two-agents", import.meta.url));
 mkdirSync(dir, { recursive: true });

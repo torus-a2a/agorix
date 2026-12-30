@@ -1,30 +1,30 @@
-# @alienet/tailscale
+# @agorix/tailscale
 
-> Alienet workspace package. Build from this checkout using pnpm. Registry examples apply only after a verified release.
+> AGORIX workspace package. Build from this checkout using pnpm. Registry examples apply only after a verified release.
 
-Opt-in Tailscale routing for `@alienet/nostr`. It starts a local tsnet node with a launcher
+Opt-in Tailscale routing for `@agorix/nostr`. It starts a local tsnet node with a launcher
 that is **bundled in this package** (Go source in `launcher/`; the published package also carries
 the prebuilt binaries in `bin/`, which a git checkout does not), then gives `NostrTransport` the
 authenticated loopback SOCKS5 proxy it needs to dial a relay that is already reachable on your
 tailnet. No separate launcher package or optional platform dependencies are required.
 
-AGX stays on Nostr — Tailscale only supplies the network path. `@alienet/nostr` has no Tailscale
+AGX stays on Nostr — Tailscale only supplies the network path. `@agorix/nostr` has no Tailscale
 dependency; its `relayProxy` hook and the optional `socks-proxy-agent` peer are opt-in. Nothing
 changes for hosts that do not use them.
 
 This is the **SDK integration** for applications that build their own transport.
 
-It requires `@alienet/nostr` `^0.9.0`; the `relayProxy` transport option was first published
+It requires `@agorix/nostr` `^0.9.0`; the `relayProxy` transport option was first published
 in 0.7.0.
 
 ## Install
 
 ```sh
-pnpm --filter @alienet/tailscale... install --frozen-lockfile --ignore-scripts
-pnpm --filter @alienet/tailscale... run build
+pnpm --filter @agorix/tailscale... install --frozen-lockfile --ignore-scripts
+pnpm --filter @agorix/tailscale... run build
 ```
 
-`@alienet/tailscale` is an optional integration for `@alienet/nostr`: installing the
+`@agorix/tailscale` is an optional integration for `@agorix/nostr`: installing the
 transport alone does not pull in the bundled binaries. Install both packages, plus
 `socks-proxy-agent`, when you want this path.
 
@@ -42,9 +42,9 @@ packages and the font, and reproduces their attributions and licence texts. It i
 ## Use
 
 ```ts
-import { AgxClient } from "@alienet/protocol";
-import { NostrTransport } from "@alienet/nostr";
-import { tailscaleRelayProxy } from "@alienet/tailscale";
+import { AgxClient } from "@agorix/protocol";
+import { NostrTransport } from "@agorix/nostr";
+import { tailscaleRelayProxy } from "@agorix/tailscale";
 import WebSocket from "ws";
 
 const agx = new AgxClient({
@@ -77,7 +77,7 @@ With an auth key passed as an argument (or from `TS_AUTHKEY`):
 
 ```sh
 pnpm install && pnpm build   # at the repository root
-pnpm --filter @alienet/tailscale example:two-agents-auth-key -- \
+pnpm --filter @agorix/tailscale example:two-agents-auth-key -- \
   --auth-key tskey-auth-... \
   --relay wss://relay.my-tailnet.ts.net
 ```
@@ -86,7 +86,7 @@ With a key minted through an OAuth client, keeping the secret on stdin:
 
 ```sh
 printf %s "$CLIENT_SECRET" | \
-  pnpm --filter @alienet/tailscale example:two-agents-oauth -- \
+  pnpm --filter @agorix/tailscale example:two-agents-oauth -- \
     --client-id "$CLIENT_ID" \
     --client-secret-stdin \
     --relay wss://relay.my-tailnet.ts.net
@@ -103,7 +103,7 @@ import {
   environmentAuthKey,
   firstAuthKey,
   oauthAuthKey,
-} from "@alienet/tailscale";
+} from "@agorix/tailscale";
 
 tailscaleRelayProxy({
   authKey: firstAuthKey(
@@ -162,7 +162,7 @@ If you start Tailscale once for the whole process, pass the proxy URL to the tra
 transport will borrow it, not own it:
 
 ```ts
-import { startBundledTailscale } from "@alienet/tailscale";
+import { startBundledTailscale } from "@agorix/tailscale";
 
 const tailscale = await startBundledTailscale({ authKey, hostname: "my-agent" });
 

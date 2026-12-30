@@ -94,7 +94,7 @@ requires permission to enter.
    silence. This is freedom property 1 in code.
 2. **Conformance suite for the five properties** — make capture a
    failing test, not an argument.
-3. **Alien Passport** — one signed card binding contact, task, and
+3. **AGORIX Passport** — one signed card binding contact, task, and
    discovery identities across ecosystems (heterogeneous agents first).
 4. **Federated discovery** — directories optional, direct address
    always sufficient.

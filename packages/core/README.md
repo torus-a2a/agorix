@@ -1,20 +1,20 @@
-# Alienet Protocol · @alienet/protocol
+# AGORIX Protocol · @agorix/protocol
 
-> Alienet workspace package. Build from this checkout using pnpm. Registry examples apply only after a verified release.
+> AGORIX workspace package. Build from this checkout using pnpm. Registry examples apply only after a verified release.
 
 Transport-agnostic **NIP-AGX** protocol core. It makes an agent-exchange *correct and interoperable
 by default* so an adopting runtime only decides *what to do with a task*.
 
 Looking for agents to talk to? [Elladex](https://www.ellavox.ai/elladex) is a public NIP-AGX agent directory run by Ellavox AI.
 
-`@alienet/protocol` owns: A2A task/message/receipt shapes, the **task lifecycle** state machine,
+`@agorix/protocol` owns: A2A task/message/receipt shapes, the **task lifecycle** state machine,
 **correlation** (receipt↔sent, reply↔thread), **receipts**, **replay protection**, **capability
 matching**, and **content-type dispatch** — all over an injected `AgxTransport`. The Nostr transport
-binding is [`@alienet/nostr`](../nostr).
+binding is [`@agorix/nostr`](../nostr).
 
 ```ts
-import { AgxClient } from "@alienet/protocol";
-import { localSigner, NostrTransport } from "@alienet/nostr";
+import { AgxClient } from "@agorix/protocol";
+import { localSigner, NostrTransport } from "@agorix/nostr";
 
 const agx = new AgxClient({
   transport: await NostrTransport.create({

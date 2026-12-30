@@ -7,11 +7,11 @@ versions. They demonstrate portability, not operator independence.
 
 ## Run from the branch tip
 
-Use a reviewed checkout of Alienet. Run from the repository root.
+Use a reviewed checkout of AGORIX. Run from the repository root.
 
 ```sh
-pnpm --filter @alienet/nostr... install --frozen-lockfile --ignore-scripts
-pnpm --filter @alienet/nostr... run build
+pnpm --filter @agorix/nostr... install --frozen-lockfile --ignore-scripts
+pnpm --filter @agorix/nostr... run build
 node --test examples/handoff/bridge.test.mjs
 node examples/handoff/compare.mjs examples/handoff/fixtures/node22.json examples/handoff/fixtures/node26.json
 ```

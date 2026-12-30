@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { createServer, type Server } from "node:net";
 import { hostname } from "node:os";
 import { join, relative } from "node:path";
-import { toNpub } from "@alienet/nostr";
+import { toNpub } from "@agorix/nostr";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { EXIT } from "../lib/errors.js";
 import { INBOX_SUMMARY_SCHEMA } from "../lib/inbox.js";

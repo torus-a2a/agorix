@@ -27,8 +27,8 @@
  */
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { AgxClient } from "@alienet/protocol";
-import { hexToBytes, localSigner, NostrTransport } from "@alienet/nostr";
+import { AgxClient } from "@agorix/protocol";
+import { hexToBytes, localSigner, NostrTransport } from "@agorix/nostr";
 import WebSocket from "ws";
 import { chat, resolveLlmSetup } from "./llm.mjs";
 

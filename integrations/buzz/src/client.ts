@@ -1,5 +1,5 @@
-import type { AgxLogger } from "@alienet/protocol";
-import { type AgxSigner } from "@alienet/nostr";
+import type { AgxLogger } from "@agorix/protocol";
+import { type AgxSigner } from "@agorix/nostr";
 import { type Event, type EventTemplate, type Filter, getEventHash, verifyEvent } from "nostr-tools";
 import WebSocket from "ws";
 import type { RoomCipher } from "./cipher.js";

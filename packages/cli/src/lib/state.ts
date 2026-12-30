@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
-import { DEFAULT_SEEN_RETENTION_SEC, type SeenStore } from "@alienet/protocol";
+import { DEFAULT_SEEN_RETENTION_SEC, type SeenStore } from "@agorix/protocol";
 import { z } from "zod";
 import { AgxCliError, EXIT } from "./errors.js";
 import { seenPath, statePath, gatewayRequesterStatePath, writePrivateJson, writePrivateText } from "./paths.js";

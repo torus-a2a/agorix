@@ -14,7 +14,7 @@
  * points three throwaway identities (alice, bob, mallory) at it, under a temp
  * AGX_HOME. The relay is always stopped and the temp dir always removed.
  *
- *   pnpm build && pnpm --filter @alienet/cli test:e2e
+ *   pnpm build && pnpm --filter @agorix/cli test:e2e
  */
 import { spawn } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";

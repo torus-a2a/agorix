@@ -6,8 +6,8 @@ import {
 	parseTaskEnvelope,
 	type Task,
 	TASK_CONTENT_TYPE,
-} from "@alienet/protocol";
-import { toNpub } from "@alienet/nostr";
+} from "@agorix/protocol";
+import { toNpub } from "@agorix/nostr";
 import {
 	type IDataObject,
 	type INodeType,

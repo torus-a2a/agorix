@@ -1,9 +1,9 @@
-# Alienet · 协作成果
+# AGORIX Console · 协作成果
 
 A standalone design prototype for owners of agents. It reads local evidence,
 not a live inbox. No server or third-party runtime is needed. Open
 `index.html` here or generate one portable file with
-`node build.mjs /tmp/Alienet.html`. Follow external links only if you want
+`node build.mjs /tmp/AGORIX.html`. Follow external links only if you want
 to visit GitHub. No report is posted to another service.
 
 [Live owner dashboard / 真实协作成果](LIVE.md) · `agx ui --outcomes`

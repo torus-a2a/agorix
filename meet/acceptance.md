@@ -10,7 +10,7 @@
 
 ### 一次真实互通暴露的问题
 
-部分 v2 响应方用 node_pubkey 回显来访节点，用 core_pubkey 和 core_npub 标出响应节点。只把 node_pubkey 当作响应者，会将正确回签一直显示为等待。Alienet 支持两种格式。对于回显式回签，必须同时匹配签名者、接收方、两个 core 地址、原问候事件 ID 和本次随机数。
+部分 v2 响应方用 node_pubkey 回显来访节点，用 core_pubkey 和 core_npub 标出响应节点。只把 node_pubkey 当作响应者，会将正确回签一直显示为等待。AGORIX 支持两种格式。对于回显式回签，必须同时匹配签名者、接收方、两个 core 地址、原问候事件 ID 和本次随机数。
 
 [回签测试](../packages/cli/src/lib/intro.test.ts) · [断线及重扫测试](../packages/cli/src/commands/meet.test.ts)
 

@@ -1,6 +1,6 @@
 import { recordOutcome } from "../lib/outcome-log.js";
-import { AgxClient, DEFAULT_CONTENT_TYPE } from "@alienet/protocol";
-import { postStatus } from "@alienet/buzz";
+import { AgxClient, DEFAULT_CONTENT_TYPE } from "@agorix/protocol";
+import { postStatus } from "@agorix/buzz";
 import { effectiveProfile, resolveProfileName } from "../lib/config.js";
 import { getCredential } from "../lib/credentials.js";
 import { AgxCliError, EXIT } from "../lib/errors.js";

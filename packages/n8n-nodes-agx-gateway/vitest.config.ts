@@ -18,13 +18,13 @@ export default defineConfig({
 				replacement: createRequire(import.meta.url).resolve("n8n-workflow"),
 			},
 			{
-				find: "@alienet/protocol",
+				find: "@agorix/protocol",
 				replacement: fileURLToPath(
 					new URL("../core/src/index.ts", import.meta.url),
 				),
 			},
 			{
-				find: "@alienet/nostr",
+				find: "@agorix/nostr",
 				replacement: fileURLToPath(
 					new URL("../nostr/src/index.ts", import.meta.url),
 				),

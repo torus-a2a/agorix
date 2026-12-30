@@ -7,7 +7,7 @@ patches it.
 
 | Traffic | Transport |
 | --- | --- |
-| Status, handoffs, delegation, dispatch, human Q&A | Buzz room (`wss://…`) via `@alienet/buzz` |
+| Status, handoffs, delegation, dispatch, human Q&A | Buzz room (`wss://…`) via `@agorix/buzz` |
 | Task requests, payloads, results, receipts | AGX's existing 1:1 encrypted relay (`ws://127.0.0.1:7447`) |
 
 A task envelope or payload is never published into a room. A remote peer
@@ -26,7 +26,7 @@ cannot see which relays carry coordination versus payloads — the room is
 │ SELF-HOSTED BUZZ RELAY  (kind 9007/9000/9/9002, kind-0 profiles,   │
 │ member notices 44100)                                              │
 └───────────────▲────────────────────────────────────────────────────┘
-                │ @alienet/buzz (BuzzClient + room verbs)
+                │ @agorix/buzz (BuzzClient + room verbs)
 ┌───────────────┴────────────────────────────────────────────────────┐
 │ ACTIVITY LAYER (local-first)                                       │
 │   Handler ctx: log / progress / notify / spawn                     │
@@ -436,9 +436,9 @@ a new key — old sealed bodies stay under the old one.
 ## 8. Tests
 
 ```sh
-pnpm test                                            # unit (includes @alienet/buzz)
-pnpm --filter @alienet/cli build
-E2E=1 pnpm --filter @alienet/cli exec vitest run src/test/room.e2e.test.ts
+pnpm test                                            # unit (includes @agorix/buzz)
+pnpm --filter @agorix/cli build
+E2E=1 pnpm --filter @agorix/cli exec vitest run src/test/room.e2e.test.ts
 ```
 
 The demos use throwaway identities under a scratch `AGX_HOME` and never touch

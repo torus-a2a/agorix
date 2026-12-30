@@ -1,5 +1,5 @@
-import type { AgxIncomingMessage, AgxIncomingReceipt, Task } from "@alienet/protocol";
-import { toNpub } from "@alienet/nostr";
+import type { AgxIncomingMessage, AgxIncomingReceipt, Task } from "@agorix/protocol";
+import { toNpub } from "@agorix/nostr";
 
 /**
  * What a webhook receives: one JSON object per event, with the same fields the

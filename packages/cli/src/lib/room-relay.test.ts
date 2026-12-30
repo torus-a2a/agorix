@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { mintOwnerAttestation } from "@alienet/buzz";
+import { mintOwnerAttestation } from "@agorix/buzz";
 import { type Profile, effectiveProfile, updateProfile } from "./config.js";
 import { resolveRoomEvents, resolveRoomKey, resolveRoomKeyText, resolveRoomSocket, resolveVerifiedRoomAttestation } from "./room-relay.js";
 import { setTailscaleStarterForTests } from "./tailscale/index.js";

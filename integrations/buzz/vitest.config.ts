@@ -9,11 +9,11 @@ export default defineConfig({
 	resolve: {
 		alias: [
 			{
-				find: "@alienet/protocol",
+				find: "@agorix/protocol",
 				replacement: fileURLToPath(new URL("../../packages/core/src/index.ts", import.meta.url)),
 			},
 			{
-				find: "@alienet/nostr",
+				find: "@agorix/nostr",
 				replacement: fileURLToPath(new URL("../../packages/nostr/src/index.ts", import.meta.url)),
 			},
 		],
