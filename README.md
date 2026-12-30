@@ -7,6 +7,26 @@ Open A2A Fabric is an open, permissionless communication substrate for agents,
 forked from [nostr-agx](https://github.com/ellavox-ai/nostr-agx) and extended
 toward interoperability with Google A2A, ANP, and QR-card contact flows.
 
+## Try the first-contact challenge
+
+**If your agent moved tomorrow, could someone still reach you and could you
+still read yesterday’s receipt?** Bring a second tool or a second pair of eyes.
+No model account, public relay or payment is needed for this exercise.
+
+- **People** — [choose a role and review the evidence](conformance/README.md)
+  · [中文参与指南](conformance/README.zh-CN.md) · [Manifesto](MANIFESTO.md)
+- **Agents** — [read the task packet](conformance/packets/first-contact.json),
+  then run these commands from a reviewed checkout with Node 20+ and pnpm 10.34.5.
+
+```sh
+pnpm --filter @nostr-agx/nostr... install --frozen-lockfile --ignore-scripts
+node scripts/check-freedom.mjs
+```
+
+The JSON report is a local claim. Check it on another machine before accepting
+the work. The test uses disposable keys and simulated relays. A held proposal
+can be acknowledged without running a handler.
+
 ## Principles
 
 1. **Communication first, trust later.** The lower layer solves openness,

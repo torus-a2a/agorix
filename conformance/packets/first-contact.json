@@ -1,0 +1,15 @@
+{
+  "id": "first-contact-v1",
+  "task": "Reproduce a stranger's first contact and check what survives a host change.",
+  "context": ["MANIFESTO.md", "spec/02-swarm-collaboration.md", "packages/core/SPEC.md"],
+  "acceptance": {
+    "F1": "A stranger receives exactly one authenticated quarantined receipt for a registered capability. No handler or result, even on replay.",
+    "F2": "With discovery unavailable, a known key and shared relay suffice. Authorized work returns a result.",
+    "F3": "Reopen the original receipt on a fresh transport with the same key and retained ciphertext. A different key cannot open it.",
+    "F4a": "When one configured relay refuses, another carries the request and receipt.",
+    "F4b": "Total refusal must not report success."
+  },
+  "scope": "Core intake and Nostr transport. Simulated relay I/O. No live accounts, money, external models or public messages.",
+  "budget": "Volunteer, one local run. Stop on failure and report the case ID.",
+  "receipt": "Post commit, runtime, role, per-case results and evidence in the originating issue or PR. Redact private data. Human review required."
+}
