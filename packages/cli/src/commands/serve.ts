@@ -16,6 +16,7 @@ import kleur from "kleur";
 import { effectiveProfile, resolveProfileName } from "../lib/config.js";
 import { getCredential } from "../lib/credentials.js";
 import { AgxCliError, EXIT } from "../lib/errors.js";
+import { recordOutcome } from "../lib/outcome-log.js";
 import { loadIdentity } from "../lib/identity.js";
 import { createCollector } from "../lib/inbox.js";
 import { acquireLock } from "../lib/lock.js";
@@ -86,6 +87,7 @@ function resolveCliEntry(): string {
  */
 
 export interface ServeOptions {
+	recordOutcomes?: boolean;
 	profile?: string;
 	allow?: string[];
 	allowAll?: boolean;
@@ -988,6 +990,9 @@ export async function serveCommand(options: ServeOptions): Promise<void> {
 							task,
 							createActivityContext({ hub: activityHub, task, sinks: taskReports }),
 						);
+						if (options.recordOutcomes && allowed.has(task.from)) {
+							recordOutcome(profileName, task.from, "in", task.taskId, task.capability, "processed", output);
+						}
 						if (!withhold) {
 							say(kleur.dim(`       → ${oneLineJson(output)}`));
 						}
@@ -996,6 +1001,9 @@ export async function serveCommand(options: ServeOptions): Promise<void> {
 						}
 						return output;
 					} catch (error) {
+						if (options.recordOutcomes && allowed.has(task.from)) {
+							recordOutcome(profileName, task.from, "in", task.taskId, task.capability, "failed");
+						}
 						// The peer gets a generic "handler failed"; the operator needs
 						// the real error HERE. A withheld sender's error text may echo
 						// the payload they chose to send, so it stays withheld too.

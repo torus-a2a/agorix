@@ -64,6 +64,7 @@ import { searchCommand } from "./commands/search.js";
 import { heldDecideCommand, heldListCommand } from "./commands/held.js";
 import { inboxCommand } from "./commands/inbox.js";
 import { requestCommand, sendCommand } from "./commands/send.js";
+import { syncOutcomesCommand } from "./commands/sync-outcomes.js";
 import { serveCommand } from "./commands/serve.js";
 import {
 	gatewayCommand,
@@ -587,6 +588,7 @@ export function buildProgram(): Command {
 
 	program
 		.command("serve")
+		.option("--record-outcomes", "save allowed custom handler outcome metadata locally")
 		.description("run as an agent: poll relays, decrypt, dispatch, reply")
 		.option("--allow <npub...>", "allow these peers for this session only")
 		.option(
@@ -790,7 +792,26 @@ export function buildProgram(): Command {
 		);
 
 	program
+		.command("sync-outcomes")
+		.description("publish encrypted, redacted activity snapshots to a paired owner")
+		.requiredOption("--owner <npub>", "expected sender public key")
+		.requiredOption("--to <npub>", "pinned receiver public key")
+		.requiredOption("--relay <url...>", "explicit delivery relays")
+		.option("--watch-proxy <url>", "SOCKS proxy for delivery")
+		.option("--activity-file <path>", "monitor a local fabric.activity/1 projection")
+		.option("--adapter <path>", "trusted local module exporting signer and readActivity()")
+		.option("--once", "publish once and exit")
+		.option("--dry-run", "validate locally without publishing")
+		.action((options) => syncOutcomesCommand(withGlobals(options)));
+
+	program
 		.command("ui")
+		.option("--receive-sync", "receive sealed activity only from --watch on --watch-relay")
+		.option("--outcomes", "show a read-only activity dashboard alongside a running agent")
+		.option("--watch <npub>", "separate public identity to observe in --outcomes")
+		.option("--watch-relay <url...>", "explicit public wss relays for --watch")
+		.option("--watch-proxy <url>", "SOCKS proxy for public reads only")
+		.option("--activity-file <path>", "sanitized export for the watched identity, or local identity if no --watch")
 		.description("open a local browser UI for your conversations (run it in your own terminal)")
 		.option("--port <n>", "port to listen on, on 127.0.0.1 (default: a free one)")
 		.option("--no-open", "print the link instead of opening a browser")
@@ -803,6 +824,7 @@ export function buildProgram(): Command {
 
 	program
 		.command("request <peer> <capability>")
+		.option("--record-outcomes", "save result metadata locally, excluding payloads and result text")
 		.description("invoke a capability on another agent and await the result")
 		.option("--payload <json>", "JSON payload", "{}")
 		.option("--timeout <ms>", "how long to wait, in milliseconds (1 to 2147483647)", "30000")

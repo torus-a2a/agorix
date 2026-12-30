@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>协作成果 · Open A2A Fabric</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <a href="#home" class="logo" aria-label="Fabric 成果总览"><svg width="38" height="38" viewBox="0 0 40 40" fill="none"><path d="M4 14 18 6Q21 4 24 6L36 13 21 22Z" fill="#269c82"/><path d="M4 17 18 25 34 16V22L18 32 4 24Z" fill="#125c51"/><path d="M4 27 15 34 10 37 4 33Z" fill="#19443d"/><path d="M4 14 18 6Q21 4 24 6L28 8 12 18Z" fill="#55c6a6"/></svg>Fabric</a>
+  <nav id="nav" aria-label="主导航"></nav>
+  <div class="right tools"><button id="samples" role="switch" aria-checked="true"><span class="switch"></span>包含演示</button><span class="separator"></span><button class="user" data-do="settings" aria-label="本地设置">T</button></div>
+</div></header>
+<main class="wrap" id="main"></main>
+<dialog id="panel" aria-labelledby="dialogTitle"></dialog>
+<input hidden type="file" id="file" multiple accept="application/json,.json">
+<div role="status" id="toast"></div>
+<script src="app.js"></script>
+</body></html>

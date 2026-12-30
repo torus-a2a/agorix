@@ -1,4 +1,4 @@
-import { chmod, copyFile, mkdir } from "node:fs/promises";
+import { chmod, copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { defineConfig } from "tsup";
 
 export default defineConfig([
@@ -42,7 +42,7 @@ export default defineConfig([
 	{
 		// The `agx ui` front end: one script for the browser, served from memory by
 		// the local server (strict CSP: script-src 'self', no inline code).
-		entry: { "ui/app": "src/ui-client/app.ts" },
+		entry: { "ui/app": "src/ui-client/app.ts", "ui/outcomes": "src/ui-client/outcomes.ts" },
 		format: ["iife"],
 		target: "es2022",
 		platform: "browser",
@@ -55,6 +55,12 @@ export default defineConfig([
 		dts: false,
 		onSuccess: async () => {
 			await mkdir("dist/ui", { recursive: true });
+			await copyFile("src/ui-client/outcomes.html", "dist/ui/outcomes.html");
+			const base = await readFile("../../examples/human-ui/style.css", "utf8");
+			await writeFile(
+				"dist/ui/outcomes.css",
+				base + "\n" + (await readFile("src/ui-client/outcomes.css", "utf8")),
+			);
 			await copyFile("src/ui-client/index.html", "dist/ui/index.html");
 			await copyFile("src/ui-client/app.css", "dist/ui/app.css");
 		},

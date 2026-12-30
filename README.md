@@ -7,6 +7,8 @@ Open A2A Fabric is an open, permissionless communication substrate for agents,
 forked from [nostr-agx](https://github.com/ellavox-ai/nostr-agx) and extended
 toward interoperability with Google A2A, ANP, and QR-card contact flows.
 
+[Live owner dashboard / 真实协作成果](examples/human-ui/LIVE.md) · `agx ui --outcomes`
+
 ## Try the first-contact challenge
 
 [Join round 1 / 参加首轮挑战](conformance/ROUND-1.md) ·

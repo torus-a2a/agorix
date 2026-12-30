@@ -261,6 +261,7 @@ function abortError(signal?: AbortSignal): Error {
 }
 
 interface SendRequestOptions {
+	onPublished?: (taskId: string) => void | Promise<void>;
 	timeoutMs?: number;
 	signal?: AbortSignal;
 	taskId?: string;
@@ -713,6 +714,8 @@ export class AgxClient {
 		opts?: {
 			timeoutMs?: number;
 			validate?: boolean;
+			/** Observe the task id after publication. A failing observer cannot change the result. */
+			onPublished?: (taskId: string) => void | Promise<void>;
 			/** Receives the responder's `working` updates, in `seq` order. It is
 			 * called without being awaited and never delays dispatch; a thrown
 			 * error or rejected promise is logged. */
@@ -1213,6 +1216,13 @@ export class AgxClient {
 		}
 
 		pending.published = true;
+		if (opts?.onPublished) {
+			try {
+				void Promise.resolve(opts.onPublished(taskId)).catch(() => undefined);
+			} catch {
+				// An observer cannot undo a published request.
+			}
+		}
 		// A result, the deadline, an abort, or an ordinary stop() may have settled
 		// the request during the publish and removed its record: do not write it
 		// back. A restart stop keeps it, so the next process can still collect the

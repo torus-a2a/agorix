@@ -301,10 +301,12 @@ describe("AgxClient task request/response", () => {
 			(t) => t.payload.a + t.payload.b,
 		);
 
-		const pending = alice.request<number>(BOB, "math.add", { a: 2, b: 3 });
+		const onPublished = vi.fn(() => { throw new Error("observer failed"); });
+		const pending = alice.request<number>(BOB, "math.add", { a: 2, b: 3 }, { onPublished });
 		await bob.pump(); // Bob receives the request, runs the handler, replies
 		await alice.pump(); // Alice receives the correlated result
 		expect(await pending).toBe(5);
+		expect(onPublished).toHaveBeenCalledExactlyOnceWith(expect.any(String));
 	});
 
 	it("delivers ordered working updates in res envelopes before the terminal result", async () => {
