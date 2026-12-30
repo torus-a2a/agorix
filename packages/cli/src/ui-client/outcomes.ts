@@ -332,6 +332,83 @@ function stream(f: Feed) {
 	card.id = "feed";
 	return card;
 }
+function roundCard(f: Feed) {
+	const r = f.round!;
+	const events = [
+		["问候", r.hello],
+		["回签", r.ack],
+		["任务", r.request],
+		...(r.reply ? [["回复", r.reply] as const] : []),
+	] as const;
+	const matching = events.filter(([, e]) =>
+		f.rows.some(
+			(row) => row.peer === r.peer && (row.id === e.id || row.originalId === e.id) && !!row.relays?.length,
+		),
+	).length;
+	const elapsed = Math.round((Date.parse(r.ack.at) - Date.parse(r.hello.at)) / 1000);
+	const proof = () => {
+		const dl = el("dl");
+		for (const [label, value] of [
+			["发起方", r.from + " · " + r.peer],
+			["接收方", r.to + " · " + r.owner],
+			["任务编号", r.taskId],
+		])
+			dl.append(el("dt", "", label), el("dd", "", value));
+		for (const [label, e] of events) dl.append(el("dt", "", label + " · " + date(e.at)), el("dd", "", e.id));
+		open(
+			"本轮证据",
+			note(
+				"本机客户端提供了回签核对结果与脱敏摘要。公开活动中匹配到 " +
+					matching +
+					" / " +
+					events.length +
+					" 个事件 ID。加密同步的独立状态请看数据来源。",
+			),
+			dl,
+		);
+	};
+	const line = (key: string, label: string, value: string) =>
+		el(
+			"div",
+			"round-step",
+			el("span", "round-number", key),
+			el("div", "", el("h3", "", label), el("p", "", value)),
+		);
+	const receipt = r.reply;
+	const card = el(
+		"section",
+		"card round",
+		heading("本轮协作", btn("text right", proof, "核对证据 ↗")),
+		line(
+			"01",
+			"关系 · " + r.from + " ↔ " + r.to,
+			"问候与签名回复已关联" + (elapsed >= 0 ? "，往返 " + elapsed + " 秒。" : "。"),
+		),
+		line("02", "机会 · " + r.title, r.opportunity),
+		line(
+			"03",
+			!receipt
+				? "交付 · 等待回复"
+				: receipt.state === "delivered"
+					? "交付 · 已返回，待主人验收"
+					: receipt.state === "declined"
+						? "交付 · 未承接"
+						: "交付 · 已回复，等待作品",
+			receipt?.summary ?? "任务已发出。收到匹配的交付物后再展示结果。",
+		),
+	);
+	if (receipt?.items.length)
+		card.append(el("ol", "deliverables", ...receipt.items.map((v) => el("li", "", v))));
+	if (r.localNote) card.append(el("p", "round-note", r.localNote));
+	card.append(
+		el(
+			"p",
+			"round-source",
+			"本机脱敏摘要 · " + date(receipt?.at ?? r.request.at) + " · 单独展示，不重复计数",
+		),
+	);
+	return card;
+}
 function render() {
 	if (!snapshot) return;
 	const f = current(),
@@ -408,30 +485,47 @@ function render() {
 		"hero card",
 		el("canvas"),
 		el("div", "eyebrow", "A2A  /  " + f.name + "　·　" + short(f.owner)),
-		el("h2", "", title),
+		el("h2", "", f.round ? f.round.from + " ↔ " + f.round.to : title),
 		el(
 			"p",
 			"",
-			done[0]?.summary ||
-				done[0]?.capability ||
-				opp[0]?.capability ||
-				(f.rows.length
-					? "当前可见 " + f.rows.length + " 条去重记录。尚无可核实的任务成果。"
-					: "本次未读取到记录。可查看中继状态和导出文件。"),
+			f.round
+				? f.round.title +
+						" · " +
+						(f.round.reply?.state === "delivered"
+							? "作品已返回"
+							: f.round.reply
+								? "已收到回复"
+								: "任务已发出")
+				: done[0]?.summary ||
+						done[0]?.capability ||
+						opp[0]?.capability ||
+						(f.rows.length
+							? "当前可见 " + f.rows.length + " 条去重记录。尚无可核实的任务成果。"
+							: "本次未读取到记录。可查看中继状态和导出文件。"),
 		),
 		el(
 			"div",
 			"heroact",
 			btn(
 				"btn primary",
-				() => (done.length ? choose(2) : opp.length ? choose(1) : (location.hash = "network")),
-				done.length ? "查看成果 →" : opp.length ? "查看请求 →" : "查看关系 →",
+				() =>
+					f.round
+						? $(".round").scrollIntoView({ block: "start" })
+						: done.length
+							? choose(2)
+							: opp.length
+								? choose(1)
+								: (location.hash = "network"),
+				f.round ? "查看本轮协作 ↓" : done.length ? "查看成果 →" : opp.length ? "查看请求 →" : "查看关系 →",
 			),
 			btn("text", () => (location.hash = "source"), "核对来源 ↗"),
 		),
 	);
 	hero.firstElementChild!.id = "weave";
-	view.replaceChildren(el("div", "grid home", el("div", "col", hero, stream(f)), side));
+	view.replaceChildren(
+		el("div", "grid home", el("div", "col", hero, ...(f.round ? [roundCard(f)] : []), stream(f)), side),
+	);
 	drawWeave();
 }
 function syncLabel() {

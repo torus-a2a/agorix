@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { hexToBytes, publishToRelays } from "@nostr-agx/nostr";
 import { getPublicKey, type Event } from "nostr-tools";
 import WebSocket from "ws";
+import { SocksProxyAgent } from "socks-proxy-agent";
 import { resolveProfileName } from "../lib/config.js";
 import { usageError } from "../lib/errors.js";
 import { loadIdentityFile } from "../lib/identity.js";
@@ -15,10 +16,27 @@ import { withHandshakeTimeout, HANDSHAKE_TIMEOUT_MS } from "../lib/transport.js"
 // The example client never follows arbitrary URLs supplied by scanned cards.
 const supported = ["wss://relay.damus.io", "wss://nos.lol", "wss://relay.primal.net"];
 
-export function waitForAck(p: Pending, key: Uint8Array, ms: number): Promise<Event | undefined> {
+function viaProxy(proxy: string) {
+	return class extends WebSocket {
+		constructor(url: string) {
+			super(url, {
+				agent: new SocksProxyAgent(proxy),
+				handshakeTimeout: HANDSHAKE_TIMEOUT_MS,
+				perMessageDeflate: false,
+			});
+		}
+	};
+}
+export function waitForAck(
+	p: Pending,
+	key: Uint8Array,
+	ms: number,
+	proxy?: string,
+): Promise<Event | undefined> {
 	return new Promise((resolve) => {
 		const sub = randomUUID();
 		const socket = new WebSocket(p.relay, {
+			agent: proxy ? new SocksProxyAgent(proxy) : undefined,
 			maxPayload: 32768,
 			handshakeTimeout: 7000,
 			perMessageDeflate: false,
@@ -61,6 +79,7 @@ interface MeetOptions {
 	alias?: string;
 	check?: boolean;
 	relay?: string;
+	proxy?: string;
 }
 
 export async function meetCommand(path: string, options: MeetOptions) {
@@ -109,6 +128,8 @@ export async function meetCommand(path: string, options: MeetOptions) {
 		throw usageError(
 			"Choose --hello --alias NAME or --check, with one approved --relay from the signed card.",
 		);
+	if (options.proxy && !/^socks5h?:\/\/[a-zA-Z0-9.-]+:\d+$/.test(options.proxy))
+		throw usageError("Use a SOCKS proxy without credentials.");
 	const profile = resolveProfileName(options.profile);
 	const identity = loadIdentityFile(profile);
 	const key = hexToBytes(identity.secretKeyHex);
@@ -123,7 +144,12 @@ export async function meetCommand(path: string, options: MeetOptions) {
 		p = pending;
 		// Reserve this pair before any network operation. An ambiguous failure must not cause a resend.
 		writePrivateJson(file, p, { exclusive: true });
-		const sent = await publishToRelays([relay], event, undefined, withHandshakeTimeout(HANDSHAKE_TIMEOUT_MS));
+		const sent = await publishToRelays(
+			[relay],
+			event,
+			undefined,
+			options.proxy ? viaProxy(options.proxy) : withHandshakeTimeout(HANDSHAKE_TIMEOUT_MS),
+		);
 		if (sent.ok) writePrivateJson(file, { ...p, accepted: true });
 	} else {
 		p = JSON.parse(readFileSync(file, "utf8"));
@@ -133,7 +159,7 @@ export async function meetCommand(path: string, options: MeetOptions) {
 	const saved = existsSync(receipt);
 	const ack: Event | undefined = saved
 		? JSON.parse(readFileSync(receipt, "utf8"))
-		: await waitForAck(p, key, 15000);
+		: await waitForAck(p, key, 15000, options.proxy);
 	if (ack && isReply(ack, p, key, Math.floor(Date.now() / 1000))) {
 		if (!saved) writePrivateJson(receipt, ack);
 		return show("verified", p, ack);

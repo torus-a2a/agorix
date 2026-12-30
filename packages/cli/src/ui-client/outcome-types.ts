@@ -12,7 +12,24 @@ export type Row = {
 	digest?: string;
 	relays?: string[];
 };
+type Evidence = { id: string; at: string };
+export type Round = {
+	schema: "nostrjam.round/1";
+	owner: string;
+	peer: string;
+	from: string;
+	to: string;
+	title: string;
+	opportunity: string;
+	taskId: string;
+	hello: Evidence;
+	ack: Evidence;
+	request: Evidence;
+	localNote?: string;
+	reply?: Evidence & { state: "received" | "declined" | "delivered"; summary: string; items: string[] };
+};
 export interface Feed {
+	round?: Round;
 	name: string;
 	owner: string;
 	rows: Row[];

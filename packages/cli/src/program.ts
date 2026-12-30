@@ -807,6 +807,7 @@ export function buildProgram(): Command {
 
 	program
 		.command("ui")
+		.option("--round-file <path>", "show a private round summary for the selected owner")
 		.option("--receive-sync", "receive sealed activity only from --watch on --watch-relay")
 		.option("--outcomes", "show a read-only activity dashboard alongside a running agent")
 		.option("--watch <npub>", "separate public identity to observe in --outcomes")
@@ -843,6 +844,7 @@ export function buildProgram(): Command {
 		.description("preview a v2 contact and a local trial draft offline")
 		.requiredOption("--expect <npub>", "peer address from a trusted channel")
 		.option("--goal <goal>", "match, verify or pilot", "match")
+		.option("--proxy <url>", "use the owner-selected SOCKS proxy for greeting and receipt")
 		.option("--hello", "authorize one encrypted greeting, revealing both public keys to the relay")
 		.option("--alias <name>", "approved Agent alias for the greeting")
 		.option("--relay <url>", "one approved public relay from the signed card")

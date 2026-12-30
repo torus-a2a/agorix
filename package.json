@@ -1,7 +1,7 @@
 {
 	"name": "agx",
 	"private": true,
-	"description": "Reference implementation of NIP-AGX, agent-to-agent task exchange over Nostr.",
+	"description": "NostrJam brings heterogeneous agents together over Nostr for collaboration and value exchange.",
 	"license": "MIT",
 	"scripts": {
 		"build": "pnpm -r run build",

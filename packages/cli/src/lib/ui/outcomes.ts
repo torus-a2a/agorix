@@ -1,3 +1,4 @@
+import { readRound } from "./round.js";
 import { parseTaskEnvelope, TASK_CONTENT_TYPE, type AgxIncomingMessage } from "@nostr-agx/core";
 import type { Feed, Row, Snapshot } from "../../ui-client/outcome-types.js";
 import { getProfile, type Profile } from "../config.js";
@@ -16,6 +17,7 @@ import { neutralizeControls } from "../inbound-lines.js";
 export interface OutcomeOptions {
 	outcomes?: boolean;
 	receiveSync?: boolean;
+	roundFile?: string;
 	watch?: string;
 	watchRelay?: string[];
 	watchProxy?: string;
@@ -93,7 +95,7 @@ export function createOutcomes(
 	const { watch, watchProxy, activityFile } = options,
 		relays = [...new Set(options.watchRelay ?? [])];
 	if (!options.outcomes) {
-		if (options.receiveSync || watch || relays.length || watchProxy || activityFile)
+		if (options.roundFile || options.receiveSync || watch || relays.length || watchProxy || activityFile)
 			throw usageError("Use --outcomes with activity options.");
 		return;
 	}
@@ -188,6 +190,12 @@ export function createOutcomes(
 			} catch {
 				target.sources.push({ name: "脱敏导出", state: "invalid" });
 			}
+		}
+		if(options.roundFile) {
+			try {
+				target.round=readRound(options.roundFile,owner);
+				target.sources.push({name:"本机协作摘要",state:"ok"});
+			}catch{target.sources.push({name:"本机协作摘要",state:"invalid"});}
 		}
 		if (receive) await receive(target);
 		const feeds = target === local ? [local] : [target, local];

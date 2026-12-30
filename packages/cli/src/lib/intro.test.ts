@@ -40,6 +40,27 @@ describe("owner-first introductions", () => {
 		expect(isReply(reply(ack), pending, a, at)).toBe(true);
 		expect(isReply(reply({ type: ack.type, in_reply_to: pending.nonce }), pending, a, at)).toBe(true);
 	});
+	it("binds the echoed node, signing core and original event together", () => {
+		const core = {
+			...ack,
+			version: 2,
+			node_pubkey: owner,
+			core_pubkey: peer,
+			core_npub: nip19.npubEncode(peer),
+			hello_event_id: pending.id,
+		};
+		expect(isReply(reply(core), pending, a, at)).toBe(true);
+		for (const change of [
+			{ hello_event_id: undefined },
+			{ hello_event_id: "0".repeat(64) },
+			{ core_pubkey: owner },
+			{ core_npub: nip19.npubEncode(owner) },
+			{ core_npub: undefined },
+			{ version: 1 },
+			{ node_npub: nip19.npubEncode(peer) },
+		])
+			expect(isReply(reply({ ...core, ...change }), pending, a, at)).toBe(false);
+	});
 	it("rejects tampering, wrong peer, replay, ordinary DMs and ambiguous recipients", () => {
 		const tampered = reply(ack);
 		tampered.sig = "0".repeat(128);

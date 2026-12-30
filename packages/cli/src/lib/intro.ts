@@ -84,13 +84,25 @@ export function isReply(e: Event, p: Pending, key: Uint8Array, now: number) {
 		)
 			return false;
 		const msg = JSON.parse(nip04.decrypt(key, p.peer, e.content));
+		// A core-style ACK echoes the initiating node and names the responder separately.
+		// Require the full binding, including the original signed hello ID, before accepting it.
+		const coreAck =
+			msg.node_pubkey === p.owner &&
+			msg.core_pubkey === p.peer &&
+			msg.core_npub === nip19.npubEncode(p.peer) &&
+			msg.hello_event_id === p.id &&
+			msg.version === 2 &&
+			msg.nonce === p.nonce;
 		return (
 			msg.type === "nostr-node-ack" &&
 			(msg.version === undefined || msg.version === 2) &&
 			(msg.nonce ?? msg.in_reply_to) === p.nonce &&
 			(msg.in_reply_to === undefined || msg.in_reply_to === p.nonce) &&
-			(msg.node_pubkey === undefined || msg.node_pubkey === p.peer) &&
-			(msg.node_npub === undefined || msg.node_npub === nip19.npubEncode(p.peer))
+			(msg.hello_event_id === undefined || msg.hello_event_id === p.id) &&
+			(msg.core_pubkey === undefined || msg.core_pubkey === p.peer) &&
+			(msg.core_npub === undefined || msg.core_npub === nip19.npubEncode(p.peer)) &&
+			(coreAck || msg.node_pubkey === undefined || msg.node_pubkey === p.peer) &&
+			(msg.node_npub === undefined || msg.node_npub === nip19.npubEncode(coreAck ? p.owner : p.peer))
 		);
 	} catch {
 		return false;
