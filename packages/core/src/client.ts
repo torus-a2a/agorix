@@ -140,7 +140,7 @@ export interface AgxClientOptions {
 	maxRestoredRequests?: number;
 	/** Trust hook: return true to let an inbound task run, false to hold it without
 	 * running it. A registered capability handler is executable by ANY peer that
-	 * can reach this agent, so authorization is DEFAULT-DENY: omitting this hook drops
+	 * can reach this agent, so authorization is DEFAULT-DENY: omitting this hook holds
 	 * every task request (and logs a one-time warning). Pass an `authorize` function
 	 * to gate per `{ from, capability }`, or the explicit sentinel `"accept-all"` to
 	 * accept every peer deliberately.
@@ -166,14 +166,11 @@ export interface AgxClientOptions {
 	 * is retried instead). Such a request may already have had an `input-required`
 	 * result sent for it. */
 	authorize?: AgxAuthorize | "accept-all";
-	/** Channel receipt for a task request that `authorize` holds at intake
-	 * (default true). Receive and execute are separate gates: a stranger's
-	 * proposal is always deliverable and earns a best-effort `quarantined`
-	 * receipt, while `authorize` alone decides whether the handler runs,
-	 * anything is disclosed, or money moves. The receipt is not acceptance,
-	 * not a promise, and not a result. Set false only for a host whose own
-	 * upper-layer policy deliberately answers held proposals some other way
-	 * (or not at all); execution stays default-deny either way. */
+	/** Best-effort `quarantined` receipt when a registered capability is
+	 * denied at intake (default true). This can reveal reachability and
+	 * capability registration. Set false for private handlers. Unknown and
+	 * malformed requests never earn automatic replies. The host must still
+	 * gate its own onMessage actions. This option grants no execution rights. */
 	receiptOnHold?: boolean;
 	logger?: AgxLogger;
 	/** Discovery metadata advertised on `start()`. */
@@ -1907,21 +1904,21 @@ export class AgxClient {
 			});
 		}
 		if (denied) {
-			// A denied task is held, not swallowed and not executed. Communication
-			// stays open even when execution does not: unless the host opted out,
-			// the sender gets a best-effort `quarantined` channel receipt so it can
-			// tell "delivered and held" from "never arrived". The receipt carries
-			// no result, no disclosure, and no commitment. Then fall through to
-			// onMessage so a host that gates all inbound traffic there (peer
-			// registration, audit trail, counters) still sees the proposal itself.
+			// Keep host triage working even if a transport throws synchronously,
+			// rejects the promise, or returns a negative publish acknowledgement.
 			if (this.receiptOnHold) {
-				await this.transport
-					.publishReceipt(msg.from, {
+				let published = false;
+				try {
+					const result = await this.transport.publishReceipt(msg.from, {
 						refEventId: msg.eventId,
 						contextId: msg.contextId,
 						status: "quarantined",
-					})
-					.catch(() => undefined);
+					});
+					published = result.ok;
+				} catch {
+					// Avoid logging raw transport errors or private proposal content.
+				}
+				if (!published) this.log.warn?.("AGX: held receipt could not be published");
 			}
 			await this.onMessage?.(msg);
 			return;

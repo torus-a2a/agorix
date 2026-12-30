@@ -63,7 +63,7 @@ function request(from: string, taskId: string, supportsInput = false): AgxIncomi
 
 /** The agent's side of the wire: records what it publishes, takes a live
  * delivery the way a relay subscription would, and serves `pump()` from `inbox`. */
-function wire(opts?: { failReceipt?: boolean }) {
+function wire() {
 	const published: Array<{ to: string; text: string }> = [];
 	const receipts: Array<{ to: string; refEventId: string; status: string }> = [];
 	const inbox: AgxIncomingMessage[] = [];
@@ -75,7 +75,6 @@ function wire(opts?: { failReceipt?: boolean }) {
 			return { ok: true, eventId: "sent", contextId: msg.contextId ?? "context" };
 		},
 		async publishReceipt(to, receipt) {
-			if (opts?.failReceipt) throw new Error("receipt publish failed");
 			receipts.push({ to, refEventId: receipt.refEventId, status: receipt.status });
 			return { ok: true };
 		},
@@ -1951,21 +1950,32 @@ describe("AgxClient receiptOnHold: receive is open, execute is gated", () => {
 		await client.stop();
 	});
 
-	it("still hands the held proposal to onMessage when the receipt publish fails", async () => {
-		const peer = wire({ failReceipt: true });
+	it.each(["throw", "reject", "refuse"])("preserves triage on receipt failure (%s)", async (mode) => {
+		const peer = wire();
+		peer.transport.publishReceipt = () => {
+			if (mode === "throw") throw new Error("private transport detail");
+			if (mode === "reject") return Promise.reject(new Error("private transport detail"));
+			return Promise.resolve({ ok: false });
+		};
 		const onMessage = vi.fn();
+		const warn = vi.fn();
+		const handler = vi.fn(() => "ok");
 		const client = new AgxClient({
 			transport: peer.transport,
 			authorize: async () => false,
+			logger: { warn },
 			onMessage,
 		});
-		client.handle("work", () => "ok");
+		client.handle("work", handler);
 		await client.start({ pollIntervalMs: 0, advertise: false });
 
 		const msg = request(X, "receipt-fails");
 		await peer.deliver(msg);
 
+		expect(warn.mock.calls).toEqual([["AGX: held receipt could not be published"]]);
 		expect(onMessage).toHaveBeenCalledWith(msg);
+		expect(handler).not.toHaveBeenCalled();
+		expect(peer.resultsTo(X)).toEqual([]);
 		await client.stop();
 	});
 

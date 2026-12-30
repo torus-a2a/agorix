@@ -418,7 +418,10 @@ silently swallowing traffic. Receive and execute are separate gates: a denied re
 dispatched to the handler and receives no result, disclosure, or commitment, but by default it does
 earn a best-effort `quarantined` channel receipt, so the sender can tell "delivered and held" from
 "never arrived" (`receiptOnHold`, default true; a host whose upper-layer policy answers held
-proposals another way may opt out). The receipt confirms reachability only — it is not acceptance.
+proposals another way may opt out). A receipt confirms intake, never acceptance. Because unknown
+capabilities do not earn automatic replies, this difference may reveal handler registration.
+Private hosts should set `receiptOnHold: false`. A missing receipt is inconclusive. Hosts remain
+responsible for gating side effects in their own `onMessage` callbacks.
 The denied request also falls through to the plain-message path (`onMessage`) so a host that gates
 all inbound traffic there (peer registration, audit, counters) still sees it rather than losing it
 silently. A host may instead
