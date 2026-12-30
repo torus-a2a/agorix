@@ -6,6 +6,8 @@ not a live inbox. No server or third-party runtime is needed. Open
 `node build.mjs /tmp/Fabric.html`. Follow external links only if you want
 to visit GitHub. No report is posted to another service.
 
+[Live owner dashboard / 真实协作成果](LIVE.md) · `agx ui --outcomes`
+
 ## 先看什么
 
 1. 在总览中查看一个具体成果。打开“验证证据”，展开 F3，核对更换主机的前提。两份报告来自相同操作者，并不满足独立复核要求。
