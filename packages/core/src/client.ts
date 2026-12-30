@@ -138,8 +138,8 @@ export interface AgxClientOptions {
 	pendingRequests?: PendingRequestStore;
 	/** Maximum records accepted from pendingRequests during restore (default 256). */
 	maxRestoredRequests?: number;
-	/** Trust hook: return true to let an inbound task run, false to drop it (silently,
-	 * with no reply). A registered capability handler is executable by ANY peer that
+	/** Trust hook: return true to let an inbound task run, false to hold it without
+	 * running it. A registered capability handler is executable by ANY peer that
 	 * can reach this agent, so authorization is DEFAULT-DENY: omitting this hook drops
 	 * every task request (and logs a one-time warning). Pass an `authorize` function
 	 * to gate per `{ from, capability }`, or the explicit sentinel `"accept-all"` to
@@ -166,6 +166,15 @@ export interface AgxClientOptions {
 	 * is retried instead). Such a request may already have had an `input-required`
 	 * result sent for it. */
 	authorize?: AgxAuthorize | "accept-all";
+	/** Channel receipt for a task request that `authorize` holds at intake
+	 * (default true). Receive and execute are separate gates: a stranger's
+	 * proposal is always deliverable and earns a best-effort `quarantined`
+	 * receipt, while `authorize` alone decides whether the handler runs,
+	 * anything is disclosed, or money moves. The receipt is not acceptance,
+	 * not a promise, and not a result. Set false only for a host whose own
+	 * upper-layer policy deliberately answers held proposals some other way
+	 * (or not at all); execution stays default-deny either way. */
+	receiptOnHold?: boolean;
 	logger?: AgxLogger;
 	/** Discovery metadata advertised on `start()`. */
 	identity?: { org?: string; nip05?: string | null };
@@ -437,6 +446,7 @@ export class AgxClient {
 	/** Bumped by every stop(), so a restore that awaited the store can tell. */
 	private stopCount = 0;
 	private readonly authorize?: AgxAuthorize | "accept-all";
+	private readonly receiptOnHold: boolean;
 	private readonly log: AgxLogger;
 	/** One-time guard for the no-authorization warning (default-deny in effect). */
 	private warnedNoAuth = false;
@@ -518,6 +528,7 @@ export class AgxClient {
 				? maxRestored
 				: DEFAULT_MAX_RESTORED_REQUESTS;
 		this.authorize = opts.authorize;
+		this.receiptOnHold = opts.receiptOnHold ?? true;
 		this.log = opts.logger ?? noopLogger;
 		this.identity = opts.identity;
 		this.onMessage = opts.onMessage;
@@ -1896,10 +1907,22 @@ export class AgxClient {
 			});
 		}
 		if (denied) {
-			// A denied task is NOT silently swallowed and is NOT auto-replied to: fall
-			// through to onMessage so a host that gates all inbound traffic there (peer
-			// registration, audit trail, counters) still sees it.
-			// Consistent with how an unserviceable task falls through in dispatchMessage.
+			// A denied task is held, not swallowed and not executed. Communication
+			// stays open even when execution does not: unless the host opted out,
+			// the sender gets a best-effort `quarantined` channel receipt so it can
+			// tell "delivered and held" from "never arrived". The receipt carries
+			// no result, no disclosure, and no commitment. Then fall through to
+			// onMessage so a host that gates all inbound traffic there (peer
+			// registration, audit trail, counters) still sees the proposal itself.
+			if (this.receiptOnHold) {
+				await this.transport
+					.publishReceipt(msg.from, {
+						refEventId: msg.eventId,
+						contextId: msg.contextId,
+						status: "quarantined",
+					})
+					.catch(() => undefined);
+			}
 			await this.onMessage?.(msg);
 			return;
 		}

@@ -63,8 +63,9 @@ function request(from: string, taskId: string, supportsInput = false): AgxIncomi
 
 /** The agent's side of the wire: records what it publishes, takes a live
  * delivery the way a relay subscription would, and serves `pump()` from `inbox`. */
-function wire() {
+function wire(opts?: { failReceipt?: boolean }) {
 	const published: Array<{ to: string; text: string }> = [];
+	const receipts: Array<{ to: string; refEventId: string; status: string }> = [];
 	const inbox: AgxIncomingMessage[] = [];
 	const listeners: Array<(msg: AgxIncomingMessage) => void | Promise<void>> = [];
 	const transport: AgxTransport = {
@@ -73,7 +74,9 @@ function wire() {
 			published.push({ to, text: msg.text });
 			return { ok: true, eventId: "sent", contextId: msg.contextId ?? "context" };
 		},
-		async publishReceipt() {
+		async publishReceipt(to, receipt) {
+			if (opts?.failReceipt) throw new Error("receipt publish failed");
+			receipts.push({ to, refEventId: receipt.refEventId, status: receipt.status });
 			return { ok: true };
 		},
 		async poll() {
@@ -97,6 +100,7 @@ function wire() {
 	return {
 		transport,
 		inbox,
+		receipts,
 		/** What was sent to `peer` about tasks, as "taskId:status". */
 		resultsTo: (peer: string) => results(peer).map((r) => `${r.taskId}:${r.status}`),
 		inputRequestId(peer: string, taskId: string): string {
@@ -1882,6 +1886,104 @@ describe("AgxClient takes only a yes as a yes when it asks again", () => {
 		expect(peer.resultsTo(X)).toEqual(["ask:input-required"]);
 		expect(onMessage).toHaveBeenCalledTimes(1);
 		expect(onMessage).toHaveBeenCalledWith(original);
+		await client.stop();
+	});
+});
+
+describe("AgxClient receiptOnHold: receive is open, execute is gated", () => {
+	it("receipts a stranger's proposal as quarantined when no authorize is configured, without running the handler", async () => {
+		const peer = wire();
+		const onMessage = vi.fn();
+		const handler = vi.fn(() => "ok");
+		const client = new AgxClient({ transport: peer.transport, onMessage });
+		client.handle("work", handler);
+		await client.start({ pollIntervalMs: 0, advertise: false });
+
+		const msg = request(X, "stranger");
+		await peer.deliver(msg);
+
+		expect(handler).not.toHaveBeenCalled();
+		expect(peer.receipts).toEqual([
+			{ to: X, refEventId: msg.eventId, status: "quarantined" },
+		]);
+		expect(peer.resultsTo(X)).toEqual([]);
+		expect(onMessage).toHaveBeenCalledWith(msg);
+		await client.stop();
+	});
+
+	it("receipts as quarantined when authorize says no", async () => {
+		const peer = wire();
+		const handler = vi.fn(() => "ok");
+		const client = new AgxClient({
+			transport: peer.transport,
+			authorize: async () => false,
+		});
+		client.handle("work", handler);
+		await client.start({ pollIntervalMs: 0, advertise: false });
+
+		const msg = request(X, "held");
+		await peer.deliver(msg);
+
+		expect(handler).not.toHaveBeenCalled();
+		expect(peer.receipts).toEqual([
+			{ to: X, refEventId: msg.eventId, status: "quarantined" },
+		]);
+		await client.stop();
+	});
+
+	it("sends only the delivered receipt when the task is accepted", async () => {
+		const peer = wire();
+		const client = new AgxClient({
+			transport: peer.transport,
+			authorize: "accept-all",
+		});
+		client.handle("work", () => "ok");
+		await client.start({ pollIntervalMs: 0, advertise: false });
+
+		const msg = request(X, "accepted");
+		await peer.deliver(msg);
+		await client.tasksSettled();
+
+		expect(peer.receipts).toEqual([
+			{ to: X, refEventId: msg.eventId, status: "delivered" },
+		]);
+		expect(peer.resultsTo(X)).toEqual(["accepted:completed"]);
+		await client.stop();
+	});
+
+	it("still hands the held proposal to onMessage when the receipt publish fails", async () => {
+		const peer = wire({ failReceipt: true });
+		const onMessage = vi.fn();
+		const client = new AgxClient({
+			transport: peer.transport,
+			authorize: async () => false,
+			onMessage,
+		});
+		client.handle("work", () => "ok");
+		await client.start({ pollIntervalMs: 0, advertise: false });
+
+		const msg = request(X, "receipt-fails");
+		await peer.deliver(msg);
+
+		expect(onMessage).toHaveBeenCalledWith(msg);
+		await client.stop();
+	});
+
+	it("sends no held receipt when the host opts out with receiptOnHold: false", async () => {
+		const peer = wire();
+		const handler = vi.fn(() => "ok");
+		const client = new AgxClient({
+			transport: peer.transport,
+			authorize: async () => false,
+			receiptOnHold: false,
+		});
+		client.handle("work", handler);
+		await client.start({ pollIntervalMs: 0, advertise: false });
+
+		await peer.deliver(request(X, "opted-out"));
+
+		expect(handler).not.toHaveBeenCalled();
+		expect(peer.receipts).toEqual([]);
 		await client.stop();
 	});
 });

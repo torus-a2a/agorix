@@ -32,7 +32,7 @@ class MemoryBus {
 	readonly inbox = new Map<string, AgxIncomingMessage[]>();
 	readonly receipts = new Map<
 		string,
-		{ from: string; refEventId: string }[]
+		{ from: string; refEventId: string; contextId?: string; status?: string }[]
 	>();
 	/** Receipt EVENTS surfaced by poll() (a peer acking our outbound). */
 	readonly receiptEvents = new Map<string, AgxIncomingReceipt[]>();
@@ -51,9 +51,14 @@ class MemoryBus {
 		});
 		this.inbox.set(to, list);
 	}
-	pushReceipt(to: string, from: string, refEventId: string) {
+	pushReceipt(
+		to: string,
+		from: string,
+		refEventId: string,
+		extra?: { contextId?: string; status?: string },
+	) {
 		const list = this.receipts.get(to) ?? [];
-		list.push({ from, refEventId });
+		list.push({ from, refEventId, ...extra });
 		this.receipts.set(to, list);
 	}
 	/** Push a receipt event into `to`'s inbox (returned by poll().receipts). */
@@ -86,7 +91,10 @@ class MemoryBus {
 				return { ok: true, eventId: `sent-${bus["seq"]}`, contextId };
 			},
 			async publishReceipt(to, receipt) {
-				bus.pushReceipt(to, id, receipt.refEventId);
+				bus.pushReceipt(to, id, receipt.refEventId, {
+					contextId: receipt.contextId,
+					status: receipt.status,
+				});
 				return { ok: true };
 			},
 			async poll(): Promise<AgxPollResult> {
@@ -2061,7 +2069,7 @@ describe("AgxClient task request/response", () => {
 		expect(handler).toHaveBeenCalledTimes(1);
 	});
 
-	it("denied task never runs the handler, sends no reply, and falls through to onMessage", async () => {
+	it("denied task never runs the handler, earns a quarantined receipt, and falls through to onMessage", async () => {
 		const alice = new AgxClient({ transport: bus.transport(ALICE) });
 		const handler = vi.fn(() => "ok");
 		const onMessage = vi.fn();
@@ -2075,8 +2083,13 @@ describe("AgxClient task request/response", () => {
 		void alice.request(BOB, "noop", {});
 		await bob.pump();
 		expect(handler).not.toHaveBeenCalled();
-		// No reply published to the denied sender…
+		// No result/message is published to the denied sender…
 		expect(bus.inbox.get(ALICE) ?? []).toHaveLength(0);
+		// …but the proposal was delivered, so it earns a held channel receipt.
+		// Receive is open; only execution is gated.
+		expect(bus.receipts.get(ALICE)).toEqual([
+			expect.objectContaining({ from: BOB, status: "quarantined" }),
+		]);
 		// …but the host's trust flow still sees it (audit / peer registration).
 		expect(onMessage).toHaveBeenCalledTimes(1);
 		expect(onMessage.mock.calls[0][0].contentType).toBe(TASK_CONTENT_TYPE);
