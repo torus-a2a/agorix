@@ -25,7 +25,7 @@ const states = {
 	completed: "结果已返回",
 	opportunity: "收到请求",
 	working: "进行中",
-	processed: "本机已处理",
+	processed: "执行方已处理",
 	unknown: "结果未确认",
 	failed: "失败",
 };
@@ -34,6 +34,7 @@ const sources = {
 	poll: "AGX 加密收件箱",
 	nostr: "Nostr · 已验签的 kind 4 事件",
 	journal: "本机任务记录",
+	sync: "Agent 加密同步 · 已核对发送方",
 	export: "远端脱敏导出 · 未独立验签",
 };
 let snapshot: Snapshot | undefined,
@@ -65,7 +66,8 @@ function details(r: Row) {
 	add("任务 ID", r.taskId);
 	add("结果摘要", r.summary);
 	add("结果指纹 · SHA-256", r.digest);
-	add(r.source === "journal" ? "本机记录 ID" : "事件 ID", r.id);
+	add(r.source === "sync" ? "脱敏记录 ID" : r.source === "journal" ? "本机记录 ID" : "事件 ID", r.id);
+	add("已匹配的来源记录", r.originalId);
 	add("可见中继", r.relays?.join(" · "));
 	open(
 		states[r.status],
@@ -214,8 +216,24 @@ function network(feed: Feed, big = false) {
 		);
 	return section;
 }
+function syncCard(sync: NonNullable<Feed["sync"]>) {
+	const title = !sync.sent ? "等待首次同步" : sync.stale ? "同步数据已过期" : "已收到加密快照";
+	return el(
+		"div",
+		"sync-card",
+		tag(title, !sync.sent || sync.stale ? "amber" : "green"),
+		el(
+			"p",
+			"sub",
+			sync.sent
+				? date(sync.sent) + " · " + sync.records + " 条脱敏记录"
+				: "等待已配对的远端 Agent 发送签名快照。",
+		),
+	);
+}
 function origin(f: Feed) {
 	const card = el("section", "card", heading("数据来源"), note(f.name + " · " + f.owner));
+	if (f.sync) card.append(syncCard(f.sync));
 	if (f.inbox)
 		card.append(
 			note(
@@ -275,7 +293,7 @@ function stream(f: Feed) {
 						: filter === 1
 							? "暂无明确的任务请求。加密消息的数量无法说明对方的需求。"
 							: filter === 2
-								? "尚未读到任务结果。可接入带任务 ID、能力名和结果状态的脱敏导出。"
+								? "尚未读到任务结果。可在数据来源中核对远端同步状态。"
 								: "当前范围内没有可展示的记录。",
 				),
 			);
@@ -374,6 +392,7 @@ function render() {
 		view.replaceChildren(el("div", "grid", network(f, true), origin(f)));
 		return;
 	}
+	if (f.sync) stats.append(syncCard(f.sync));
 	const side = el("div", "col", stats, network(f), origin(f));
 	const title = done.length
 		? done.length + " 项任务有了结果"

@@ -8,12 +8,14 @@ import { toHexPubkey, toDisplayNpub } from "../peer.js";
 import { MessageStore } from "../store/message-store.js";
 import { createTransport } from "../transport.js";
 import { exportedRows, journal } from "../outcome-log.js";
+import { receiver, SYNC_TYPE } from "../outcome-sync.js";
 import { watchActivity } from "./public-activity.js";
 import { scanForSecrets } from "./secrets-scan.js";
 import { neutralizeControls } from "../inbound-lines.js";
 
 export interface OutcomeOptions {
 	outcomes?: boolean;
+	receiveSync?: boolean;
 	watch?: string;
 	watchRelay?: string[];
 	watchProxy?: string;
@@ -28,7 +30,7 @@ export function incoming(messages: AgxIncomingMessage[], allow: Set<string>): Ro
 		cancelled = new Set<string>(),
 		rows: Row[] = [];
 	for (const m of messages) {
-		if (!allow.has(m.from)) continue;
+		if (!allow.has(m.from) || m.contentType === SYNC_TYPE) continue;
 		const row: Row = {
 			source: "poll",
 			direction: "in",
@@ -91,7 +93,7 @@ export function createOutcomes(
 	const { watch, watchProxy, activityFile } = options,
 		relays = [...new Set(options.watchRelay ?? [])];
 	if (!options.outcomes) {
-		if (watch || relays.length || watchProxy || activityFile)
+		if (options.receiveSync || watch || relays.length || watchProxy || activityFile)
 			throw usageError("Use --outcomes with activity options.");
 		return;
 	}
@@ -109,7 +111,8 @@ export function createOutcomes(
 		!relays.every((r) => {
 			try {
 				const u = new URL(r);
-				return u.protocol === "wss:" && !u.username && !u.password && !u.hash;
+				const local = options.receiveSync && u.protocol === "ws:" && ["127.0.0.1", "[::1]"].includes(u.hostname);
+				return (u.protocol === "wss:" || local) && !u.username && !u.password && !u.hash;
 			} catch {
 				return false;
 			}
@@ -118,6 +121,12 @@ export function createOutcomes(
 		throw usageError("Use wss:// relays without credentials.");
 	if (watchProxy && !/^socks5h?:\/\/[a-zA-Z0-9.-]+:\d+$/.test(watchProxy))
 		throw usageError("Use a socks5h://host:port proxy.");
+	if (options.receiveSync && (!watch || !relays.length || owner === identity.publicKey)) {
+		throw usageError("Use --receive-sync with a distinct --watch sender and explicit --watch-relay.");
+	}
+	const receive = options.receiveSync
+		? receiver(profileName, identity.signer, owner, relays, watchProxy)
+		: undefined;
 	const observe = watchActivity(owner, relays, watchProxy);
 	let transport: Awaited<ReturnType<typeof createTransport>> | undefined;
 	let last: Row[] = [],
@@ -180,6 +189,7 @@ export function createOutcomes(
 				target.sources.push({ name: "脱敏导出", state: "invalid" });
 			}
 		}
+		if (receive) await receive(target);
 		const feeds = target === local ? [local] : [target, local];
 		for (const f of feeds) f.rows = consolidate(f.rows.filter((r) => r.peer !== f.owner));
 		return { at: new Date().toISOString(), feeds };

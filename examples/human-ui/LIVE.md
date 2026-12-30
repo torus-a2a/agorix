@@ -1,5 +1,7 @@
 # Live Fabric / 真实网络协作成果
 
+[Pair two machines for automatic encrypted sync / 双机加密同步](SYNC.md)
+
 Run this from the repository root with Node 22+ and pnpm 10.34.5.
 Use an existing AGX profile with its own configured relays.
 The static prototype in this directory remains an offline sample.
