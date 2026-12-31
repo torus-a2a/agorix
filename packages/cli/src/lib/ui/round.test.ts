@@ -50,6 +50,8 @@ it("only shows a scoped round and rejects extra data, duplicate evidence and cre
 			{ peer: data.owner },
 			{ owner: data.peer },
 			{ ack: data.hello },
+			{ followUp: data.request },
+			{ followUp: { ...item(4), at: new Date(0).toISOString() } },
 			{ raw: "body" },
 			{ localNote: "Bearer " + "x".repeat(30) },
 			{ reply: { ...item(4), state: "accepted", summary: "ok", items: [] } },

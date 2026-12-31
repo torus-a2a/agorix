@@ -354,6 +354,7 @@ function roundCard(f: Feed) {
 		["问候", r.hello],
 		["回签", r.ack],
 		["任务", r.request],
+		...(r.followUp ? [["进度询问", r.followUp] as const] : []),
 		...(r.reply ? [["回复", r.reply] as const] : []),
 	] as const;
 	const matching = events.filter(([, e]) =>
@@ -415,9 +416,9 @@ function roundCard(f: Feed) {
 	);
 	if (f.roundSync) {
 		const matched = f.roundSync;
-		const status = matched.status === "contact" ? "已在对方收件记录中匹配到原请求，仅确认送达" :
+		const status = matched.status === "contact" ? (matched.followUp ? "已在对方收件记录中匹配到进度询问，仅确认送达" : "已在对方收件记录中匹配到原请求，仅确认送达") :
 			"对方记录的任务状态为「" + states[matched.status] + "」，交付物单独核验";
-		card.append(el("p", "round-note", "加密快照 · " + status + "。" + (f.sync?.stale ? "快照已过期，请等待更新。" : "")));
+		card.append(el("p", "round-note", "加密快照 · " + date(matched.at).slice(0, -3) + " · " + status + "。" + (f.sync?.stale ? "快照已过期，请等待更新。" : "")));
 	}
 	if (receipt?.items.length)
 		card.append(el("ol", "deliverables", ...receipt.items.map((v) => el("li", "", v))));

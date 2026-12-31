@@ -37,6 +37,7 @@ const schema = z
 		hello: evidence,
 		ack: evidence,
 		request: evidence,
+		followUp: evidence.optional(),
 		localNote: text.optional(),
 		publication: publication.optional(),
 		reply: evidence
@@ -55,7 +56,7 @@ const schema = z
 export function readRound(path: string, owner: string) {
 	if (statSync(path).size > 32768) throw Error("oversize");
 	const r = schema.parse(JSON.parse(readFileSync(path, "utf8")));
-	const events = [r.hello, r.ack, r.request, ...(r.reply ? [r.reply] : [])];
+	const events = [r.hello, r.ack, r.request, ...(r.followUp ? [r.followUp] : []), ...(r.reply ? [r.reply] : [])];
 	if (
 		r.owner !== toHexPubkey(owner) ||
 		r.peer === r.owner ||
@@ -63,7 +64,7 @@ export function readRound(path: string, owner: string) {
 		events.some(
 			(e, i) =>
 				Date.parse(e.at) > Date.now() + 120000 ||
-				(i > 0 && Date.parse(e.at) < Date.parse(events[i - 1].at) - 120000),
+				(i > 0 && Date.parse(e.at) < Date.parse(e === r.reply ? r.request.at : events[i - 1].at) - 120000),
 		)
 	)
 		throw Error("unexpected round");

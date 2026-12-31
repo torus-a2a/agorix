@@ -25,6 +25,7 @@ export type Round = {
 	hello: Evidence;
 	ack: Evidence;
 	request: Evidence;
+	followUp?: Evidence;
 	localNote?: string;
 	publication?: {
 		repository: string;
@@ -40,7 +41,7 @@ export type Round = {
 };
 export interface Feed {
 	round?: Round;
-	roundSync?: { status: Row["status"]; at: string };
+	roundSync?: { status: Row["status"]; at: string; followUp?: boolean };
 	name: string;
 	owner: string;
 	rows: Row[];

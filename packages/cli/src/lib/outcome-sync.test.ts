@@ -52,6 +52,13 @@ describe("owner activity replication", () => {
 		const contact = { ...request, status: "contact" as const, taskId: undefined };
 		const result = { ...request, id: "result", status: "completed" as const };
 		expect(await merge([contact])).toBe("contact");
+		const reminder = { ...contact, id: "reminder" };
+		expect(await merge([reminder])).toBeUndefined();
+		f.round.followUp = { ...event, id: reminder.id };
+		expect(await merge([reminder])).toBe("contact");
+		expect(f.roundSync?.followUp).toBe(true);
+		expect(await merge([reminder, result])).toBe("completed");
+		expect(f.roundSync?.followUp).toBe(false);
 		expect(await merge([contact, result])).toBe("completed");
 		expect(f.round.reply).toBeUndefined();
 		for (const row of [

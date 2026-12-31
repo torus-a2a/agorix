@@ -77,3 +77,5 @@ launch link private. The server only listens on loopback. Close it with Ctrl-C.
 可在本机协作摘要中加入可选的 `publication` 对象。填写已核对过的 GitHub 合并记录，包含 `repository`（owner/repo）、`pr`（正整数）、`commit`（完整提交哈希）、`author`、`mergedBy`、`mergedAt`（ISO 时间）、`title` 和 `checks`（1 至 6 条脱敏复核结论）。看板只从本机读取该记录，点击 PR 链接可自行核验。GitHub 账号与 Nostr 身份分开显示。记录不会写入私信、增加网络成果计数或替代对方的任务回复。
 
 收到已验签的加密快照时，看板用配对双方的公钥重新计算脱敏标识。对方入站记录中的原始请求事件匹配时，只显示已送达。任务状态还需匹配发起方、任务号、方向和时间窗口。即使对方已处理，也需另行核对返回的作品。
+
+同一联系人的最新消息可能替换原请求的联系记录。若确已发出一次进度询问，可用 `followUp` 提供它的事件 ID（`id`）和 ISO 时间（`at`）。看板将单独标注匹配的询问，优先显示同一任务的状态。询问不会被计作对方的回复。
