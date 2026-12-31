@@ -233,6 +233,27 @@ const titles: Record<Item["capability"] & string, string> = {
 	other: "协作任务",
 };
 export function mergeBatch(feed: Feed, batch: Batch, owner: string, recipient: string) {
+	// Link only the same peer and inbound request in the sender's scoped, verified snapshot.
+	// A contact can confirm receipt of the event, never task completion or acceptance.
+	delete feed.roundSync;
+	const r = feed.round;
+	if (r && toHexPubkey(r.owner) === owner) {
+		const peer = alias(owner, recipient, "peer", toHexPubkey(r.peer));
+		const event = alias(owner, recipient, "event", r.request.id);
+		const task = alias(owner, recipient, "task", r.taskId);
+		const start = Math.floor(Date.parse(r.request.at) / 60000) * 60;
+		const scoped = batch.items.filter((i) => i.direction === "in" && i.peer === peer && i.at >= start);
+		const tasks = scoped.filter((i) => i.task === task && i.status !== "contact");
+		// Contacts are compacted by peer and direction. The follow-up can replace the original.
+		const follow = r.followUp && alias(owner, recipient, "event", r.followUp.id);
+		const reminder = r.followUp && scoped.find((i) => i.status === "contact" && i.id === follow &&
+			i.at >= Math.floor(Date.parse(r.followUp!.at) / 60000) * 60);
+		const item = tasks.length === 1 ? tasks[0] :
+			reminder ?? scoped.find((i) => i.status === "contact" && i.id === event);
+		if (item) feed.roundSync = {
+			status: item.status, at: new Date(item.at * 1000).toISOString(), followUp: item === reminder,
+		};
+	}
 	const peers = new Map<string, string>(),
 		known = new Map<string, Row>();
 	for (const row of feed.rows) {

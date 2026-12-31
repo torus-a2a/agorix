@@ -34,6 +34,39 @@ const rows = [
 	{ ...make(2), status: "contact" as const },
 ];
 describe("owner activity replication", () => {
+	it("separates an exact contact from a signed task state and a returned work product", async () => {
+		const request = make(0);
+		const event = { id: request.id, at: request.at };
+		const f = feed();
+		f.round = {
+			schema: "agorix.round/1", owner: toDisplayNpub(owner), peer: toDisplayNpub(other),
+			taskId: request.taskId!, request: event, hello: event, ack: event,
+			title: "Review", opportunity: "Check", from: "A", to: "B",
+		};
+		const merge = async (rows: Row[]) => {
+			f.rows = [];
+			const sealed = await seal(project(rows, owner, to), localSigner(alice), to, now);
+			mergeBatch(f, (await newest(sealed, localSigner(bob), owner, now))!, owner, to);
+			return f.roundSync?.status;
+		};
+		const contact = { ...request, status: "contact" as const, taskId: undefined };
+		const result = { ...request, id: "result", status: "completed" as const };
+		expect(await merge([contact])).toBe("contact");
+		const reminder = { ...contact, id: "reminder" };
+		expect(await merge([reminder])).toBeUndefined();
+		f.round.followUp = { ...event, id: reminder.id };
+		expect(await merge([reminder])).toBe("contact");
+		expect(f.roundSync?.followUp).toBe(true);
+		expect(await merge([reminder, result])).toBe("completed");
+		expect(f.roundSync?.followUp).toBe(false);
+		expect(await merge([contact, result])).toBe("completed");
+		expect(f.round.reply).toBeUndefined();
+		for (const row of [
+			{ ...contact, id: "other" }, { ...result, direction: "out" as const },
+			{ ...result, taskId: "another" }, { ...result, peer: to },
+			{ ...result, at: new Date((now - 7200) * 1000).toISOString() },
+		]) expect(await merge([row])).toBeUndefined();
+	});
 	it("sends only fixed fields and scopes aliases to the receiver", () => {
 		const items = project(rows, owner, to),
 			wire = JSON.stringify(items);
