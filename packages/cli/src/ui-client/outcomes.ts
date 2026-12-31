@@ -332,6 +332,22 @@ function stream(f: Feed) {
 	card.id = "feed";
 	return card;
 }
+function publicWork(f: Feed) {
+	const work = f.round!.publication!;
+	const link = el("a", "text right", "PR #" + work.pr + " ↗");
+	link.href = "https://github.com/" + work.repository + "/pull/" + work.pr;
+	link.target = "_blank";
+	link.rel = "noreferrer noopener";
+	const label = work.author + " 提交 · " + work.mergedBy + " 合并 · " + work.commit.slice(0, 7);
+	return el(
+		"section", "card public-work",
+		heading("共同成果", tag("GitHub 已合并"), link),
+		el("h3", "", work.title),
+		el("p", "by", label),
+		el("ul", "", ...work.checks.map((v) => el("li", "", v))),
+		el("p", "round-source", date(work.mergedAt) + " · 本机核对记录，单独于远端任务交付"),
+	);
+}
 function roundCard(f: Feed) {
 	const r = f.round!;
 	const events = [
@@ -397,6 +413,12 @@ function roundCard(f: Feed) {
 			receipt?.summary ?? "任务已发出。收到匹配的交付物后再展示结果。",
 		),
 	);
+	if (f.roundSync) {
+		const matched = f.roundSync;
+		const status = matched.status === "contact" ? "已在对方收件记录中匹配到原请求，仅确认送达" :
+			"对方记录的任务状态为「" + states[matched.status] + "」，交付物单独核验";
+		card.append(el("p", "round-note", "加密快照 · " + status + "。" + (f.sync?.stale ? "快照已过期，请等待更新。" : "")));
+	}
 	if (receipt?.items.length)
 		card.append(el("ol", "deliverables", ...receipt.items.map((v) => el("li", "", v))));
 	if (r.localNote) card.append(el("p", "round-note", r.localNote));
@@ -490,7 +512,7 @@ function render() {
 			"p",
 			"",
 			f.round
-				? f.round.title +
+				? (f.round.publication ? "共同成果已合并 · " : "") + f.round.title +
 						" · " +
 						(f.round.reply?.state === "delivered"
 							? "作品已返回"
@@ -511,20 +533,20 @@ function render() {
 				"btn primary",
 				() =>
 					f.round
-						? $(".round").scrollIntoView({ block: "start" })
+						? $(".public-work, .round").scrollIntoView({ block: "start" })
 						: done.length
 							? choose(2)
 							: opp.length
 								? choose(1)
 								: (location.hash = "network"),
-				f.round ? "查看本轮协作 ↓" : done.length ? "查看成果 →" : opp.length ? "查看请求 →" : "查看关系 →",
+				f.round?.publication ? "查看共同成果 ↓" : f.round ? "查看本轮协作 ↓" : done.length ? "查看成果 →" : opp.length ? "查看请求 →" : "查看关系 →",
 			),
 			btn("text", () => (location.hash = "source"), "核对来源 ↗"),
 		),
 	);
 	hero.firstElementChild!.id = "weave";
 	view.replaceChildren(
-		el("div", "grid home", el("div", "col", hero, ...(f.round ? [roundCard(f)] : []), stream(f)), side),
+		el("div", "grid home", el("div", "col", hero, ...(f.round?.publication ? [publicWork(f)] : []), ...(f.round ? [roundCard(f)] : []), stream(f)), side),
 	);
 	drawWeave();
 }

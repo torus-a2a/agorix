@@ -26,10 +26,21 @@ export type Round = {
 	ack: Evidence;
 	request: Evidence;
 	localNote?: string;
+	publication?: {
+		repository: string;
+		pr: number;
+		commit: string;
+		author: string;
+		mergedBy: string;
+		mergedAt: string;
+		title: string;
+		checks: string[];
+	};
 	reply?: Evidence & { state: "received" | "declined" | "delivered"; summary: string; items: string[] };
 };
 export interface Feed {
 	round?: Round;
+	roundSync?: { status: Row["status"]; at: string };
 	name: string;
 	owner: string;
 	rows: Row[];

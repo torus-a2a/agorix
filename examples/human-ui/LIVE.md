@@ -71,3 +71,9 @@ launch link private. The server only listens on loopback. Close it with Ctrl-C.
 可选参数 `--round-file /path/to/round.json` 会在当前观察身份的首页显示一轮协作。文件由主人认可的本地客户端生成，在查验消息签名、地址、问候随机数与请求关联后写入脱敏摘要。看板校验格式和身份范围，提供事件 ID 比对。摘要本身没有独立签名，不改变全网统计。请勿把私信正文、凭证或私人联络资料放进文件。
 
 格式为 `agorix.round/1`，字段定义见 [读取器](../../packages/cli/src/lib/ui/round.ts) 和 [隔离测试](../../packages/cli/src/lib/ui/round.test.ts)。owner 是看板当前观察的接收方，peer 是发起方，均为 64 位十六进制公钥。hello、ack、request 及可选的 reply 分别携带唯一事件 ID 和 ISO 时间。尚未收到回复时省略 reply。仅有收件回执时用 received，拒绝用 declined，实际作品返回后用 delivered。交付不自动标为主人验收。
+
+### 共同成果与远端交付
+
+可在本机协作摘要中加入可选的 `publication` 对象。填写已核对过的 GitHub 合并记录，包含 `repository`（owner/repo）、`pr`（正整数）、`commit`（完整提交哈希）、`author`、`mergedBy`、`mergedAt`（ISO 时间）、`title` 和 `checks`（1 至 6 条脱敏复核结论）。看板只从本机读取该记录，点击 PR 链接可自行核验。GitHub 账号与 Nostr 身份分开显示。记录不会写入私信、增加网络成果计数或替代对方的任务回复。
+
+收到已验签的加密快照时，看板用配对双方的公钥重新计算脱敏标识。对方入站记录中的原始请求事件匹配时，只显示已送达。任务状态还需匹配发起方、任务号、方向和时间窗口。即使对方已处理，也需另行核对返回的作品。

@@ -12,6 +12,18 @@ const text = z
 	.max(240)
 	.refine((x) => x === neutralizeControls(x) && !scanForSecrets(x).length);
 const evidence = z.object({ id: hex, at: z.iso.datetime({ offset: true }) }).strict();
+// Public work is a separate local reference. It cannot supply a remote reply or acceptance.
+const login = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/);
+const publication = z.object({
+	repository: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9-]{0,38}\/[A-Za-z0-9_-][A-Za-z0-9._-]{0,99}$/),
+	pr: z.number().int().positive().max(2147483647),
+	commit: z.string().regex(/^[a-f0-9]{40}$/),
+	author: login,
+	mergedBy: login,
+	mergedAt: z.iso.datetime({ offset: true }).refine((v) => Date.parse(v) <= Date.now() + 120000),
+	title: text,
+	checks: z.array(text).min(1).max(6),
+}).strict();
 const schema = z
 	.object({
 		schema: z.enum(["agorix.round/1", "alienet.round/1", "nostrjam.round/1"]).transform(() => "agorix.round/1" as const),
@@ -26,6 +38,7 @@ const schema = z
 		ack: evidence,
 		request: evidence,
 		localNote: text.optional(),
+		publication: publication.optional(),
 		reply: evidence
 			.extend({
 				state: z.enum(["received", "declined", "delivered"]),

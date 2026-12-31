@@ -155,6 +155,16 @@ select {
 	margin-bottom: 8px;
 }
 
+.public-work {
+	scroll-margin-top: 90px;
+	overflow-wrap: anywhere;
+}
+.public-work .head { gap: 12px; flex-wrap: wrap; }
+.public-work h3 { font-size: 18px; margin: 0 24px 5px; }
+.public-work .by { margin: 0 24px; font: 12px/1.6 var(--mono); }
+.public-work ul { margin: 14px 22px 14px 40px; padding: 0; color: #32584e; line-height: 1.65; }
+.public-work li + li { margin-top: 6px; }
+.public-work li::marker { color: var(--jade); }
 .round {
 	scroll-margin-top: 90px;
 	overflow-wrap: anywhere;
